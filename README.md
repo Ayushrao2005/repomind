@@ -49,6 +49,8 @@ repomind mcp --data-dir /abs/path/to/data            # MCP server over stdio (se
 pytest                                               # 44 tests; no network or API keys needed
 ```
 
+Any other Python repo works the same way (`ingest <github-url>`, then `index <name>`, then `ask ... --repo <name>`). These steps were tested end to end on [Flask](https://github.com/pallets/flask), a repo RepoMind had never seen: the answer came back verified, with 4/4 citations passing all checks.
+
 ## Results
 
 ### Retrieval: 25 questions, no LLM involved
@@ -266,7 +268,7 @@ src/repomind/
 ├── evals/              # retrieval + agent eval runners
 └── mcp_server.py       # registry -> MCP over stdio
 evals/                  # retrieval.jsonl, agent.jsonl, results/
-site/                   # project website (static: HTML/CSS/JS, self-hosted fonts, no build step)
+site/                   # project website (static: HTML/CSS/JS, no build step)
 render.yaml             # Render Blueprint for the website (static site + security headers)
 scripts/export_site_data.py  # eval results -> site/data/*.json (no hand-typed numbers; --check for staleness)
 scripts/serve_site.py   # local preview with the same headers as production

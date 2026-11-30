@@ -27,7 +27,7 @@ def _cmd_ingest(args) -> None:
     root = clone_or_reuse(args.source, args.repos_dir) if is_url else Path(args.source)
     name = args.name or (parse_repo_name(args.source) if is_url else None)
     t0 = time.perf_counter()
-    manifest = ingest_repo(root, args.out_dir, cfg, name=name)
+    manifest = ingest_repo(root, args.out_dir or args.processed_dir, cfg, name=name)
     summary = {k: manifest[k] for k in ("repo", "commit", "files_chunked", "chunks_total",
                                         "chunks_by_type", "chunks_by_role", "near_duplicates")}
     summary["seconds"] = round(time.perf_counter() - t0, 1)
@@ -138,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("source", help="GitHub URL (cloned into --repos-dir) or a local checkout path")
     p.add_argument("--name", help="Repo name override, e.g. owner/repo")
     p.add_argument("--repos-dir", type=Path, default=Path("data/repos"))
-    p.add_argument("--out-dir", type=Path, default=Path("data/processed"))
+    p.add_argument("--out-dir", type=Path, default=None, help="default: --processed-dir")
     p.add_argument("--max-tokens", type=int, default=IngestConfig.max_chunk_tokens)
     p.set_defaults(func=_cmd_ingest)
 
