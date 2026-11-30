@@ -1,143 +1,61 @@
 # RepoMind
 
-RepoMind answers questions about a GitHub codebase and cites the exact file and lines behind every answer. It is a retrieval-augmented generation (RAG) system with an agent on top, and it will later be exposed as an MCP server.
+RepoMind answers questions about a GitHub codebase and backs every answer with **file and line citations that are checked**. Under the hood it is:
+- a code-aware ingestion pipeline,
+- a hybrid search engine,
+- a tool-calling agent,
+- and an MCP server, so Claude Code and other AI clients can use the same tools.
 
-Planned phases:
+It was built and evaluated on [fastapi/fastapi](https://github.com/fastapi/fastapi) using **free tiers only**.
 
-1. **Ingestion**: parse a repo into chunks that can be cited. *(done)*
-2. **Retrieval**: hybrid search over those chunks (BM25 + embeddings), measured on an eval set. *(done)*
-3. **Agent** that answers with verified citations. *(in progress: built, evaluation running over several days on free-tier quotas)*
-4. **MCP server**: the same read-only tools, exposed to any MCP client such as Claude Code. *(done)*
+**Why this is hard:**
+- **Ordinary chunking breaks code.** RAG systems usually split text into fixed-size pieces, which cuts functions in half and loses which class a line belongs to.
+- **Questions are asked two ways.** Some name an exact symbol (`Depends`); others describe behaviour ("how are dependencies cached?"). No single search method handles both.
+- **Tests outnumber source code** in a real repo (56% of FastAPI's chunks), so they crowd out the real answers.
+- **A citation is only useful if it's real.** The cited lines must exist, must have been read, and must actually support the claim.
 
-## Phase 4: MCP server
+**Highlights:**
+- **Search:** hybrid BM25 + embeddings finds an answer in the top 5 for **80%** of eval questions, against 65% for keyword search alone. Down-weighting tests and collapsing duplicate code was the biggest single improvement.
+- **Agent:** on the 4 questions that *every* search method missed, the agent (free `gemini-3.5-flash-lite`) answered 2 correctly and 1 partially. Overall, hand-graded: 5 correct, 4 partial and 2 wrong out of 11. Only 17 of its 33 citations passed all three checks, and the checks are what catch that.
+- **MCP:** Claude Code calls RepoMind's read-only tools and answers with correct citations ([demo](#demo)).
 
-`repomind mcp` serves the Phase 3 tool registry over the [Model Context Protocol](https://modelcontextprotocol.io), using stdio and the official Python SDK (`mcp` v2). Any MCP client can use the four tools: `search`, `read_lines`, `find_definition` and `find_callers`.
-
-**The tools are reused, not rewritten.** [`mcp_server.py`](src/repomind/mcp_server.py) is a thin adapter:
-- `list_tools` returns the registry's own names, descriptions and JSON schemas.
-- `call_tool` passes each call to `registry.call()`, so validation and error messages are identical to the agent's.
-
-It uses the SDK's low-level `Server` because the higher-level `MCPServer` would rebuild each tool's schema from Python type hints.
-
-### Register with Claude Code
-
-```bash
-claude mcp add --transport stdio --scope local repomind -- \
-  D:\projects\repomind\.venv\Scripts\repomind.exe mcp --data-dir D:\projects\repomind\data
-claude mcp list        # repomind: ... - Connected
+```mermaid
+flowchart LR
+    R[(GitHub repo)] --> I["Ingest<br/>tree-sitter chunks<br/>+ near-dup flags"]
+    I --> X["Index<br/>BM25 + bge-small vectors"]
+    X --> S["Hybrid search<br/>RRF + role weights<br/>+ dup collapse"]
+    S --> T{{"Tools: search, read_lines,<br/>find_definition, find_callers"}}
+    T --> A["Agent loop<br/>Gemini, own loop"]
+    A --> V["Citation checks<br/>exists, read, supported<br/>(Groq judge)"]
+    T --> M["MCP server (stdio)"]
+    M --> C["Claude Code / any MCP client"]
 ```
 
-- **Use absolute paths.** The client starts the server from its own working directory.
-- **`--scope local`** keeps this machine-specific command out of the repo: it's stored in `~/.claude.json`, not in `.mcp.json`.
-- **In a session,** `/mcp` shows the tools as `mcp__repomind__search` and so on. To skip the per-tool permission prompts, allow `mcp__repomind__*`.
-- **The index loads on the first tool call,** which takes about 4 s. The first `search` also loads bge-small, about 15 s on the GPU.
+## Quickstart
 
-### Security
+Requires Python 3.11+ and git. Embeddings need PyTorch: install the build for your hardware first.
 
-Until Phase 3, only RepoMind's own agent called these tools. Over MCP, **any client's model** can call them. Those models also read untrusted text (web pages, issues, this repo's files), and a hidden instruction in that text could steer them into calling our tools. That's prompt injection. So the server is safe *whatever the caller asks for*; nothing depends on the client behaving:
+```bash
+python -m venv .venv && .venv/Scripts/activate      # macOS/Linux: source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cu126   # or the CPU build
+pip install -e ".[dev,embed,agent,mcp]"
+cp .env.example .env                                  # add GEMINI_API_KEY and GROQ_API_KEY (free tiers)
 
-- **stdio only.** No network port is opened; only the process that launched the server can talk to it.
-- **Read-only.** No tool writes, deletes or executes anything. Tools carry `readOnlyHint` and related labels, but those are only hints. The real guarantee is that the code can't write.
-- **No shell.** No tool runs a command. The only subprocess is a fixed `git rev-parse HEAD` at startup, to make sure line numbers match the index.
-- **`read_lines` is confined to indexed files.**
-  - Paths are fully resolved, links included, and must stay inside the repo. That blocks `../`, absolute paths and symlinks pointing outside.
-  - Nothing under `.git/` is ever readable, since a remote URL can embed an access token.
-  - Only the indexed `.py` and `.md` files can be opened. A stray `.env` or key file in an indexed repo can never be read.
-- **Bounded output.** `read_lines` returns at most 200 lines or 12,000 characters, and `search` at most 10 results, comfortably under Claude Code's 25,000-token limit per tool result.
-- **Tool results contain repository text. Clients must treat it as data, not instructions.** A file in an indexed repo could contain text written to look like instructions ("ignore previous instructions and..."). The server returns file contents verbatim and *cannot* make them safe. That's the client's job, and the server's own `instructions` field says so.
+repomind ingest https://github.com/fastapi/fastapi   # clone + chunk         -> data/processed/fastapi/
+repomind index fastapi                               # embed                 -> data/index/fastapi/
+repomind search "how are dependencies cached?"       # hybrid search, no LLM
+repomind ask "how are dependencies cached?"          # agent answer with checked citations
+repomind mcp --data-dir /abs/path/to/data            # MCP server over stdio (see below)
+pytest                                               # 44 tests; no network or API keys needed
+```
 
-### Why there is deliberately no `ask` tool
+## Results
 
-An `ask` tool that runs the whole Phase 3 agent was considered and left out:
+### Retrieval: 25 questions, no LLM involved
 
-- **Quota.** Every call would spend free-tier Gemini requests (only 20 a day for the eval model), and a client calling it in a loop could use up a day's quota in minutes.
-- **Latency.** One answer takes tens of seconds, longer when Gemini is overloaded and retries wait 30 s and 60 s.
-- **API keys in an exposed server.** The server would have to hold your Gemini and Groq keys and make network calls. That's a far bigger attack surface than a local, read-only process with no secrets.
-- **Not needed.** Clients like Claude Code are capable agents themselves. Given the four basic tools they do their own reasoning, and every step is visible.
+There are 20 questions I wrote (8 name a symbol exactly, 12 are conceptual) and 5 written by a user ([`evals/retrieval.jsonl`](evals/retrieval.jsonl)). Each question lists the chunks that answer it, checked against the code.
 
-### Testing
-
-| How | Command | What it checks |
-|---|---|---|
-| Automated tests | `pytest tests/test_mcp_server.py` | Uses the SDK's in-memory `Client`. Tools and schemas are identical to the registry. Tools return structured and text results. `../`, `.env`, bad arguments and unknown tools (including `ask`) become tool errors, and the session survives them. |
-| End-to-end over stdio | `python scripts/mcp_check.py` | Starts the real server on the FastAPI index and calls every tool. Checks that `.git/config`, `pyproject.toml` and `../../README.md` are refused. |
-| MCP Inspector | `npx @modelcontextprotocol/inspector --cli <repomind.exe> mcp --data-dir <data> --method tools/list` | The official MCP debugging tool sees the same tools. Drop `--cli` to explore them in a browser. |
-
-## Phase 3: Agent (work in progress)
-
-`repomind ask "..."` runs a tool-calling agent. The loop is our own code (about 60 lines, no framework) and lives in [`agent/loop.py`](src/repomind/agent/loop.py).
-
-- **Tools:** `search`, `read_lines`, `find_definition` and `find_callers`, all in one registry ([`tools/`](src/repomind/tools/)) that Phase 4's MCP server will reuse.
-- **Citations:** every citation in an answer is checked three ways.
-  - It **exists**: the file and line range are real.
-  - It was **seen**: the agent actually read those lines during the run.
-  - It **supports** the claim, according to an independent judge model.
-- **If the repository doesn't contain the answer,** the agent is told to say so.
-
-**Models (free tiers only):**
-
-| Role | Model | Notes |
-|---|---|---|
-| Development runs (`repomind ask`) | Gemini `gemini-3.5-flash-lite` | |
-| Scored eval (`repomind eval agent`) | Gemini `gemini-4-hydrogen` | Free limit: **20 requests/day**, detected from a 429. Runs are capped at 18 requests and 4 tool rounds, so the eval spans several days. The LLM cache makes each re-run free. |
-| Independent judge | Groq `openai/gpt-oss-120b` | |
-
-Gemini returned 503 "overloaded" errors often during testing, and those failed attempts appear to count against the daily quota. Gemini requests are therefore retried only twice, after 30 s and 60 s.
-
-Keys go in `.env`, which is gitignored; see `.env.example`.
-
-## Phase 1: Ingestion
-
-The ingester does not cut code into fixed-size text windows. It splits along the syntax tree, using [tree-sitter](https://tree-sitter.github.io/), so each chunk is a real unit of code that a human would recognize and cite.
-
-| Chunk type | What it cites |
-|---|---|
-| `function` / `method` | The whole definition, including decorators and the comment block directly above it. Nested functions stay inside their parent. |
-| `class_skeleton` | The class header and docstring only. Its text also lists the class members with their line numbers. |
-| `class_attributes` | Class-level fields and variables. |
-| `module` | Imports, constants and other top-level code, such as an `if TYPE_CHECKING:` block. |
-| `doc_section` | One Markdown heading section. |
-
-Guarantees:
-
-- **Exact citations.** For every type except `class_skeleton`, the chunk text is exactly the lines it cites. Every non-blank Python line is cited by exactly one chunk.
-- **Size budget.** Chunks larger than about 1,500 tokens are split into parts at statement boundaries.
-- **Near-duplicates are flagged, never removed.** Detection uses MinHash and LSH, then confirms each match with exact Jaccard similarity (threshold 0.85). Each flagged chunk gets a `near_duplicate_of` field.
-- **Role tags.** Each chunk is tagged with a `role` (`source`, `test`, `example`, `docs` or `script`) so retrieval can weight or filter by it.
-
-### Results on [fastapi/fastapi](https://github.com/fastapi/fastapi) (commit `05e6df7`)
-
-Ingestion took about 6 seconds and produced **10,481 chunks from 1,236 files**:
-
-| Type | Count | | Role | Count |
-|---|---|---|---|---|
-| function | 5,195 | | test | 5,870 |
-| doc_section | 2,197 | | docs | 2,060 |
-| module | 1,484 | | example | 1,576 |
-| class_skeleton | 674 | | source | 757 |
-| class_attributes | 555 | | script | 218 |
-| method | 376 | | | |
-
-- **108** oversized symbols were split into parts. The largest chunks are parts of `FastAPI.get`, `FastAPI.put` and `FastAPI.post`, each at the 1,500-token cap.
-- **706** chunks were flagged as near-duplicates, in 419 groups. Examples: `APIRouter.put`, `post` and `patch` are 0.98–1.0 similar to `FastAPI.get`, and many tests have `_py39` / `_py310` variants.
-
-## Phase 2: Retrieval
-
-`repomind search` runs a **hybrid** search by default:
-
-1. **BM25 keyword search** with a code-aware tokenizer. Each identifier is kept whole and also split into its words, so `get_request_handler` matches both its exact name and "request handler".
-2. **Vector search** with [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5), using exact cosine similarity over a NumPy matrix.
-3. **Reciprocal Rank Fusion (RRF).** The two result lists are combined using each chunk's *position* in them, not their raw scores, because BM25 scores and cosine similarities are on unrelated scales.
-4. **Near-duplicate collapse.** Copies of the same code are reduced to one result.
-5. **Role weights.** Results are multiplied by source 1.0, docs 1.0, example 0.8, test 0.5, script 0.5. Pass `--roles test` to ask for tests explicitly.
-
-Each chunk is indexed with a one-line header in front of its text: its path, its kind, its name and its signature.
-
-### Retrieval results
-
-The eval set is [`evals/retrieval.jsonl`](evals/retrieval.jsonl). It has 20 questions I wrote (8 that name a symbol exactly, 12 conceptual) and 5 written by a user. Each question lists the chunks that answer it, checked against the code.
-
-- **hit@5:** at least one answer is in the top 5.
+- **hit@5:** at least one answer is in the top 5 results.
 - **recall@5:** the share of a question's answers that are in the top 5.
 - **MRR:** 1 / the rank of the first answer, so 1st place scores 1.0 and 2nd scores 0.5.
 
@@ -151,77 +69,199 @@ The eval set is [`evals/retrieval.jsonl`](evals/retrieval.jsonl). It has 20 ques
 | Hybrid (jina), no role weights or dedup | 0.55 / 0.30 / 0.41 | 0.75 / 0.52 / 0.54 | 0.42 / 0.15 / 0.32 | 0.60 / 0.18 / 0.53 |
 | BM25, no role weights or dedup | 0.50 / 0.27 / 0.40 | 0.62 / 0.46 / 0.56 | 0.42 / 0.15 / 0.29 | 0.40 / 0.17 / 0.32 |
 
-Key findings:
+**Findings:**
+1. **Role weights and duplicate collapse gave the biggest improvement** (hybrid hit@5 0.55 → 0.75).
+2. **The code-specific model, jina-code, came last.** It isn't a bug: fp16 matches fp32 and the pooling mode is correct. A likely but untested reason is that it was trained on docstring-style queries, while ours are "how / why" questions.
+3. **Hybrid finds more but ranks conceptual answers lower.** On conceptual questions, vector search alone has an MRR of 0.63 against hybrid's 0.45, because BM25 adds off-topic matches.
+4. **Four questions are missed by every search method** (q02, q03, q06, u02). These became the agent's test cases.
 
-1. **Role weights and duplicate collapse gave the biggest improvement.** Turning both off drops hybrid hit@5 from 0.75 to 0.55, and BM25 from 0.65 to 0.50. Without them, test files (56% of all chunks) and copies of the same code crowd the answers out of the top 5.
-2. **The code-specific model came last.** [`jina-embeddings-v2-base-code`](https://huggingface.co/jinaai/jina-embeddings-v2-base-code) scored lowest of the three methods, even though it reads 8,192 tokens and bge-small truncates 851 chunks at 512. We checked that this isn't a bug: fp16 vectors match fp32 exactly, the pooling mode is correct, and the results it returns are on-topic but ranked lower. A likely, untested, reason is that it was trained on docstring-style queries, while our questions are "how / why" questions that are often answered by prose docs.
-3. **Hybrid search finds more answers but ranks conceptual answers worse.** It is the only setup that finds every exact-name answer (hit@5 1.00) and has the best overall hit@5. But on conceptual questions, vector search alone puts the answer higher (MRR 0.63 vs 0.45), because BM25 adds off-topic matches. For example, bge-small ranks `solve_dependencies` 1st for "how are dependencies resolved"; hybrid ranks it 8th.
-4. **Four questions are missed by every method:**
-   - "Where is request validation done for path/query/header/cookie parameters?" and "Where is the JSON request body read and validated?" Search returns the user-facing parameter docs, not the internal code.
-   - "How do I protect an API route so only logged-in users can access it?" Search returns general security pages, not the `get_current_user` sections.
-   - "How does the cleanup code after `yield` get run?" Only bge-small alone finds it, at rank 9.
+### Agent: 11 questions, answers graded
 
-### Limitations
+**Setup:**
+- **Agent model:** `gemini-3.5-flash-lite`, the development model, with at most 4 tool rounds per question.
+- **Judge:** Groq `gpt-oss-120b`, for the citation checks and a first-pass grade.
+- **Grades:** **checked by hand.** The hand grades are final ([`…_hand_grades.json`](evals/results/agent_gemini_gemini-3.5-flash-lite_hand_grades.json)).
+- **The scored `gemini-4-hydrogen` run is pending.** It spans several days at 20 requests/day, and its results will be reported separately, never mixed with these.
+- **\* marks the 4 questions that every search method missed.**
 
-- **The eval set is small.** One question is worth 5 points out of 100 in the 20-question set, and 20 points in the 5-question user set, so only large gaps mean much. For this reason the fusion and role weights were fixed in advance and **not tuned**: tuning them on 25 questions would mostly fit those questions.
-- **13 answers were added after the first run.** I reviewed the unlabelled top-3 results once and added chunks that directly answer their question; for example, the "Background Tasks" intro answers "how do I run work after returning a response". Each is marked `added_in_review: true` in the eval file. The scores from before that review are saved in [`evals/results/retrieval_pre_review.json`](evals/results/retrieval_pre_review.json). The ranking of the setups is the same in both runs.
-- **I wrote the questions after reading the code,** so their wording may favour keyword search. The 5 user-written questions are a first check against that.
+| Q | Question | Plain search hit@5 | Agent cited right code | **Grade (hand)** | Judge agrees (run 1 / 2) | Citations passing all 3 checks | Tool rounds | Requests |
+|---|---|---|---|---|---|---|---|---|
+| q02 | Where is param validation done? \* | **no** | yes | partial | no / yes | 1/6 | 4 | 5 |
+| q03 | Where is the JSON body read/validated? \* | **no** | no | wrong | yes / yes | 0/0 | 4 | 5 |
+| q06 | How does cleanup after `yield` run? \* | **no** | yes | correct | yes / yes | 1/2 | 4 | 5 |
+| u02 | Protect a route for logged-in users \* | **no** | no¹ | correct | yes / yes | 3/7 | 3 | 4 |
+| q01 | How are dependencies resolved? | **no** | no | wrong | yes / yes | 0/0 | 4 | 5 |
+| q07 | Is a `def` endpoint run in a threadpool? | yes | no | partial | yes / yes | 1/1 | 4 | 5 |
+| q14 | How does OAuth2PasswordBearer get the token? | yes | yes | correct | yes / yes | 5/5 | 3 | 4 |
+| u03 | Connect to PostgreSQL (indirect) | yes | yes | partial | yes / no | 4/5 | 4 | 5 |
+| u05 | Handle errors so the app doesn't crash | yes | yes | partial | yes / yes | 2/7 | 4 | 5 |
+| n01 | Kafka integration? (not in repo) | n/a | n/a | correct | no / yes | 0/0 | 2 | 3 |
+| n02 | Built-in per-minute rate limiting? (not in repo) | n/a | n/a | correct | no / no | 0/0 | 1 | 2 |
+| | **Total** | | | **5 correct, 4 partial, 2 wrong** | 8/11, 9/11 | **17/33** | 3.4 avg | 48 |
 
-### Why `transformers` is pinned below 5
+¹ The u02 answer is correct, but it cites the `docs_src` example code rather than the docs sections labelled as answers.
 
-`jina-embeddings-v2-base-code` needs `trust_remote_code=True`, which downloads Python code from Hugging Face and **runs it inside your process**, with your user's full permissions. To keep that safe and reproducible:
+**Findings:**
+1. **The agent recovers most of what search missed.** Of the 4 questions every search method missed, it answered q06 and u02 correctly and q02 partially. Reading code with `read_lines`, and following exact names with `find_definition`, gets further than one search can.
+2. **Its main failure is giving up, not making things up.** On q01 and q03 it used all 4 tool rounds and then said *"The repository does not answer this"*, even though the repository does. That's an honest failure, not a made-up answer, but it's still wrong. The stronger `gemini-4-hydrogen` run will show whether a better model fixes this.
+3. **Both unanswerable questions were declined correctly.** Neither fell into a trap: the agent did not present `max_body_size` (a request *size* limit) or `Depends(max_concurrency=...)` as rate limiting.
+4. **Citation checking is essential.** All 33 citations pointed at real lines, but **9 covered lines the agent never read** (typically citing a whole function after reading part of it), and **12 were judged only partly or not supported**. Only 17/33 passed all three checks. Without the checks, these answers would look fully sourced.
+5. **The judge model is inconsistent, so grades are checked by hand.** Grading the same answers twice, the judge agreed with my hand grades 8/11 and then 9/11, and changed its mind on 3 questions. One error was my fault: the grader prompt didn't define "declined", which I fixed between the two gradings. Both raw gradings are kept ([run 1](evals/results/agent_gemini_gemini-3.5-flash-lite_grader_v1.json), [run 2](evals/results/agent_gemini_gemini-3.5-flash-lite.json)).
 
-- **Both repos are pinned to exact commits.** The model's config loads its code from a *separate* repo (`jinaai/jina-bert-v2-qk-post-norm`), so pinning only the model's `revision` would leave the code that actually runs unpinned. The weights *and* the code are pinned to exact commit hashes ([`retrieval/embed.py`](src/repomind/retrieval/embed.py)).
-- **The code was reviewed at that commit.** It only imports torch, transformers, numpy and the standard library; no network, subprocess, `eval`/`exec` or pickle.
-- **It needs transformers 4.x.** That 2024 code doesn't load on transformers 5.x (removed helper functions and config defaults). Patching it piece by piece risked vectors that were silently wrong, so the project pins `transformers>=4.48,<5`.
+**Cost:** 48 Gemini requests and 34 Groq requests (23 for citation checks, 11 for re-grading), all free tier. `gemini-3.5-flash-lite` did not hit a daily limit at 49 requests.
 
-If jina is dropped, this pin can be revisited.
+## Demo
 
-## Usage
+This is a real session: Claude Code with RepoMind registered as an MCP server, asked *"Where does FastAPI cache dependencies within a request?"* The tool calls are trimmed.
 
-Requires Python 3.11+ and git. For embeddings, install PyTorch for your hardware first.
+```text
+> find_definition(name="solve_dependencies")
+  fastapi/dependencies/utils.py:671-829   async def solve_dependencies(*, request, dependant, ..., dependency_cache, ...)
 
-```bash
-python -m venv .venv
-.venv/Scripts/activate        # Windows; on macOS/Linux: source .venv/bin/activate
-pip install torch --index-url https://download.pytorch.org/whl/cu126   # or the CPU build
-pip install -e ".[dev,embed]"
+> search(query="dependency cache use_cache within a request", k=4)
+  docs/en/docs/tutorial/dependencies/sub-dependencies.md:57-89   "Using the same dependency multiple times"
+  fastapi/dependencies/models.py:87-101                          _get_cache_key
+  fastapi/params.py:791-792                                      class Depends  (use_cache: bool = True)
+  ...
 
-pytest                                                 # unit + fixture tests
-repomind ingest https://github.com/fastapi/fastapi     # clones into data/repos/, chunks into data/processed/
-repomind index fastapi                                 # embeds with both models into data/index/
-repomind search "how are dependencies cached?"         # hybrid BM25 + bge-small
-repomind eval retrieval                                # writes evals/results/retrieval.json
+> read_lines(path="fastapi/dependencies/utils.py", start=698, end=776)
+  700|     if dependency_cache is None:
+  701|         dependency_cache = {}
+  ...
+  742|         sub_dependant_cache_key = _get_cache_key(
+  746|         if sub_dependant.use_cache and sub_dependant_cache_key in dependency_cache:
+  747|             solved = dependency_cache[sub_dependant_cache_key]
+  ...
+  774|         if sub_dependant_cache_key not in dependency_cache:
+  775|             dependency_cache[sub_dependant_cache_key] = solved
+
+> read_lines(path="fastapi/dependencies/models.py", start=87, end=101)
+   97|     return (
+   98|         dependant.call,
+   99|         scopes_for_cache,
+  100|         _get_computed_scope(dependant=dependant) or "",
 ```
 
-Output is written to `data/processed/<repo>/`:
+> **Answer:** The cache is a plain dict that `solve_dependencies` creates when it isn't given one [fastapi/dependencies/utils.py:700-701]. It passes the same dict down into every recursive call for sub-dependencies, so one request shares one cache [fastapi/dependencies/utils.py:726-737]. Each dependency is keyed by its callable, its OAuth scopes and its computed scope [fastapi/dependencies/models.py:97-101]. If `use_cache` is on and the key is already present, the stored value is reused instead of calling the dependency again [fastapi/dependencies/utils.py:746-747]. Otherwise the result is stored after the first call [fastapi/dependencies/utils.py:774-775].
 
-- **`chunks.jsonl`**: one chunk per line, with `path`, `start_line`, `end_line`, `type`, `symbol`, `qualified_name`, `signature`, `docstring`, `role`, `near_duplicate_of` and `text`.
-- **`manifest.json`**: the commit, the config used, counts by type and role, skipped files and the largest chunks.
+## Design decisions
+
+- **tree-sitter, not fixed-size chunks.** Chunks follow the syntax tree: functions, methods, class skeletons, and module-level code. Every citation is therefore a unit a person recognises, and for every chunk type except class skeletons, the chunk text is *exactly* the cited lines (that's tested). tree-sitter rather than Python's `ast` module: it handles many languages, keeps comments, and still parses files with syntax errors.
+- **No weight tuning on 25 questions.** The fusion constant and role weights were fixed before any results were seen. Tuning them on an eval set this small would mostly fit these particular questions. Labels added after the first run are flagged, and the pre-review scores are kept.
+- **Our own agent loop, no framework.** The loop is about 60 lines ([`agent/loop.py`](src/repomind/agent/loop.py)), so every request, tool call and stop condition is visible. It stops on any of four conditions: the model answers, a limit on tool rounds, a token budget, or a guard against repeating the same call. If it stops for any reason other than answering, it makes one last forced-answer call.
+- **Citations are verified, not trusted.** Each citation must exist, must overlap lines the agent actually read during the run, and must be judged to support its claim by a **different** model (Groq `gpt-oss-120b`, not the Gemini model that answered). An answer with no checkable citation is shown with a warning instead of being presented as fact.
+- **One tool registry for the agent and MCP.** The MCP server is a thin adapter over the same registry, with the same schemas and the same validation. **No `ask` tool** is exposed: it would spend free-tier quota on every call, take tens of seconds, and put API keys inside a server that other AI clients can call.
+- **Built around free-tier limits.**
+  - Gemini's free daily limits aren't published, so they're learned from 429 error details: `gemini-4-hydrogen` allows **20 requests/day**.
+  - Failed 503 attempts appear to count against that limit, so retries are few and slow (twice, after 30 s and 60 s).
+  - Every LLM response is cached, so re-running an eval costs nothing.
+  - Scored runs are capped per day, and each model's scores are kept separate.
+
+## Limitations
+
+- **Small eval sets.** The retrieval eval has 25 questions and the agent eval has 11, so one question can move a score by 5–20 points. I wrote most questions after reading the code, which may favour keyword search; the 5 user-written questions are a partial check on that.
+- **13 retrieval labels were added after the first run.** They're flagged `added_in_review` in the eval file, and the pre-review scores are in [`evals/results/retrieval_pre_review.json`](evals/results/retrieval_pre_review.json).
+- **Agent grades are my own hand grades.** The Groq judge agreed with them only 8–9 times out of 11 and wasn't consistent between runs. The per-citation "supported" verdicts come from the same judge and were *not* all checked by hand, so treat them as approximate.
+- **The current agent results use the development model,** `gemini-3.5-flash-lite`. The scored `gemini-4-hydrogen` run is pending: it spans several days at 20 requests/day, and the two are never mixed.
+- **"Agent cited right code" only counts the chunks labelled as answers.** An answer can be correct while citing other valid code, as in u02.
+- **`find_callers` is text matching** (`name(`), not a real call graph, so different functions with the same name get mixed together.
+- **Prompt injection.** Tool results contain repository text verbatim. MCP clients must treat it as data, not instructions; the server can't make it safe.
+- **Single repo, Python and Markdown only.** Only FastAPI at commit `05e6df7` was tested, and other file types aren't indexed.
+- **One security test is skipped on this machine.** The symlink-escape test needs Developer Mode or admin to create symlinks on Windows; the protection is in the code but untested here.
+
+---
+
+## Details by phase
+
+### Phase 1: Ingestion
+
+[tree-sitter](https://tree-sitter.github.io/) splits each Python file along its syntax tree; Markdown is split by headings.
+
+| Chunk type | What it cites |
+|---|---|
+| `function` / `method` | The whole definition, including decorators and the comment block directly above it. Nested functions stay inside their parent. |
+| `class_skeleton` | The class header and docstring only. Its text also lists the class members with their line numbers. |
+| `class_attributes` | Class-level fields and variables. |
+| `module` | Imports, constants and other top-level code. |
+| `doc_section` | One Markdown heading section (English docs only). |
+
+- **Every non-blank Python line is cited by exactly one chunk.**
+- **Chunks over about 1,500 tokens are split at statement boundaries.**
+- **Near-duplicates are flagged, never removed.** Detection uses MinHash and LSH, confirmed with exact Jaccard similarity ≥ 0.85, and stored in `near_duplicate_of`.
+- **Every chunk gets a `role`:** `source`, `test`, `example`, `docs` or `script`.
+- **On FastAPI:** 10,481 chunks from 1,236 files in about 6 s, with 706 chunks flagged as near-duplicates. Output is `data/processed/<repo>/chunks.jsonl` plus `manifest.json`.
+
+### Phase 2: Retrieval
+
+`repomind search` combines five steps:
+
+1. **BM25** with a code-aware tokenizer: `get_request_handler` matches both its exact name and "request handler".
+2. **Vector search** with [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5), using exact cosine similarity over a NumPy matrix.
+3. **Reciprocal Rank Fusion,** which combines result *positions*, never raw scores.
+4. **Near-duplicate collapse.**
+5. **Role weights:** source and docs 1.0, example 0.8, test and script 0.5. Pass `--roles test` to ask for tests explicitly.
+
+**Why `transformers` is pinned below 5:** `jina-embeddings-v2-base-code` needs `trust_remote_code=True`, which runs Python code downloaded from Hugging Face inside your process.
+- **Both the weights and the code repo are pinned to exact commits,** and the code was reviewed at that commit. The code lives in a *separate* repo, so pinning only the model wouldn't pin what actually runs.
+- **That 2024 code doesn't load on transformers 5.x.** Patching it piece by piece risked vectors that were silently wrong, so the project pins `transformers>=4.48,<5`.
+
+### Phase 3: Agent
+
+`repomind ask "..."` runs the agent loop with four tools: `search`, `read_lines`, `find_definition` and `find_callers`. It checks every citation and labels the answer `verified`, `partially_verified`, `not_in_repo` or `unverified`. `repomind eval agent` scores it on [`evals/agent.jsonl`](evals/agent.jsonl), which holds key facts for each question, plus two questions the repo can't answer, each with "trap" answers that must not be given.
+
+| Role | Model (free tier) | Limits |
+|---|---|---|
+| Development (`ask`) | Gemini `gemini-3.5-flash-lite` | Daily limit unknown: not reached at 49 requests in one day. Fast (about 1 s), no thinking tokens. |
+| Scored eval | Gemini `gemini-4-hydrogen` | 20 requests/day (learned from a 429); runs capped at 18 requests and 4 tool rounds |
+| Independent judge | Groq `openai/gpt-oss-120b` | 1,000 requests/day, 8,000 tokens/min |
+
+Keys go in `.env` (gitignored); see `.env.example`. The provider is chosen with one `provider:model` string, so adding Claude later means writing one adapter file.
+
+### Phase 4: MCP server
+
+`repomind mcp` serves the tool registry over stdio, using the official MCP Python SDK (`mcp` v2, low-level `Server`, which keeps our JSON schemas exactly).
+
+**Register with Claude Code** (user scope):
+
+```bash
+claude mcp add --transport stdio --scope user repomind -- \
+  D:\projects\repomind\.venv\Scripts\repomind.exe mcp --data-dir D:\projects\repomind\data
+claude mcp list        # repomind: ... - Connected
+```
+
+- **Use absolute paths.** The client starts the server from its own working directory.
+- **Use `--scope user`.** A `--scope local` registration showed up in `claude mcp list` but **not in the VS Code extension's MCP panel**, while a user-scope one does. User scope lives in `~/.claude.json`, outside this repo.
+- **In a new session,** `/mcp` lists the tools as `mcp__repomind__*`. Allow `mcp__repomind__*` to skip the per-tool permission prompts.
+- **The index loads on the first tool call** (about 4 s). The first `search` also loads bge-small (about 15 s on the GPU).
+
+**Security.** Over MCP, *any* client's model can call these tools, and those models can be steered by prompt injection. So the server is safe whatever the caller asks for:
+- **stdio only,** no network port.
+- **Read-only tools, no shell.** The only subprocess is a fixed `git rev-parse HEAD` at startup.
+- **`read_lines` opens only indexed `.py`/`.md` files,** never `.git/`, and paths must stay inside the repo after `..` and symlinks are resolved.
+- **Bounded outputs.**
+- **Tool results contain repository text, which clients must treat as data, not instructions.** The server's `instructions` say so too.
+
+**Testing:**
+
+| How | Command |
+|---|---|
+| Automated tests (in-memory SDK `Client`) | `pytest tests/test_mcp_server.py` |
+| End-to-end over real stdio | `python scripts/mcp_check.py` |
+| Official MCP Inspector | `npx @modelcontextprotocol/inspector --cli <repomind.exe> mcp --data-dir <data> --method tools/list` |
 
 ## Layout
 
 ```
 src/repomind/
-├── cli.py                 # `repomind ingest`
-├── config.py              # chunk budget, dedup thresholds
-├── ingest/
-│   ├── repo.py            # clone, file walking and filtering, role tagging
-│   ├── chunkers/          # python.py (tree-sitter), markdown.py
-│   ├── splitting.py       # budget-based splitting at clean boundaries
-│   ├── dedup.py           # MinHash + LSH near-duplicate detection
-│   └── pipeline.py        # walk → chunk → ids → dedup → write
-├── mcp_server.py          # Phase 4: registry -> MCP (stdio), read-only
-├── tools/                 # search, read_lines, find_definition, find_callers (shared by agent + MCP)
-├── agent/                 # loop, citation checks, independent judge
-├── llm/                   # provider adapters (Gemini, Groq), retries, cache, quota tracking
-├── retrieval/
-│   ├── text.py            # header for each chunk + code-aware tokenizer
-│   ├── bm25.py            # BM25 from scratch
-│   ├── embed.py           # pinned models, token-budget batching on the GPU
-│   ├── vector_index.py    # exact cosine search over a NumPy matrix
-│   └── hybrid.py          # RRF, duplicate collapse, role weights
-└── evals/retrieval_eval.py
-evals/                     # retrieval.jsonl (questions + answers), results/
-tests/                     # fixture files with exact expected line ranges, retrieval unit tests
+├── cli.py              # ingest | index | search | ask | eval | mcp
+├── ingest/             # tree-sitter + markdown chunkers, splitting, MinHash dedup, pipeline
+├── retrieval/          # tokenizer, BM25, pinned embeddings, NumPy index, hybrid RRF
+├── tools/              # search, read_lines, find_definition, find_callers (agent + MCP)
+├── agent/              # loop, prompts, citation checks, Groq judge
+├── llm/                # Gemini / Groq adapters, retries, cache, quota tracking
+├── evals/              # retrieval + agent eval runners
+└── mcp_server.py       # registry -> MCP over stdio
+evals/                  # retrieval.jsonl, agent.jsonl, results/
+scripts/mcp_check.py    # end-to-end MCP check
+tests/                  # 44 tests, no network needed
 ```

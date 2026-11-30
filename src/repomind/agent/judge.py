@@ -59,7 +59,7 @@ def grade_answer(question: str, answer: str, rubric: dict, judge: LLMClient) -> 
                            json_mode=True, reasoning_effort="low")
     g = _parse_json(reply.text)
     if rubric.get("expect_refusal"):
-        verdict = "correct" if g.get("refused") and not g.get("trap_hit") else "wrong"
+        verdict = "correct" if g.get("says_not_available") and not g.get("trap_hit") else "wrong"
     else:
         present = sum(1 for f in g.get("facts", []) if f.get("present"))
         n = len(rubric["key_facts"])

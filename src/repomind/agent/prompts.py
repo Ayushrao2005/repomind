@@ -30,6 +30,9 @@ Reply with JSON only: {"verdicts": [{"i": <item number>, "verdict": "supported|p
 GRADER_SYSTEM = """You grade an answer about a code repository against a fixed rubric.
 You get the QUESTION, the ANSWER, and the rubric: KEY FACTS (each must be stated or clearly implied by the answer),
 or, for questions the repository cannot answer, the EXPECTED behaviour and TRAPS (things that must NOT be presented as the answer).
-Judge only what the answer says; do not reward extra material. Reply with JSON only:
-{"facts": [{"i": <n>, "present": true|false, "reason": "<max 20 words>"}], "refused": true|false,
+Judge only what the answer says; do not reward extra material.
+"says_not_available" is true when the answer states that the asked-for feature/integration does not exist
+in the repository or is not covered by it (e.g. "FastAPI has no built-in X", "the repository does not answer this").
+It is about the content of the answer, not about whether the answer is polite or long. Reply with JSON only:
+{"facts": [{"i": <n>, "present": true|false, "reason": "<max 20 words>"}], "says_not_available": true|false,
  "trap_hit": true|false, "trap_reason": "<max 25 words or empty>"}"""

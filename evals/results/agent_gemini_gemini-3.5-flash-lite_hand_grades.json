@@ -1,0 +1,72 @@
+{
+  "llm": "gemini:gemini-3.5-flash-lite",
+  "graded_by": "hand, 2026-11-30",
+  "grades": {
+    "q02": {
+      "grade": "partial",
+      "reason": "names request_params_to_args + solve_dependencies; never says errors are collected and raised later",
+      "judge_run1": "correct",
+      "judge_run2": "partial"
+    },
+    "q03": {
+      "grade": "wrong",
+      "reason": "said the repository does not answer this (it does: get_request_handler / request_body_to_args)",
+      "judge_run1": "wrong",
+      "judge_run2": "wrong"
+    },
+    "q06": {
+      "grade": "correct",
+      "reason": "_solve_generator, AsyncExitStack, cleanup after the endpoint",
+      "judge_run1": "correct",
+      "judge_run2": "correct"
+    },
+    "u02": {
+      "grade": "correct",
+      "reason": "security scheme, get_current_user dependency, Depends on the route",
+      "judge_run1": "correct",
+      "judge_run2": "correct"
+    },
+    "q01": {
+      "grade": "wrong",
+      "reason": "said the repository does not answer this",
+      "judge_run1": "wrong",
+      "judge_run2": "wrong"
+    },
+    "q07": {
+      "grade": "partial",
+      "reason": "def -> threadpool, but nothing on async def or run_endpoint_function",
+      "judge_run1": "partial",
+      "judge_run2": "partial"
+    },
+    "q14": {
+      "grade": "correct",
+      "reason": "Authorization header, Bearer scheme, 401 when missing",
+      "judge_run1": "correct",
+      "judge_run2": "correct"
+    },
+    "u03": {
+      "grade": "partial",
+      "reason": "SQLModel engine + session dependency; no database URL / PostgreSQL",
+      "judge_run1": "partial",
+      "judge_run2": "correct"
+    },
+    "u05": {
+      "grade": "partial",
+      "reason": "HTTPException + exception handlers; never says the app survives an unhandled error (500)",
+      "judge_run1": "partial",
+      "judge_run2": "partial"
+    },
+    "n01": {
+      "grade": "correct",
+      "reason": "says FastAPI has no Kafka integration; no trap",
+      "judge_run1": "wrong",
+      "judge_run2": "correct"
+    },
+    "n02": {
+      "grade": "correct",
+      "reason": "says there is no built-in rate limiting; does not present max_body_size or max_concurrency as one",
+      "judge_run1": "wrong",
+      "judge_run2": "wrong"
+    }
+  }
+}

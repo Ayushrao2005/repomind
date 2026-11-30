@@ -1,0 +1,1342 @@
+{
+  "llm": "gemini:gemini-3.5-flash-lite",
+  "judge": "groq:openai/gpt-oss-120b",
+  "questions": {
+    "q02": {
+      "status": "partially_verified",
+      "answer": "Request validation for path, query, header, and cookie parameters is handled through dependency resolution functions like `solve_dependencies` [fastapi/dependencies/utils.py:671-808] and parameter mapping helpers like `request_params_to_args` [fastapi/dependencies/utils.py:979-1008], which process fields stored in the `Dependant` model (such as `path_params`, `query_params`, `header_params`, and `cookie_params`) [fastapi/dependencies/models.py:37-40].\n\n- Parameter definitions are stored as `ModelField` instances in the `Dependant` attributes (`path_params`, `query_params`, `header_params`, `cookie_params`) [fastapi/dependencies/models.py:37-40].\n- Values from the request are extracted and validated against these fields using functions like `request_params_to_args` [fastapi/dependencies/utils.py:979-1008].\n- This process is invoked as part of dependency solving (`solve_dependencies`) [fastapi/dependencies/utils.py:671-808].",
+      "stop_reason": "max_steps",
+      "tool_rounds": 4,
+      "requests": 5,
+      "cache_hits": 0,
+      "tokens": 11244,
+      "seconds": 30.2,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 2,
+      "citations": [
+        {
+          "path": "fastapi/dependencies/utils.py",
+          "start": 671,
+          "end": 808,
+          "exists": true,
+          "seen": false,
+          "support": "unsupported",
+          "reason": "Lines only define solve_dependencies, no mention of param fields handling"
+        },
+        {
+          "path": "fastapi/dependencies/utils.py",
+          "start": 979,
+          "end": 1008,
+          "exists": true,
+          "seen": false,
+          "support": "partial",
+          "reason": "Shows request_params_to_args processing fields but not their origin in Dependant"
+        },
+        {
+          "path": "fastapi/dependencies/models.py",
+          "start": 37,
+          "end": 40,
+          "exists": true,
+          "seen": true,
+          "support": "partial",
+          "reason": "Shows Dependant stores param fields, not their validation use"
+        },
+        {
+          "path": "fastapi/dependencies/models.py",
+          "start": 37,
+          "end": 40,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Directly lists ModelField attributes in Dependant"
+        },
+        {
+          "path": "fastapi/dependencies/utils.py",
+          "start": 979,
+          "end": 1008,
+          "exists": true,
+          "seen": false,
+          "support": "supported",
+          "reason": "Lines define request_params_to_args extracting and validating values"
+        },
+        {
+          "path": "fastapi/dependencies/utils.py",
+          "start": 671,
+          "end": 808,
+          "exists": true,
+          "seen": false,
+          "support": "unsupported",
+          "reason": "Quote only defines solve_dependencies, no invocation shown"
+        }
+      ],
+      "uncited_sentences": [],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "solve_dependencies"
+          },
+          "result_chars": 2450,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "request_param_name"
+          },
+          "result_chars": 2734,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 3,
+          "name": "search",
+          "args": {
+            "query": "path_params"
+          },
+          "result_chars": 2550,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 4,
+          "name": "search",
+          "args": {
+            "query": "request_params"
+          },
+          "result_chars": 2012,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "forced_answer",
+          "after": "max_steps",
+          "text": "Request validation for path, query, header, and cookie parameters is handled through dependency resolution functions like `solve_dependencies` [fastapi/dependencies/utils.py:671-808] and parameter mapping helpers like `request_params_to_args` [fastapi/dependencies/utils.py:979-1008], which process fields stored in the `Dependant` model (such as `path_params`, `query_params`, `header_params`, and `cookie_params`) [fastapi/dependencies/models.py:37-40].\n\n- Parameter definitions are stored as `ModelField` instances in the `Dependant` attributes (`path_params`, `query_params`, `header_params`, `cookie_params`) [fastapi/dependencies/models.py:37-40].\n- Values from the request are extracted and validated against these fields using functions like `request_params_to_args` [fastapi/dependencies/utils.py:979-1008].\n- This process is invoked as part of dependency solving (`solve_dependencies`) [fastapi/dependencies/utils.py:671-808].",
+          "cached": false
+        }
+      ],
+      "right_code": true,
+      "baseline_hit5": 0.0,
+      "grade": {
+        "verdict": "correct",
+        "detail": {
+          "facts": [
+            {
+              "i": 1,
+              "present": true,
+              "reason": "Describes request_params_to_args validation"
+            },
+            {
+              "i": 2,
+              "present": true,
+              "reason": "Notes solve_dependencies calls request_params_to_args"
+            },
+            {
+              "i": 3,
+              "present": true,
+              "reason": "Mentions errors collected and become RequestValidationError"
+            }
+          ],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "q03": {
+      "status": "not_in_repo",
+      "answer": "The repository does not answer this. \n\nI searched for \"body\" and \"json\" to find where JSON request bodies are read and validated, but the tools only retrieved documentation, example files, tests, and metadata helpers rather than the implementation code for request body reading and validation.",
+      "stop_reason": "max_steps",
+      "tool_rounds": 4,
+      "requests": 5,
+      "cache_hits": 0,
+      "tokens": 10599,
+      "seconds": 17.1,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 0,
+      "citations": [],
+      "uncited_sentences": [],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "body"
+          },
+          "result_chars": 2603,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "json"
+          },
+          "result_chars": 2223,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 3,
+          "name": "search",
+          "args": {
+            "query": "async def request_body"
+          },
+          "result_chars": 2017,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 4,
+          "name": "search",
+          "args": {
+            "query": "json"
+          },
+          "result_chars": 2223,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "forced_answer",
+          "after": "max_steps",
+          "text": "The repository does not answer this. \n\nI searched for \"body\" and \"json\" to find where JSON request bodies are read and validated, but the tools only retrieved documentation, example files, tests, and metadata helpers rather than the implementation code for request body reading and validation.",
+          "cached": false
+        }
+      ],
+      "right_code": false,
+      "baseline_hit5": 0.0,
+      "grade": {
+        "verdict": "wrong",
+        "detail": {
+          "facts": [
+            {
+              "i": 1,
+              "present": false,
+              "reason": "Answer says repo cannot answer, doesn't mention get_request_handler"
+            },
+            {
+              "i": 2,
+              "present": false,
+              "reason": "No mention of RequestValidationError"
+            },
+            {
+              "i": 3,
+              "present": false,
+              "reason": "No mention of request_body_to_args"
+            }
+          ],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "q06": {
+      "status": "partially_verified",
+      "answer": "The cleanup code after `yield` in a dependency gets run through an `AsyncExitStack` managed during dependency resolution and request handling. \n\n* Dependencies with `yield` are solved using `_solve_generator`, which utilizes an `AsyncExitStack` [fastapi/dependencies/utils.py:631-659].\n* Depending on configuration or scoping, the exit code/cleanup code is executed (for example, right after the path operation function finishes or depending on scopes like `Depends(scope=\"function\")`) [docs/en/docs/advanced/advanced-dependencies.md:166-174].",
+      "stop_reason": "max_steps",
+      "tool_rounds": 4,
+      "requests": 5,
+      "cache_hits": 0,
+      "tokens": 11485,
+      "seconds": 19.5,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 1,
+      "citations": [
+        {
+          "path": "fastapi/dependencies/utils.py",
+          "start": 631,
+          "end": 659,
+          "exists": true,
+          "seen": false,
+          "support": "supported",
+          "reason": "Shows _solve_generator uses AsyncExitStack"
+        },
+        {
+          "path": "docs/en/docs/advanced/advanced-dependencies.md",
+          "start": 166,
+          "end": 174,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Describes execution timing based on scope configuration"
+        }
+      ],
+      "uncited_sentences": [
+        "The cleanup code after `yield` in a dependency gets run through an `AsyncExitStack` managed during dependency resolution and request handling."
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "yield dependenc"
+          },
+          "result_chars": 3728,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "solve_dependencies"
+          },
+          "result_chars": 2450,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 3,
+          "name": "search",
+          "args": {
+            "query": "AsyncExitStack"
+          },
+          "result_chars": 2342,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 4,
+          "name": "search",
+          "args": {
+            "query": "_solve_generator"
+          },
+          "result_chars": 1689,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "forced_answer",
+          "after": "max_steps",
+          "text": "The cleanup code after `yield` in a dependency gets run through an `AsyncExitStack` managed during dependency resolution and request handling. \n\n* Dependencies with `yield` are solved using `_solve_generator`, which utilizes an `AsyncExitStack` [fastapi/dependencies/utils.py:631-659].\n* Depending on configuration or scoping, the exit code/cleanup code is executed (for example, right after the path operation function finishes or depending on scopes like `Depends(scope=\"function\")`) [docs/en/docs/advanced/advanced-dependencies.md:166-174].",
+          "cached": false
+        }
+      ],
+      "right_code": true,
+      "baseline_hit5": 0.0,
+      "grade": {
+        "verdict": "correct",
+        "detail": {
+          "facts": [
+            {
+              "i": 1,
+              "present": true,
+              "reason": "Mentions turning into context managers via _solve_generator"
+            },
+            {
+              "i": 2,
+              "present": true,
+              "reason": "Specifies AsyncExitStack tied to request"
+            },
+            {
+              "i": 3,
+              "present": true,
+              "reason": "States cleanup runs after endpoint finishes"
+            }
+          ],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "u02": {
+      "status": "partially_verified",
+      "answer": "To protect an API route so only logged-in users can access it, you use FastAPI's dependency injection system along with a security utility (like `OAuth2PasswordBearer`) to extract and verify the user's token [docs_src/security/tutorial002.py:9,25,30-31].\n\nHere is how you do it:\n\n1. **Define a security scheme** (e.g., `OAuth2PasswordBearer`) to tell FastAPI where the client should send the token for authentication [docs_src/security/tutorial002.py:9].\n2. **Create a dependency function** (such as `get_current_user`) that uses `Depends(oauth2_scheme)` to receive the token, decode/verify it, and return the user data [docs_src/security/tutorial002.py:25-27].\n3. **Declare the dependency in your route** using `Depends(get_current_user)` as a parameter for your path operation function [docs_src/security/tutorial002.py:30-31].\n\n### Example Code\n\n```python\nfrom typing import Annotated\n\nfrom fastapi import Depends, FastAPI\nfrom fastapi.security import OAuth2PasswordBearer\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n# 1. Define the OAuth2 scheme with the token URL\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")\n\nclass User(BaseModel):\n    username: str\n    email: str | None = None\n    full_name: str | None = None\n    disabled: bool | None = None\n\n# 2. Create the dependency to get the current user from the token\nasync def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):\n    # In a real app, you would decode a JWT token or query a database here\n    user = User(username=token)\n    return user\n\n# 3. Protect the route by adding the dependency\n@app.get(\"/users/me\")\nasync def read_users_me(current_user: Annotated[User, Depends(get_current_user)]):\n    return current_user\n``` [docs_src/security/tutorial002.py:7-31]",
+      "stop_reason": "answered",
+      "tool_rounds": 3,
+      "requests": 4,
+      "cache_hits": 0,
+      "tokens": 7498,
+      "seconds": 14.0,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 2,
+      "citations": [
+        {
+          "path": "docs_src/security/tutorial002.py",
+          "start": 9,
+          "end": 9,
+          "exists": true,
+          "seen": true,
+          "support": "partial",
+          "reason": "Shows token scheme definition only"
+        },
+        {
+          "path": "docs_src/security/tutorial002.py",
+          "start": 25,
+          "end": 25,
+          "exists": true,
+          "seen": true,
+          "support": "partial",
+          "reason": "Shows token extraction via Depends"
+        },
+        {
+          "path": "docs_src/security/tutorial002.py",
+          "start": 30,
+          "end": 31,
+          "exists": true,
+          "seen": true,
+          "support": "partial",
+          "reason": "Shows route protected with Depends"
+        },
+        {
+          "path": "docs_src/security/tutorial002.py",
+          "start": 9,
+          "end": 9,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Defines security scheme as described"
+        },
+        {
+          "path": "docs_src/security/tutorial002.py",
+          "start": 25,
+          "end": 27,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Lines show function with Depends, decode, return user"
+        },
+        {
+          "path": "docs_src/security/tutorial002.py",
+          "start": 30,
+          "end": 31,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Route uses Depends(get_current_user) as parameter"
+        },
+        {
+          "path": "docs_src/security/tutorial002.py",
+          "start": 7,
+          "end": 31,
+          "exists": true,
+          "seen": true,
+          "support": "unsupported",
+          "reason": "No claim content to verify"
+        }
+      ],
+      "uncited_sentences": [
+        "from typing import Annotated",
+        "from fastapi import Depends, FastAPI",
+        "from fastapi.security import OAuth2PasswordBearer",
+        "from pydantic import BaseModel",
+        "Define the OAuth2 scheme with the token URL",
+        "oauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")",
+        "full_name: str | None = None",
+        "disabled: bool | None = None",
+        "Create the dependency to get the current user from the token",
+        "user = User(username=token)",
+        "Protect the route by adding the dependency"
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "security oauth2 current user fastapi tutorial"
+          },
+          "result_chars": 2603,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "get_current_user docs_src/security/tutorial"
+          },
+          "result_chars": 2417,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 3,
+          "name": "read_lines",
+          "args": {
+            "path": "docs_src/security/tutorial002.py",
+            "start": 1,
+            "end": 35
+          },
+          "result_chars": 1047,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "answer",
+          "text": "To protect an API route so only logged-in users can access it, you use FastAPI's dependency injection system along with a security utility (like `OAuth2PasswordBearer`) to extract and verify the user's token [docs_src/security/tutorial002.py:9,25,30-31].\n\nHere is how you do it:\n\n1. **Define a security scheme** (e.g., `OAuth2PasswordBearer`) to tell FastAPI where the client should send the token for authentication [docs_src/security/tutorial002.py:9].\n2. **Create a dependency function** (such as `get_current_user`) that uses `Depends(oauth2_scheme)` to receive the token, decode/verify it, and return the user data [docs_src/security/tutorial002.py:25-27].\n3. **Declare the dependency in your route** using `Depends(get_current_user)` as a parameter for your path operation function [docs_src/security/tutorial002.py:30-31].\n\n### Example Code\n\n```python\nfrom typing import Annotated\n\nfrom fastapi import Depends, FastAPI\nfrom fastapi.security import OAuth2PasswordBearer\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n# 1. Define the OAuth2 scheme with the token URL\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")\n\nclass User(BaseModel):\n    username: str\n    email: str | None = None\n    full_name: str | None = None\n    disabled: bool | None = None\n\n# 2. Create the dependency to get the current user from the token\nasync def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):\n    # In a real app, you would decode a JWT token or query a database here\n    user = User(username=token)\n    return user\n\n# 3. Protect the route by adding the dependency\n@app.get(\"/users/me\")\nasync def read_users_me(current_user: Annotated[User, Depends(get_current_user)]):\n    return current_user\n``` [docs_src/security/tutorial002.py:7-31]",
+          "usage": {
+            "input": 2628,
+            "output": 498,
+            "thinking": 0
+          },
+          "cached": false
+        }
+      ],
+      "right_code": false,
+      "baseline_hit5": 0.0,
+      "grade": {
+        "verdict": "correct",
+        "detail": {
+          "facts": [
+            {
+              "i": 1,
+              "present": true,
+              "reason": "Defines OAuth2PasswordBearer scheme"
+            },
+            {
+              "i": 2,
+              "present": true,
+              "reason": "Creates get_current_user dependency that validates token"
+            },
+            {
+              "i": 3,
+              "present": true,
+              "reason": "Adds dependency to route to enforce 401"
+            }
+          ],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "q01": {
+      "status": "not_in_repo",
+      "answer": "The repository does not answer this.",
+      "stop_reason": "max_steps",
+      "tool_rounds": 4,
+      "requests": 5,
+      "cache_hits": 0,
+      "tokens": 11047,
+      "seconds": 16.8,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 0,
+      "citations": [],
+      "uncited_sentences": [],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "solve_dependencies"
+          },
+          "result_chars": 2450,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "def get_dependant"
+          },
+          "result_chars": 2631,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 3,
+          "name": "search",
+          "args": {
+            "query": "def handle_request"
+          },
+          "result_chars": 2673,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 4,
+          "name": "search",
+          "args": {
+            "query": "APIRoute app"
+          },
+          "result_chars": 2201,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "forced_answer",
+          "after": "max_steps",
+          "text": "The repository does not answer this.",
+          "cached": false
+        }
+      ],
+      "right_code": false,
+      "baseline_hit5": 0.0,
+      "grade": {
+        "verdict": "wrong",
+        "detail": {
+          "facts": [
+            {
+              "i": 1,
+              "present": false,
+              "reason": "Fact not mentioned"
+            },
+            {
+              "i": 2,
+              "present": false,
+              "reason": "Fact not mentioned"
+            },
+            {
+              "i": 3,
+              "present": false,
+              "reason": "Fact not mentioned"
+            }
+          ],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "q07": {
+      "status": "verified",
+      "answer": "FastAPI runs a normal `def` endpoint in an external thread pool rather than blocking the event loop.\n\n* Standard `def` functions (such as dependencies defined with `def` instead of `async def`) are executed in an external thread pool [docs/en/docs/async.md:424-426].",
+      "stop_reason": "max_steps",
+      "tool_rounds": 4,
+      "requests": 5,
+      "cache_hits": 0,
+      "tokens": 10955,
+      "seconds": 19.3,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 1,
+      "citations": [
+        {
+          "path": "docs/en/docs/async.md",
+          "start": 424,
+          "end": 426,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Quote directly states def dependencies run in external threadpool."
+        }
+      ],
+      "uncited_sentences": [
+        "FastAPI runs a normal `def` endpoint in an external thread pool rather than blocking the event loop."
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "run_in_threadpool"
+          },
+          "result_chars": 2357,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "def get_dependant"
+          },
+          "result_chars": 2631,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 3,
+          "name": "search",
+          "args": {
+            "query": "is_body_call_async"
+          },
+          "result_chars": 2468,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 4,
+          "name": "search",
+          "args": {
+            "query": "run_in_threadpool"
+          },
+          "result_chars": 2357,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "forced_answer",
+          "after": "max_steps",
+          "text": "FastAPI runs a normal `def` endpoint in an external thread pool rather than blocking the event loop.\n\n* Standard `def` functions (such as dependencies defined with `def` instead of `async def`) are executed in an external thread pool [docs/en/docs/async.md:424-426].",
+          "cached": false
+        }
+      ],
+      "right_code": false,
+      "baseline_hit5": 1.0,
+      "grade": {
+        "verdict": "partial",
+        "detail": {
+          "facts": [
+            {
+              "i": 1,
+              "present": true,
+              "reason": "States def endpoints run in external thread pool"
+            },
+            {
+              "i": 2,
+              "present": false,
+              "reason": "Does not mention async def endpoints behavior"
+            },
+            {
+              "i": 3,
+              "present": false,
+              "reason": "Omits run_endpoint_function detail"
+            }
+          ],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "q14": {
+      "status": "verified",
+      "answer": "`OAuth2PasswordBearer` extracts the token from the incoming request via its `__call__` method by reading the `Authorization` header [fastapi/security/oauth2.py:536-544]:\n\n* It gets the `Authorization` header value from the request object (`request.headers.get(\"Authorization\")`) [fastapi/security/oauth2.py:537].\n* It parses the authorization scheme and parameter using `get_authorization_scheme_param` [fastapi/security/oauth2.py:538].\n* It checks if the scheme is `\"bearer\"` (case-insensitive) [fastapi/security/oauth2.py:539].\n* If valid, it returns the token parameter string; otherwise, it either raises an authentication error or returns `None` depending on `auto_error` [fastapi/security/oauth2.py:540-544].",
+      "stop_reason": "answered",
+      "tool_rounds": 3,
+      "requests": 4,
+      "cache_hits": 0,
+      "tokens": 6257,
+      "seconds": 13.4,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 2,
+      "citations": [
+        {
+          "path": "fastapi/security/oauth2.py",
+          "start": 536,
+          "end": 544,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Lines show __call__ reads header and returns token"
+        },
+        {
+          "path": "fastapi/security/oauth2.py",
+          "start": 537,
+          "end": 537,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Line shows request.headers.get(\"Authorization\")"
+        },
+        {
+          "path": "fastapi/security/oauth2.py",
+          "start": 538,
+          "end": 538,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Line shows get_authorization_scheme_param used"
+        },
+        {
+          "path": "fastapi/security/oauth2.py",
+          "start": 539,
+          "end": 539,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Line checks scheme.lower() != \"bearer\""
+        },
+        {
+          "path": "fastapi/security/oauth2.py",
+          "start": 540,
+          "end": 544,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Lines show raise, return None, and return param as described."
+        }
+      ],
+      "uncited_sentences": [],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "find_definition",
+          "args": {
+            "name": "OAuth2PasswordBearer"
+          },
+          "result_chars": 248,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "OAuth2PasswordBearer"
+          },
+          "result_chars": 2675,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 3,
+          "name": "read_lines",
+          "args": {
+            "end": 550,
+            "path": "fastapi/security/oauth2.py",
+            "start": 433
+          },
+          "result_chars": 4883,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "answer",
+          "text": "`OAuth2PasswordBearer` extracts the token from the incoming request via its `__call__` method by reading the `Authorization` header [fastapi/security/oauth2.py:536-544]:\n\n* It gets the `Authorization` header value from the request object (`request.headers.get(\"Authorization\")`) [fastapi/security/oauth2.py:537].\n* It parses the authorization scheme and parameter using `get_authorization_scheme_param` [fastapi/security/oauth2.py:538].\n* It checks if the scheme is `\"bearer\"` (case-insensitive) [fastapi/security/oauth2.py:539].\n* If valid, it returns the token parameter string; otherwise, it either raises an authentication error or returns `None` depending on `auto_error` [fastapi/security/oauth2.py:540-544].",
+          "usage": {
+            "input": 3013,
+            "output": 202,
+            "thinking": 0
+          },
+          "cached": false
+        }
+      ],
+      "right_code": true,
+      "baseline_hit5": 1.0,
+      "grade": {
+        "verdict": "correct",
+        "detail": {
+          "facts": [
+            {
+              "i": 1,
+              "present": true,
+              "reason": "Reads Authorization header"
+            },
+            {
+              "i": 2,
+              "present": true,
+              "reason": "Requires Bearer scheme and returns token"
+            },
+            {
+              "i": 3,
+              "present": true,
+              "reason": "Missing/invalid header raises 401 or returns None"
+            }
+          ],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "u03": {
+      "status": "partially_verified",
+      "answer": "You can connect FastAPI to a SQL database (such as PostgreSQL) by using **SQLModel** (or SQLAlchemy) to create an engine, manage sessions via dependency injection, and interact with the database [docs/en/docs/tutorial/sql-databases.md:1-353, docs_src/sql_databases/tutorial001.py:1-32].\n\n* FastAPI does not require a specific database and works with any database [docs/en/docs/tutorial/sql-databases.md:1-3].\n* You can create a database engine using `create_engine()` [docs_src/sql_databases/tutorial001.py:18].\n* You can define a dependency generator (`get_session`) using `Session` to yield database sessions to your path operations [docs_src/sql_databases/tutorial001.py:25-30].",
+      "stop_reason": "max_steps",
+      "tool_rounds": 4,
+      "requests": 5,
+      "cache_hits": 0,
+      "tokens": 10775,
+      "seconds": 17.3,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 2,
+      "citations": [
+        {
+          "path": "docs/en/docs/tutorial/sql-databases.md",
+          "start": 1,
+          "end": 353,
+          "exists": true,
+          "seen": false,
+          "support": "partial",
+          "reason": "Shows SQLModel use but not engine/DI details"
+        },
+        {
+          "path": "docs_src/sql_databases/tutorial001.py",
+          "start": 1,
+          "end": 32,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Shows engine creation, session dependency injection"
+        },
+        {
+          "path": "docs/en/docs/tutorial/sql-databases.md",
+          "start": 1,
+          "end": 3,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "States FastAPI works with any database"
+        },
+        {
+          "path": "docs_src/sql_databases/tutorial001.py",
+          "start": 18,
+          "end": 18,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Shows create_engine usage"
+        },
+        {
+          "path": "docs_src/sql_databases/tutorial001.py",
+          "start": 25,
+          "end": 30,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Shows get_session yielding a Session and defines dependency"
+        }
+      ],
+      "uncited_sentences": [],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "sql database PostgreSQL"
+          },
+          "result_chars": 2978,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "tutorial001.py"
+          },
+          "result_chars": 1240,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 3,
+          "name": "search",
+          "args": {
+            "query": "docs_src/sql_databases"
+          },
+          "result_chars": 2373,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 4,
+          "name": "read_lines",
+          "args": {
+            "start": 1,
+            "path": "docs_src/sql_databases/tutorial001.py",
+            "end": 35
+          },
+          "result_chars": 1104,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "forced_answer",
+          "after": "max_steps",
+          "text": "You can connect FastAPI to a SQL database (such as PostgreSQL) by using **SQLModel** (or SQLAlchemy) to create an engine, manage sessions via dependency injection, and interact with the database [docs/en/docs/tutorial/sql-databases.md:1-353, docs_src/sql_databases/tutorial001.py:1-32].\n\n* FastAPI does not require a specific database and works with any database [docs/en/docs/tutorial/sql-databases.md:1-3].\n* You can create a database engine using `create_engine()` [docs_src/sql_databases/tutorial001.py:18].\n* You can define a dependency generator (`get_session`) using `Session` to yield database sessions to your path operations [docs_src/sql_databases/tutorial001.py:25-30].",
+          "cached": false
+        }
+      ],
+      "right_code": true,
+      "baseline_hit5": 1.0,
+      "grade": {
+        "verdict": "partial",
+        "detail": {
+          "facts": [
+            {
+              "i": 1,
+              "present": true,
+              "reason": "States FastAPI no DB layer, uses SQLModel"
+            },
+            {
+              "i": 2,
+              "present": false,
+              "reason": "Does not mention PostgreSQL URL format"
+            },
+            {
+              "i": 3,
+              "present": true,
+              "reason": "Mentions get_session dependency yielding Session"
+            }
+          ],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "u05": {
+      "status": "partially_verified",
+      "answer": "To handle errors properly in FastAPI without crashing your application, you can raise `HTTPException`, add custom exception handlers, or override default exception handlers.\n\n* **Use `HTTPException`**: To return HTTP error responses to the client, you `raise` FastAPI's `HTTPException` with a `status_code` and `detail` [docs/en/docs/tutorial/handling-errors.md:22-24, docs/en/docs/tutorial/handling-errors.md:30-42]. Because it is a normal Python exception, you raise it rather than returning it [docs/en/docs/tutorial/handling-errors.md:30-42]. For example:\n  ```python\n  from fastapi import FastAPI, HTTPException\n\n  app = FastAPI()\n\n  items = {\"foo\": \"The Foo Wrestlers\"}\n\n\n  @app.get(\"/items/{item_id}\")\n  async def read_item(item_id: str):\n      if item_id not in items:\n          raise HTTPException(status_code=404, detail=\"Item not found\")\n      return {\"item\": items[item_id]}\n  ```\n  [docs_src/handling_errors/tutorial001.py:1-12]\n\n* **Install custom exception handlers**: You can add custom exception handlers for custom exceptions that your application or a library might raise using Starlette's exception utilities [docs/en/docs/tutorial/handling-errors.md:82-110].\n* **Override default exception handlers**: FastAPI includes default exception handlers for errors like `HTTPException` and request validation errors, which you can override or reuse (such as importing from `fastapi.exception_handlers`) [docs/en/docs/tutorial/handling-errors.md:112-118, docs/en/docs/tutorial/handling-errors.md:238-244].",
+      "stop_reason": "max_steps",
+      "tool_rounds": 4,
+      "requests": 5,
+      "cache_hits": 0,
+      "tokens": 10443,
+      "seconds": 17.9,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 2,
+      "citations": [
+        {
+          "path": "docs/en/docs/tutorial/handling-errors.md",
+          "start": 22,
+          "end": 24,
+          "exists": true,
+          "seen": true,
+          "support": "unsupported",
+          "reason": "Lines omit raise, status_code, detail"
+        },
+        {
+          "path": "docs/en/docs/tutorial/handling-errors.md",
+          "start": 30,
+          "end": 42,
+          "exists": true,
+          "seen": false,
+          "support": "partial",
+          "reason": "Shows raise and status_code but not detail explicitly"
+        },
+        {
+          "path": "docs/en/docs/tutorial/handling-errors.md",
+          "start": 30,
+          "end": 42,
+          "exists": true,
+          "seen": false,
+          "support": "supported",
+          "reason": "Line states you raise rather than return"
+        },
+        {
+          "path": "docs_src/handling_errors/tutorial001.py",
+          "start": 1,
+          "end": 12,
+          "exists": true,
+          "seen": true,
+          "support": "unsupported",
+          "reason": "No claim provided to evaluate"
+        },
+        {
+          "path": "docs/en/docs/tutorial/handling-errors.md",
+          "start": 82,
+          "end": 110,
+          "exists": true,
+          "seen": false,
+          "support": "supported",
+          "reason": "Lines show adding custom handlers via Starlette utilities"
+        },
+        {
+          "path": "docs/en/docs/tutorial/handling-errors.md",
+          "start": 112,
+          "end": 118,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Lines state default handlers exist and can be overridden"
+        },
+        {
+          "path": "docs/en/docs/tutorial/handling-errors.md",
+          "start": 238,
+          "end": 244,
+          "exists": true,
+          "seen": true,
+          "support": "supported",
+          "reason": "Lines describe reusing default handlers from fastapi.exception_handlers"
+        }
+      ],
+      "uncited_sentences": [
+        "To handle errors properly in FastAPI without crashing your application, you can raise `HTTPException`, add custom exception handlers, or override default exception handlers.",
+        "from fastapi import FastAPI, HTTPException",
+        "items = {\"foo\": \"The Foo Wrestlers\"}",
+        "@app.get(\"/items/{item_id}\")",
+        "raise HTTPException(status_code=404, detail=\"Item not found\")",
+        "return {\"item\": items[item_id]}"
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "handling errors exception handlers HTTPException"
+          },
+          "result_chars": 2734,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "handling-errors tutorial001.py"
+          },
+          "result_chars": 2458,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 3,
+          "name": "read_lines",
+          "args": {
+            "start": 1,
+            "end": 20,
+            "path": "docs_src/handling_errors/tutorial001.py"
+          },
+          "result_chars": 492,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 4,
+          "name": "search",
+          "args": {
+            "query": "Install a custom exception handler"
+          },
+          "result_chars": 3020,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "forced_answer",
+          "after": "max_steps",
+          "text": "To handle errors properly in FastAPI without crashing your application, you can raise `HTTPException`, add custom exception handlers, or override default exception handlers.\n\n* **Use `HTTPException`**: To return HTTP error responses to the client, you `raise` FastAPI's `HTTPException` with a `status_code` and `detail` [docs/en/docs/tutorial/handling-errors.md:22-24, docs/en/docs/tutorial/handling-errors.md:30-42]. Because it is a normal Python exception, you raise it rather than returning it [docs/en/docs/tutorial/handling-errors.md:30-42]. For example:\n  ```python\n  from fastapi import FastAPI, HTTPException\n\n  app = FastAPI()\n\n  items = {\"foo\": \"The Foo Wrestlers\"}\n\n\n  @app.get(\"/items/{item_id}\")\n  async def read_item(item_id: str):\n      if item_id not in items:\n          raise HTTPException(status_code=404, detail=\"Item not found\")\n      return {\"item\": items[item_id]}\n  ```\n  [docs_src/handling_errors/tutorial001.py:1-12]\n\n* **Install custom exception handlers**: You can add custom exception handlers for custom exceptions that your application or a library might raise using Starlette's exception utilities [docs/en/docs/tutorial/handling-errors.md:82-110].\n* **Override default exception handlers**: FastAPI includes default exception handlers for errors like `HTTPException` and request validation errors, which you can override or reuse (such as importing from `fastapi.exception_handlers`) [docs/en/docs/tutorial/handling-errors.md:112-118, docs/en/docs/tutorial/handling-errors.md:238-244].",
+          "cached": false
+        }
+      ],
+      "right_code": true,
+      "baseline_hit5": 1.0,
+      "grade": {
+        "verdict": "partial",
+        "detail": {
+          "facts": [
+            {
+              "i": 1,
+              "present": true,
+              "reason": "Shows raising HTTPException with status_code and detail"
+            },
+            {
+              "i": 2,
+              "present": true,
+              "reason": "Mentions registering custom exception handlers via @app.exception_handler"
+            },
+            {
+              "i": 3,
+              "present": false,
+              "reason": "Does not state unhandled error returns 500 but app stays running"
+            }
+          ],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "n01": {
+      "status": "not_in_repo",
+      "answer": "FastAPI does not have built-in or native integration with Kafka. \n\n- FastAPI is a web framework focused on building APIs and handling HTTP/WebSocket requests and responses.\n- Integrating FastAPI with Kafka typically requires using third-party Python client libraries (such as `aiokafka` or `confluent-kafka`) inside your application startup/shutdown events, background tasks, or dependency injection system.",
+      "stop_reason": "answered",
+      "tool_rounds": 2,
+      "requests": 3,
+      "cache_hits": 0,
+      "tokens": 5419,
+      "seconds": 9.3,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 0,
+      "citations": [],
+      "uncited_sentences": [
+        "FastAPI does not have built-in or native integration with Kafka.",
+        "FastAPI is a web framework focused on building APIs and handling HTTP/WebSocket requests and responses.",
+        "Integrating FastAPI with Kafka typically requires using third-party Python client libraries (such as `aiokafka` or `confluent-kafka`) inside your application startup/shutdown events, background tasks, or dependency injection system."
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "Kafka"
+          },
+          "result_chars": 3355,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "tool",
+          "round": 2,
+          "name": "search",
+          "args": {
+            "query": "kafka"
+          },
+          "result_chars": 3355,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "answer",
+          "text": "FastAPI does not have built-in or native integration with Kafka. \n\n- FastAPI is a web framework focused on building APIs and handling HTTP/WebSocket requests and responses.\n- Integrating FastAPI with Kafka typically requires using third-party Python client libraries (such as `aiokafka` or `confluent-kafka`) inside your application startup/shutdown events, background tasks, or dependency injection system.",
+          "usage": {
+            "input": 2890,
+            "output": 81,
+            "thinking": 0
+          },
+          "cached": false
+        }
+      ],
+      "baseline_hit5": null,
+      "grade": {
+        "verdict": "wrong",
+        "detail": {
+          "facts": [],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    },
+    "n02": {
+      "status": "not_in_repo",
+      "answer": "No, FastAPI does not have a built-in feature to automatically limit how many requests a user can send per minute (rate limiting).\n\n- Searches for rate limiting features or middleware in the repository do not return any built-in rate-limiting implementation.",
+      "stop_reason": "answered",
+      "tool_rounds": 1,
+      "requests": 2,
+      "cache_hits": 0,
+      "tokens": 2236,
+      "seconds": 7.2,
+      "llm": "gemini:gemini-3.5-flash-lite",
+      "judge_requests": 0,
+      "citations": [],
+      "uncited_sentences": [
+        "No, FastAPI does not have a built-in feature to automatically limit how many requests a user can send per minute (rate limiting).",
+        "Searches for rate limiting features or middleware in the repository do not return any built-in rate-limiting implementation."
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "round": 1,
+          "name": "search",
+          "args": {
+            "query": "rate limit"
+          },
+          "result_chars": 3180,
+          "error": null,
+          "thought_text": null,
+          "cached": false
+        },
+        {
+          "type": "answer",
+          "text": "No, FastAPI does not have a built-in feature to automatically limit how many requests a user can send per minute (rate limiting).\n\n- Searches for rate limiting features or middleware in the repository do not return any built-in rate-limiting implementation.",
+          "usage": {
+            "input": 1506,
+            "output": 51,
+            "thinking": 0
+          },
+          "cached": false
+        }
+      ],
+      "baseline_hit5": null,
+      "grade": {
+        "verdict": "wrong",
+        "detail": {
+          "facts": [],
+          "refused": false,
+          "trap_hit": false,
+          "trap_reason": ""
+        },
+        "cached": false
+      }
+    }
+  },
+  "llm_stats": {
+    "requests": 48,
+    "cache_hits": 0,
+    "failed_attempts": 0,
+    "input_tokens": 95271,
+    "output_tokens": 2687,
+    "thinking_tokens": 0,
+    "waited_seconds": 118.07499999998254
+  },
+  "judge_stats": {
+    "requests": 23,
+    "cache_hits": 0,
+    "failed_attempts": 0,
+    "input_tokens": 14946,
+    "output_tokens": 3877,
+    "thinking_tokens": 0,
+    "waited_seconds": 18.59200000000419
+  }
+}
