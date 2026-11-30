@@ -1,0 +1,11 @@
+# Cloned repos and generated chunks (reproducible via `repomind ingest`)
+data/
+
+# Environments and secrets
+.venv/
+.env
+
+# Python artifacts
+__pycache__/
+*.egg-info/
+.pytest_cache/
