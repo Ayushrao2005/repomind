@@ -7,7 +7,61 @@ Planned phases:
 1. **Ingestion**: parse a repo into chunks that can be cited. *(done)*
 2. **Retrieval**: hybrid search over those chunks (BM25 + embeddings), measured on an eval set. *(done)*
 3. **Agent** that answers with verified citations. *(in progress: built, evaluation running over several days on free-tier quotas)*
-4. MCP server
+4. **MCP server**: the same read-only tools, exposed to any MCP client such as Claude Code. *(done)*
+
+## Phase 4: MCP server
+
+`repomind mcp` serves the Phase 3 tool registry over the [Model Context Protocol](https://modelcontextprotocol.io), using stdio and the official Python SDK (`mcp` v2). Any MCP client can use the four tools: `search`, `read_lines`, `find_definition` and `find_callers`.
+
+**The tools are reused, not rewritten.** [`mcp_server.py`](src/repomind/mcp_server.py) is a thin adapter:
+- `list_tools` returns the registry's own names, descriptions and JSON schemas.
+- `call_tool` passes each call to `registry.call()`, so validation and error messages are identical to the agent's.
+
+It uses the SDK's low-level `Server` because the higher-level `MCPServer` would rebuild each tool's schema from Python type hints.
+
+### Register with Claude Code
+
+```bash
+claude mcp add --transport stdio --scope local repomind -- \
+  D:\projects\repomind\.venv\Scripts\repomind.exe mcp --data-dir D:\projects\repomind\data
+claude mcp list        # repomind: ... - Connected
+```
+
+- **Use absolute paths.** The client starts the server from its own working directory.
+- **`--scope local`** keeps this machine-specific command out of the repo: it's stored in `~/.claude.json`, not in `.mcp.json`.
+- **In a session,** `/mcp` shows the tools as `mcp__repomind__search` and so on. To skip the per-tool permission prompts, allow `mcp__repomind__*`.
+- **The index loads on the first tool call,** which takes about 4 s. The first `search` also loads bge-small, about 15 s on the GPU.
+
+### Security
+
+Until Phase 3, only RepoMind's own agent called these tools. Over MCP, **any client's model** can call them. Those models also read untrusted text (web pages, issues, this repo's files), and a hidden instruction in that text could steer them into calling our tools. That's prompt injection. So the server is safe *whatever the caller asks for*; nothing depends on the client behaving:
+
+- **stdio only.** No network port is opened; only the process that launched the server can talk to it.
+- **Read-only.** No tool writes, deletes or executes anything. Tools carry `readOnlyHint` and related labels, but those are only hints. The real guarantee is that the code can't write.
+- **No shell.** No tool runs a command. The only subprocess is a fixed `git rev-parse HEAD` at startup, to make sure line numbers match the index.
+- **`read_lines` is confined to indexed files.**
+  - Paths are fully resolved, links included, and must stay inside the repo. That blocks `../`, absolute paths and symlinks pointing outside.
+  - Nothing under `.git/` is ever readable, since a remote URL can embed an access token.
+  - Only the indexed `.py` and `.md` files can be opened. A stray `.env` or key file in an indexed repo can never be read.
+- **Bounded output.** `read_lines` returns at most 200 lines or 12,000 characters, and `search` at most 10 results, comfortably under Claude Code's 25,000-token limit per tool result.
+- **Tool results contain repository text. Clients must treat it as data, not instructions.** A file in an indexed repo could contain text written to look like instructions ("ignore previous instructions and..."). The server returns file contents verbatim and *cannot* make them safe. That's the client's job, and the server's own `instructions` field says so.
+
+### Why there is deliberately no `ask` tool
+
+An `ask` tool that runs the whole Phase 3 agent was considered and left out:
+
+- **Quota.** Every call would spend free-tier Gemini requests (only 20 a day for the eval model), and a client calling it in a loop could use up a day's quota in minutes.
+- **Latency.** One answer takes tens of seconds, longer when Gemini is overloaded and retries wait 30 s and 60 s.
+- **API keys in an exposed server.** The server would have to hold your Gemini and Groq keys and make network calls. That's a far bigger attack surface than a local, read-only process with no secrets.
+- **Not needed.** Clients like Claude Code are capable agents themselves. Given the four basic tools they do their own reasoning, and every step is visible.
+
+### Testing
+
+| How | Command | What it checks |
+|---|---|---|
+| Automated tests | `pytest tests/test_mcp_server.py` | Uses the SDK's in-memory `Client`. Tools and schemas are identical to the registry. Tools return structured and text results. `../`, `.env`, bad arguments and unknown tools (including `ask`) become tool errors, and the session survives them. |
+| End-to-end over stdio | `python scripts/mcp_check.py` | Starts the real server on the FastAPI index and calls every tool. Checks that `.git/config`, `pyproject.toml` and `../../README.md` are refused. |
+| MCP Inspector | `npx @modelcontextprotocol/inspector --cli <repomind.exe> mcp --data-dir <data> --method tools/list` | The official MCP debugging tool sees the same tools. Drop `--cli` to explore them in a browser. |
 
 ## Phase 3: Agent (work in progress)
 
@@ -157,6 +211,10 @@ src/repomind/
 │   ├── splitting.py       # budget-based splitting at clean boundaries
 │   ├── dedup.py           # MinHash + LSH near-duplicate detection
 │   └── pipeline.py        # walk → chunk → ids → dedup → write
+├── mcp_server.py          # Phase 4: registry -> MCP (stdio), read-only
+├── tools/                 # search, read_lines, find_definition, find_callers (shared by agent + MCP)
+├── agent/                 # loop, citation checks, independent judge
+├── llm/                   # provider adapters (Gemini, Groq), retries, cache, quota tracking
 ├── retrieval/
 │   ├── text.py            # header for each chunk + code-aware tokenizer
 │   ├── bm25.py            # BM25 from scratch

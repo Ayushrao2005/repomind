@@ -122,6 +122,12 @@ def _cmd_eval_agent(args) -> None:
     print(f"\nRun stats: {res['llm_stats']}\nJudge stats: {res['judge_stats']}\nResults: {out}")
 
 
+def _cmd_mcp(args) -> None:
+    from repomind.mcp_server import serve
+
+    serve(args.repo, args.data_dir)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="repomind")
     parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
@@ -160,6 +166,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-steps", type=int, default=4, help="max tool rounds")
     p.add_argument("--cache", action="store_true", help="reuse cached LLM responses")
     p.set_defaults(func=_cmd_ask)
+
+    p = sub.add_parser("mcp", help="Serve the read-only repo tools over MCP (stdio)")
+    p.add_argument("--repo", default="fastapi")
+    p.add_argument("--data-dir", type=Path, default=Path("data"),
+                   help="absolute path recommended: MCP clients start the server from their own directory")
+    p.set_defaults(func=_cmd_mcp)
 
     p = sub.add_parser("eval", help="Run an evaluation")
     p.add_argument("which", choices=["retrieval", "agent"])

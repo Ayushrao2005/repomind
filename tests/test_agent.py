@@ -151,6 +151,37 @@ def test_read_lines_blocks_paths_outside_repo(ctx):
     assert ok["text"].splitlines() == ["2| line 2", "3| line 3"]
 
 
+def test_read_lines_only_opens_indexed_files(ctx):
+    (ctx.root / "pkg" / ".env").write_text("SECRET_KEY=hunter2\n", encoding="utf-8")
+    (ctx.root / "pkg" / "notes.txt").write_text("hello\n", encoding="utf-8")
+    tools = make_tools(ctx)
+    for path in ("pkg/.env", "pkg/notes.txt"):
+        r = tools.call("read_lines", {"path": path, "start": 1, "end": 1})
+        assert "not an indexed file" in r["error"] and "hunter2" not in str(r)
+
+
+def test_read_lines_never_reads_git_dir(ctx):
+    git = ctx.root / ".git"
+    git.mkdir()
+    (git / "config").write_text('[remote "origin"]\n  url = https://user:TOKEN@github.com/x/y\n', encoding="utf-8")
+    ctx.searcher.chunks.append(dict(ctx.chunks[0], path=".git/config"))  # even if it were somehow indexed
+    ctx._indexed = None
+    r = make_tools(ctx).call("read_lines", {"path": ".git/config", "start": 1, "end": 2})
+    assert r["error"] == "reading inside .git/ is not allowed" and "TOKEN" not in str(r)
+
+
+def test_read_lines_rejects_symlink_escaping_repo(ctx, tmp_path_factory):
+    outside = tmp_path_factory.mktemp("outside") / "secret.py"
+    outside.write_text("x = 1\n", encoding="utf-8")
+    link = ctx.root / "pkg" / "link.py"
+    try:
+        link.symlink_to(outside)
+    except OSError:
+        pytest.skip("creating symlinks needs Developer Mode or admin on Windows")
+    r = make_tools(ctx).call("read_lines", {"path": "pkg/link.py", "start": 1, "end": 1})
+    assert "no such file in the repository" in r["error"]
+
+
 def test_registry_reports_bad_calls_instead_of_crashing():
     reg = ToolRegistry([Tool("t", "d", {"type": "object", "properties": {"a": {"type": "integer"}},
                                         "required": ["a"]}, lambda a: {"a": a})])

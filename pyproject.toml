@@ -23,6 +23,8 @@ embed = ["sentence-transformers>=3.4,<6", "transformers>=4.48,<5"]
 # Phase 3 agent: Gemini (primary), Groq (judge/fallback). tzdata: Windows has no
 # built-in time-zone database, needed for Gemini's midnight-Pacific quota day.
 agent = ["google-genai>=1.0", "groq>=0.30", "python-dotenv>=1.0", "tzdata"]
+# Phase 4 MCP server: official SDK, v2 API (low-level Server, Client)
+mcp = ["mcp>=2.3,<3"]
 
 [project.scripts]
 repomind = "repomind.cli:main"

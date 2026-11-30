@@ -37,6 +37,13 @@ class RepoContext:
     def chunks(self) -> list[dict]:
         return self.searcher.chunks
 
+    @property
+    def indexed_paths(self) -> frozenset[str]:
+        """Files read_lines may open: exactly the files Phase 1 chunked (.py and .md)."""
+        if getattr(self, "_indexed", None) is None:
+            self._indexed = frozenset(c["path"] for c in self.chunks)
+        return self._indexed
+
     def mark_seen(self, path: str, start: int, end: int) -> None:
         self.seen.setdefault(path, []).append((start, end))
 
@@ -83,15 +90,25 @@ def make_tools(ctx: RepoContext, search_model: str = "bge-small") -> ToolRegistr
                 "note": "previews show only the first lines; use read_lines before citing anything else"}
 
     def read_lines(path: str, start: int, end: int) -> dict:
+        # Security: these tools are exposed to other AI clients over MCP (Phase 4), so the
+        # checks must hold whatever the caller asks for:
+        #   1. resolve() follows "..", absolute paths and symlinks; the result must stay in the repo
+        #   2. never anything under .git/ (a remote URL can embed an access token)
+        #   3. only files that were indexed (.py/.md): a stray .env or key file in the repo is never readable
         target = (ctx.root / path).resolve()
         if ctx.root not in target.parents or not target.is_file():
             raise ToolError(f"no such file in the repository: {path!r} (use repo-relative paths like 'fastapi/routing.py')")
+        rel = target.relative_to(ctx.root).as_posix()
+        if ".git" in rel.split("/"):
+            raise ToolError("reading inside .git/ is not allowed")
+        if rel not in ctx.indexed_paths:
+            raise ToolError(f"{rel!r} is not an indexed file; only the {len(ctx.indexed_paths)} indexed "
+                            ".py/.md files can be read (use search or find_definition to locate them)")
         lines = target.read_text(encoding="utf-8", errors="replace").splitlines()
         total = len(lines)
         if start < 1 or start > total:
             raise ToolError(f"start={start} out of range; {path} has {total} lines")
         end = min(max(end, start), total, start + MAX_READ_LINES - 1)
-        rel = target.relative_to(ctx.root).as_posix()
         width = len(str(end))
         out, size = [], 0
         for n in range(start, end + 1):   # also cap by characters, so long lines can't blow the context
