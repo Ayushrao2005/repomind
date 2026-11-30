@@ -15,6 +15,11 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+# Install PyTorch first for your hardware, e.g. CUDA 12.6:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+# transformers<5: jina-embeddings-v2's remote code (pinned, see retrieval/embed.py)
+# does not load on transformers 5.x.
+embed = ["sentence-transformers>=3.4,<6", "transformers>=4.48,<5"]
 
 [project.scripts]
 repomind = "repomind.cli:main"

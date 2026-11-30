@@ -1,0 +1,3090 @@
+{
+  "configs": {
+    "bm25": {
+      "config": {
+        "name": "bm25",
+        "mode": "bm25",
+        "model": "jina-code",
+        "role_weights": true,
+        "collapse": true
+      },
+      "summary": {
+        "author": {
+          "recall@5": 0.367,
+          "hit@5": 0.6,
+          "mrr@10": 0.448,
+          "n": 20
+        },
+        "author/exact": {
+          "recall@5": 0.667,
+          "hit@5": 0.875,
+          "mrr@10": 0.75,
+          "n": 8
+        },
+        "author/conceptual": {
+          "recall@5": 0.167,
+          "hit@5": 0.417,
+          "mrr@10": 0.247,
+          "n": 12
+        },
+        "user": {
+          "recall@5": 0.233,
+          "hit@5": 0.6,
+          "mrr@10": 0.5,
+          "n": 5
+        }
+      },
+      "per_question": [
+        {
+          "qid": "q01",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "fastapi/applications.py:FastAPI.add_api_websocket_route",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Import `FastAPI`",
+            "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md:Dependencies in path operation decorators > Global Dependencies",
+            "fastapi/routing.py:APIRouter.add_api_websocket_route",
+            "fastapi/param_functions.py:Depends"
+          ]
+        },
+        {
+          "qid": "q02",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/reference/parameters.md:Request Parameters",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters > Declare `Header` parameters",
+            "docs/en/docs/release-notes.md:Release Notes > 0.78.0 (2022-05-14) > Features",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters",
+            "docs/en/docs/tutorial/cookie-params.md:Cookie Parameters > Declare `Cookie` parameters"
+          ]
+        },
+        {
+          "qid": "q03",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/advanced/using-request-directly.md:Using the Request Directly > Details about the `Request` object",
+            "docs/en/docs/release-notes.md:Release Notes > 0.151.0 (2026-10-20)",
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases > Update the App with Multiple Models > Read Heroes with `HeroPublic`",
+            "docs/en/docs/tutorial/schema-extra-example.md:Declare Request Example Data > `examples` in JSON Schema - OpenAPI > `Body` with multiple `examples`",
+            "docs/en/docs/tutorial/request-files.md:Request Files > What is \"Form Data\""
+          ]
+        },
+        {
+          "qid": "q04",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "fastapi/routing.py:request_response",
+            "fastapi/_body_limit.py:AppBodyLimitMiddleware.__call__",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Override request validation exceptions",
+            "fastapi/routing.py:_FrontendRoute.handle",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body"
+          ]
+        },
+        {
+          "qid": "q05",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Limit dependency concurrency > Dependencies that need more than one resource",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies > Using the same dependency multiple times",
+            "fastapi/param_functions.py:Depends",
+            "docs/en/docs/advanced/sub-applications.md:Sub Applications - Mounts",
+            "fastapi/param_functions.py:Security"
+          ]
+        },
+        {
+          "qid": "q06",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield > Early exit and `scope` > `scope` for sub-dependencies",
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Dependencies with `yield`, `HTTPException`, `except` and Background Tasks > Dependencies with `yield` and `StreamingResponse`, Technical Details",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield",
+            "docs/en/docs/release-notes.md:Release Notes > 0.118.0 (2025-09-29) > Fixes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.74.0 (2022-02-17) > Breaking Changes"
+          ]
+        },
+        {
+          "qid": "q07",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.125,
+          "first_rank": 8,
+          "top5": [
+            "docs/en/docs/advanced/stream-data.md:Stream Data > A Custom `PNGStreamingResponse` > Files and Async",
+            "docs/en/docs/tutorial/stream-json-lines.md:Stream JSON Lines > Stream JSON Lines with FastAPI > Non-async *path operation functions*",
+            "docs/en/docs/tutorial/server-sent-events.md:Server-Sent Events (SSE) > Stream SSE with FastAPI > Non-async *path operation functions*",
+            "fastapi/concurrency.py:contextmanager_in_threadpool",
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Limit dependency concurrency > Choose a limit for your application"
+          ]
+        },
+        {
+          "qid": "q08",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Return Type and Data Filtering",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Add an output model",
+            "docs/en/docs/how-to/general.md:General - How To - Recipes > Filter Data - Security",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Recap",
+            "docs/en/docs/tutorial/request-form-models.md:Form Models > Forbid Extra Form Fields"
+          ]
+        },
+        {
+          "qid": "q09",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/reference/encoders.md:Encoders - `jsonable_encoder`",
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder > Using the `jsonable_encoder`",
+            "docs/en/docs/advanced/response-directly.md:Return a Response Directly > Using the `jsonable_encoder` in a `Response`",
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder",
+            "fastapi/encoders.py:jsonable_encoder"
+          ]
+        },
+        {
+          "qid": "q10",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/routing.py:_RouterIncludeContext.for_include",
+            "fastapi/routing.py:_RouterIncludeContext.combine",
+            "fastapi/routing.py:APIRouter.include_router",
+            "docs/en/docs/release-notes.md:Release Notes > 0.62.0 (2020-11-29) > Features",
+            "fastapi/applications.py:FastAPI.include_router"
+          ]
+        },
+        {
+          "qid": "q11",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter` > Add some custom `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > An example file structure",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter` > Import the dependencies",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter`"
+          ]
+        },
+        {
+          "qid": "q12",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Cache the OpenAPI schema",
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI",
+            "docs/en/docs/tutorial/body-fields.md:Body - Fields > Add extra information",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > Exclude from OpenAPI",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > OpenAPI Extra > Custom OpenAPI *path operation* schema"
+          ]
+        },
+        {
+          "qid": "q13",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/utils.py:generate_unique_id",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > OpenAPI operationId > Using the *path operation function* name as the operationId",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names > Custom Generate Unique ID Function",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > FastAPI App with Tags > Client Method Names"
+          ]
+        },
+        {
+          "qid": "q14",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer",
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps > **FastAPI**'s `OAuth2PasswordBearer`",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "fastapi/security/__init__.py:fastapi.security",
+            "docs_src/security/tutorial001.py:docs_src.security.tutorial001"
+          ]
+        },
+        {
+          "qid": "q15",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestForm",
+            "docs/en/docs/reference/security/index.md:Security Tools > OAuth2 Password Form",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestFormStrict",
+            "fastapi/security/__init__.py:fastapi.security"
+          ]
+        },
+        {
+          "qid": "q16",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/security/http.py:HTTPBasic.__call__",
+            "fastapi/security/http.py:HTTPBasic",
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth > Simple HTTP Basic Auth",
+            "fastapi/security/http.py:HTTPBasicCredentials",
+            "fastapi/security/http.py:HTTPBasicCredentials"
+          ]
+        },
+        {
+          "qid": "q17",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks",
+            "docs/en/docs/tutorial/middleware.md:Middleware",
+            "docs/en/docs/advanced/stream-data.md:Stream Data > A Custom `PNGStreamingResponse` > Simulate a File",
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks > Caveat",
+            "docs/en/docs/release-notes.md:Release Notes > 0.118.0 (2025-09-29) > Fixes"
+          ]
+        },
+        {
+          "qid": "q18",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/request-files.md:Request Files > File Parameters with `UploadFile` > `UploadFile`",
+            "docs/en/docs/reference/uploadfile.md:`UploadFile` class",
+            "docs_src/request_files/tutorial001_03_non_an.py:create_upload_file",
+            "fastapi/dependencies/utils.py:_read_file_bytes",
+            "docs_src/request_files/tutorial001_03.py:create_upload_file"
+          ]
+        },
+        {
+          "qid": "q19",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.79.0 (2022-07-14) > Fixes - Breaking Changes",
+            "fastapi/utils.py:is_body_allowed_for_status_code",
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps > How it looks",
+            "docs/en/docs/tutorial/response-status-code.md:Response Status Code > About HTTP status codes",
+            "docs/en/docs/tutorial/index.md:Tutorial - User Guide"
+          ]
+        },
+        {
+          "qid": "q20",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "fastapi/middleware/cors.py:fastapi.middleware.cors",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+            "docs/en/docs/advanced/middleware.md:Advanced Middleware",
+            "docs/en/docs/reference/middleware.md:Middleware",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > Simple requests"
+          ]
+        },
+        {
+          "qid": "u01",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/async.md:Concurrency and async / await > In a hurry?",
+            "docs/en/docs/tutorial/path-operation-configuration.md:Path Operation Configuration > Description from docstring",
+            "fastapi/telemetry/_runtime.py:_export_endpoint",
+            "docs/en/docs/advanced/using-request-directly.md:Using the Request Directly",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > Recap, step by step > Step 1: import `FastAPI`"
+          ]
+        },
+        {
+          "qid": "u02",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/advanced/security/oauth2-scopes.md:OAuth2 scopes > Check it",
+            "README.md:Example upgrade > Deploy your app (optional)",
+            "docs/en/docs/deployment/fastapicloud.md:FastAPI Cloud",
+            "docs/en/docs/deployment/index.md:Deployment > What Does Deployment Mean",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include the `APIRouter`s for `users` and `items`"
+          ]
+        },
+        {
+          "qid": "u03",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases",
+            "docs/en/docs/release-notes.md:Release Notes > 0.6.2 (2019-02-23)",
+            "docs/en/docs/project-generation.md:Full Stack FastAPI Template > Full Stack FastAPI Template - Technology Stack and Features",
+            "docs/en/docs/deployment/docker.md:FastAPI in Containers - Docker > Container Images",
+            "docs/en/docs/alternatives.md:Alternatives, Inspiration and Comparisons > Previous tools > [Django](https://www.djangoproject.com/)"
+          ]
+        },
+        {
+          "qid": "u04",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/tutorial/extra-models.md:Extra Models > Recap",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Override request validation exceptions",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "docs/en/docs/advanced/openapi-callbacks.md:OpenAPI Callbacks > An app with callbacks",
+            "docs_src/bigger_applications/app/internal/admin.py:update_admin"
+          ]
+        },
+        {
+          "qid": "u05",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/deployment/concepts.md:Deployments Concepts > Restarts > Restart After Crash",
+            "docs/en/docs/deployment/concepts.md:Deployments Concepts > Restarts > Bigger Errors - Crashes",
+            "docs/en/docs/deployment/https.md:About HTTPS > Proxy Forwarded Headers",
+            "docs/en/docs/advanced/middleware.md:Advanced Middleware > Adding ASGI middlewares",
+            "docs/en/docs/editor-support.md:Editor Support > Setup and Installation > Application Discovery"
+          ]
+        }
+      ]
+    },
+    "vector: bge-small": {
+      "config": {
+        "name": "vector: bge-small",
+        "mode": "vector",
+        "model": "bge-small",
+        "role_weights": true,
+        "collapse": true
+      },
+      "summary": {
+        "author": {
+          "recall@5": 0.408,
+          "hit@5": 0.65,
+          "mrr@10": 0.578,
+          "n": 20
+        },
+        "author/exact": {
+          "recall@5": 0.729,
+          "hit@5": 0.875,
+          "mrr@10": 0.745,
+          "n": 8
+        },
+        "author/conceptual": {
+          "recall@5": 0.194,
+          "hit@5": 0.5,
+          "mrr@10": 0.468,
+          "n": 12
+        },
+        "user": {
+          "recall@5": 0.217,
+          "hit@5": 0.4,
+          "mrr@10": 0.4,
+          "n": 5
+        }
+      },
+      "per_question": [
+        {
+          "qid": "q01",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/dependencies/utils.py:solve_dependencies",
+            "fastapi/dependencies/utils.py:solve_dependencies",
+            "fastapi/routing.py:_FrontendRouteGroup._solve_dependencies",
+            "fastapi/routing.py:get_request_handler",
+            "fastapi/routing.py:APIWebSocketRoute.__init__"
+          ]
+        },
+        {
+          "qid": "q02",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/cookie-params.md:Cookie Parameters > Declare `Cookie` parameters",
+            "docs/en/docs/advanced/using-request-directly.md:Using the Request Directly",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters > Declare `Header` parameters",
+            "docs/en/docs/tutorial/path-params-numeric-validations.md:Path Parameters and Numeric Validations > Recap",
+            "docs/en/docs/tutorial/path-params.md:Path Parameters > Data validation"
+          ]
+        },
+        {
+          "qid": "q03",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.151.0 (2026-10-20)",
+            "docs/en/docs/tutorial/body.md:Request Body > Results",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "README.md:Example > Check it",
+            "docs/en/docs/advanced/json-base64-bytes.md:JSON with Bytes as Base64 > Pydantic `bytes`"
+          ]
+        },
+        {
+          "qid": "q04",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Override request validation exceptions",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Use `HTTPException` > The resulting response",
+            "fastapi/telemetry/_api.py:_validation_failed"
+          ]
+        },
+        {
+          "qid": "q05",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies > Using the same dependency multiple times",
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Limit dependency concurrency > Dependencies that need more than one resource",
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Limit dependency concurrency",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies > Use the dependency",
+            "docs/en/docs/release-notes.md:Release Notes > 0.28.0 (2019-06-05)"
+          ]
+        },
+        {
+          "qid": "q06",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.1111111111111111,
+          "first_rank": 9,
+          "top5": [
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Dependencies with `yield`, `HTTPException`, `except` and Background Tasks > Dependencies with `yield` and `StreamingResponse`, Technical Details",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield > A database dependency with `yield`",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield > Early exit and `scope`",
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Dependencies with `yield`, `HTTPException`, `except` and Background Tasks > Dependencies with `yield` and `scope`",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield"
+          ]
+        },
+        {
+          "qid": "q07",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/async.md:Concurrency and async / await > Very Technical Details > Path operation functions",
+            "docs/en/docs/async.md:Concurrency and async / await > Very Technical Details > Other utility functions",
+            "docs/en/docs/tutorial/server-sent-events.md:Server-Sent Events (SSE) > Stream SSE with FastAPI > Non-async *path operation functions*",
+            "docs/en/docs/advanced/async-tests.md:Async Tests > HTTPX",
+            "docs/en/docs/async.md:Concurrency and async / await > Very Technical Details"
+          ]
+        },
+        {
+          "qid": "q08",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "first_rank": 6,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.160.0 (2026-10-22)",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Response Model encoding parameters > `response_model_include` and `response_model_exclude`",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter > Data with values for fields with defaults",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter > Data with the same values as the defaults"
+          ]
+        },
+        {
+          "qid": "q09",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/encoders.py:jsonable_encoder",
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder",
+            "fastapi/encoders.py:jsonable_encoder",
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder > Using the `jsonable_encoder`",
+            "docs/en/docs/release-notes.md:Release Notes > 0.2.1 (2019-02-12)"
+          ]
+        },
+        {
+          "qid": "q10",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/routing.py:_RouterIncludeContext.for_include",
+            "fastapi/routing.py:APIRouter.include_router",
+            "fastapi/routing.py:APIRouter.include_router",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+            "fastapi/applications.py:FastAPI.include_router"
+          ]
+        },
+        {
+          "qid": "q11",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Include the same router multiple times with different `prefix`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter` > Add some custom `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > `APIRouter`"
+          ]
+        },
+        {
+          "qid": "q12",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/applications.py:FastAPI.openapi",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI",
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Generate the OpenAPI schema",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI > API \"schema\"",
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Cache the OpenAPI schema"
+          ]
+        },
+        {
+          "qid": "q13",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/utils.py:generate_unique_id",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names > Custom Generate Unique ID Function",
+            "fastapi/openapi/utils.py:generate_operation_id",
+            "docs_src/path_operation_advanced_configuration/tutorial002.py:custom_generate_unique_id",
+            "docs_src/generate_clients/tutorial003.py:custom_generate_unique_id"
+          ]
+        },
+        {
+          "qid": "q14",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.125,
+          "first_rank": 8,
+          "top5": [
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps > **FastAPI**'s `OAuth2PasswordBearer`",
+            "docs/en/docs/tutorial/security/oauth2-jwt.md:OAuth2 with Password (and hashing), Bearer with JWT tokens > Check it",
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer.__init__",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Return the token",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`"
+          ]
+        },
+        {
+          "qid": "q15",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestFormStrict",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestForm",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > Use the form data",
+            "docs/en/docs/tutorial/request-forms.md:Form Data > Define `Form` parameters"
+          ]
+        },
+        {
+          "qid": "q16",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth > Simple HTTP Basic Auth",
+            "fastapi/security/http.py:HTTPBasicCredentials",
+            "fastapi/security/http.py:HTTPBasic.__call__",
+            "fastapi/security/http.py:HTTPBasicCredentials",
+            "fastapi/security/http.py:HTTPBasic"
+          ]
+        },
+        {
+          "qid": "q17",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks",
+            "docs/en/docs/tutorial/middleware.md:Middleware > Create a middleware > Before and after the `response`",
+            "docs/en/docs/advanced/custom-response.md:Custom Response - HTML, Stream, File, others > Available responses > `StreamingResponse`",
+            "docs/en/docs/advanced/custom-response.md:Custom Response - HTML, Stream, File, others > HTML Response > Return a `Response`",
+            "docs/en/docs/advanced/response-directly.md:Return a Response Directly > Returning a custom `Response`"
+          ]
+        },
+        {
+          "qid": "q18",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/request-files.md:Request Files > File Parameters with `UploadFile` > `UploadFile`",
+            "docs/en/docs/reference/uploadfile.md:`UploadFile` class",
+            "fastapi/datastructures.py:UploadFile.read",
+            "docs/en/docs/tutorial/request-files.md:Request Files > Define `File` Parameters",
+            "fastapi/datastructures.py:UploadFile"
+          ]
+        },
+        {
+          "qid": "q19",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/response-status-code.md:Response Status Code > About HTTP status codes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.79.0 (2022-07-14) > Fixes - Breaking Changes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.83.0 (2022-09-11) > Fixes",
+            "docs/en/docs/advanced/additional-status-codes.md:Additional Status Codes > Additional status codes",
+            "docs/en/docs/tutorial/response-status-code.md:Response Status Code"
+          ]
+        },
+        {
+          "qid": "q20",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+            "fastapi/middleware/cors.py:fastapi.middleware.cors",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > More info",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > CORS preflight requests",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > Simple requests"
+          ]
+        },
+        {
+          "qid": "u01",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "fastapi/applications.py:FastAPI.add_api_route",
+            "fastapi/routing.py:request_response",
+            "fastapi/telemetry/_runtime.py:lifespan",
+            "fastapi/routing.py:get_request_handler",
+            "docs/en/docs/release-notes.md:Release Notes > 0.41.0 (2019-10-07)"
+          ]
+        },
+        {
+          "qid": "u02",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/how-to/conditional-openapi.md:Conditional OpenAPI > About security, APIs, and docs",
+            "docs/en/docs/advanced/security/oauth2-scopes.md:OAuth2 scopes > Check it",
+            "docs/en/docs/advanced/strict-content-type.md:Strict Content-Type Checking > Open Internet",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > See it in action > Get your own user data",
+            "docs/en/docs/advanced/strict-content-type.md:Strict Content-Type Checking > Example Attack"
+          ]
+        },
+        {
+          "qid": "u03",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases",
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases > Create the App with a Single Model > Run the App",
+            "fastapi/applications.py:fastapi.applications",
+            "docs/en/docs/release-notes.md:Release Notes > 0.6.2 (2019-02-23)",
+            "docs/en/docs/project-generation.md:Full Stack FastAPI Template > Full Stack FastAPI Template - Technology Stack and Features"
+          ]
+        },
+        {
+          "qid": "u04",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.75,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/exception_handlers.py:request_validation_exception_handler",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "docs/en/docs/release-notes.md:Release Notes > 0.117.0 (2025-09-20) > Fixes",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Override request validation exceptions",
+            "docs_src/additional_responses/tutorial004.py:docs_src.additional_responses.tutorial004"
+          ]
+        },
+        {
+          "qid": "u05",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/deployment/concepts.md:Deployments Concepts > Restarts > Small Errors Automatically Handled",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Override request validation exceptions",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Override the `HTTPException` error handler",
+            "fastapi/exceptions.py:ValidationException.errors",
+            "fastapi/applications.py:FastAPI.exception_handler"
+          ]
+        }
+      ]
+    },
+    "vector: jina-code": {
+      "config": {
+        "name": "vector: jina-code",
+        "mode": "vector",
+        "model": "jina-code",
+        "role_weights": true,
+        "collapse": true
+      },
+      "summary": {
+        "author": {
+          "recall@5": 0.292,
+          "hit@5": 0.5,
+          "mrr@10": 0.336,
+          "n": 20
+        },
+        "author/exact": {
+          "recall@5": 0.583,
+          "hit@5": 0.875,
+          "mrr@10": 0.658,
+          "n": 8
+        },
+        "author/conceptual": {
+          "recall@5": 0.097,
+          "hit@5": 0.25,
+          "mrr@10": 0.121,
+          "n": 12
+        },
+        "user": {
+          "recall@5": 0.117,
+          "hit@5": 0.4,
+          "mrr@10": 0.24,
+          "n": 5
+        }
+      },
+      "per_question": [
+        {
+          "qid": "q01",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.28.0 (2019-06-05)",
+            "fastapi/routing.py:_frontend_dependency_endpoint",
+            "docs/en/docs/tutorial/dependencies/index.md:Dependencies > What is \"Dependency Injection\"",
+            "fastapi/routing.py:fastapi.routing",
+            "fastapi/param_functions.py:Depends"
+          ]
+        },
+        {
+          "qid": "q02",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/cookie-params.md:Cookie Parameters",
+            "docs/en/docs/tutorial/path-params-numeric-validations.md:Path Parameters and Numeric Validations",
+            "docs/en/docs/release-notes.md:Release Notes > 0.117.0 (2025-09-20) > Docs",
+            "docs/en/docs/tutorial/query-params-str-validations.md:Query Parameters and String Validations > Additional validation",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters"
+          ]
+        },
+        {
+          "qid": "q03",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/how-to/custom-request-and-route.md:Custom Request and APIRoute class > Accessing the request body in an exception handler",
+            "docs/en/docs/tutorial/body.md:Request Body > Without Pydantic",
+            "fastapi/openapi/models.py:RequestBody",
+            "docs/en/docs/release-notes.md:Release Notes > 0.65.3 (2021-07-03) > Fixes",
+            "docs/en/docs/tutorial/body-fields.md:Body - Fields"
+          ]
+        },
+        {
+          "qid": "q04",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.14285714285714285,
+          "first_rank": 7,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.101.1 (2023-08-14) > Fixes",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "fastapi/telemetry/_api.py:_validation_failed",
+            "fastapi/exceptions.py:ResponseValidationError",
+            "fastapi/exceptions.py:RequestValidationError"
+          ]
+        },
+        {
+          "qid": "q05",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.28.0 (2019-06-05)",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies > Using the same dependency multiple times",
+            "fastapi/param_functions.py:Depends",
+            "docs/en/docs/release-notes.md:Release Notes > 0.120.3 (2025-10-30) > Refactors"
+          ]
+        },
+        {
+          "qid": "q06",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield > A dependency with `yield` and `try`",
+            "fastapi/concurrency.py:_asynccontextmanager_with_shielded_exit",
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Dependencies with `yield`, `HTTPException`, `except` and Background Tasks > Dependencies with `yield` and `StreamingResponse`, Technical Details > Use Cases with Early Exit Code",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield > Sub-dependencies with `yield`"
+          ]
+        },
+        {
+          "qid": "q07",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top5": [
+            "docs/en/docs/async.md:Concurrency and async / await > Conclusion",
+            "docs/en/docs/async.md:Concurrency and async / await > Asynchronous Code > Concurrency + Parallelism: Web + Machine Learning",
+            "docs/en/docs/async.md:Concurrency and async / await > Asynchronous Code > Burger Conclusion",
+            "fastapi/routing.py:run_endpoint_function",
+            "docs/en/docs/release-notes.md:Release Notes > 0.6.4 (2019-03-02)"
+          ]
+        },
+        {
+          "qid": "q08",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.125,
+          "first_rank": 8,
+          "top5": [
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter > Data with values for fields with defaults",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Recap",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Return Type and Data Filtering > FastAPI Data Filtering",
+            "docs/en/docs/release-notes.md:Release Notes > 0.47.1 (2020-01-18)"
+          ]
+        },
+        {
+          "qid": "q09",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "docs/en/docs/reference/encoders.md:Encoders - `jsonable_encoder`",
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder",
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder > Using the `jsonable_encoder`",
+            "docs/en/docs/release-notes.md:Release Notes > 0.61.1 (2020-08-29) > Fixes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.2.1 (2019-02-12)"
+          ]
+        },
+        {
+          "qid": "q10",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/routing.py:APIRouter.include_router",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Include the same router multiple times with different `prefix`",
+            "fastapi/routing.py:_RouterIncludeContext.for_include",
+            "docs/en/docs/release-notes.md:Release Notes > 0.137.0 (2026-06-14) > Breaking Changes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.137.0 (2026-06-14) > Breaking Changes > Features"
+          ]
+        },
+        {
+          "qid": "q11",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Include the same router multiple times with different `prefix`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > FastAPI App with Tags",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter` > Add some custom `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter`"
+          ]
+        },
+        {
+          "qid": "q12",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Create a TypeScript SDK > API Docs",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI > \"Schema\"",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI > API \"schema\"",
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Cache the OpenAPI schema",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI > What is OpenAPI for"
+          ]
+        },
+        {
+          "qid": "q13",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/utils.py:generate_unique_id",
+            "fastapi/openapi/utils.py:generate_operation_id",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > OpenAPI operationId > Using the *path operation function* name as the operationId",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names > Custom Generate Unique ID Function",
+            "fastapi/utils.py:generate_operation_id_for_path"
+          ]
+        },
+        {
+          "qid": "q14",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer.__call__",
+            "docs/en/docs/reference/security/index.md:Security Tools > OAuth2 Authentication",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer",
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer.__init__"
+          ]
+        },
+        {
+          "qid": "q15",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/reference/security/index.md:Security Tools > OAuth2 Password Form",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestForm",
+            "docs/en/docs/release-notes.md:Release Notes > 0.115.8 (2025-01-30) > Fixes",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestFormStrict"
+          ]
+        },
+        {
+          "qid": "q16",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.1,
+          "first_rank": 10,
+          "top5": [
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth > Simple HTTP Basic Auth",
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth",
+            "fastapi/security/http.py:HTTPBasicCredentials",
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth > Check the username > Timing Attacks > The time to answer helps the attackers",
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth > Check the username > Timing Attacks"
+          ]
+        },
+        {
+          "qid": "q17",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks",
+            "docs_src/custom_response/tutorial009c.py:main",
+            "docs_src/custom_response/tutorial005.py:main",
+            "docs_src/custom_response/tutorial004.py:read_items",
+            "docs/en/docs/advanced/custom-response.md:Custom Response - HTML, Stream, File, others > Available responses > `HTMLResponse`"
+          ]
+        },
+        {
+          "qid": "q18",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/datastructures.py:UploadFile.read",
+            "fastapi/dependencies/utils.py:_read_file_bytes",
+            "docs/en/docs/tutorial/request-files.md:Request Files > File Parameters with `UploadFile`",
+            "docs/en/docs/tutorial/request-files.md:Request Files",
+            "fastapi/datastructures.py:UploadFile"
+          ]
+        },
+        {
+          "qid": "q19",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.1,
+          "first_rank": 10,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.109.1 (2024-02-03) > Features",
+            "docs/en/docs/release-notes.md:Release Notes > 0.79.0 (2022-07-14) > Fixes - Breaking Changes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.83.0 (2022-09-11) > Fixes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.29.1 (2019-06-13)",
+            "docs/en/docs/tutorial/response-status-code.md:Response Status Code > About HTTP status codes"
+          ]
+        },
+        {
+          "qid": "q20",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > Simple requests",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > CORS preflight requests",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Steps",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing)",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`"
+          ]
+        },
+        {
+          "qid": "u01",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "README.md:Performance",
+            "docs/en/docs/release-notes.md:Release Notes > 0.112.3 (2024-09-05) > Docs",
+            "docs/en/docs/release-notes.md:Release Notes > 0.49.2 (2020-02-29)",
+            "docs/en/docs/release-notes.md:Release Notes > 0.60.2 (2020-08-08)",
+            "fastapi/routing.py:APIRoute"
+          ]
+        },
+        {
+          "qid": "u02",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/security/index.md:Security",
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps",
+            "docs/en/docs/how-to/conditional-openapi.md:Conditional OpenAPI > About security, APIs, and docs",
+            "docs/en/docs/tutorial/security/index.md:Security > **FastAPI** utilities",
+            "docs/en/docs/release-notes.md:Release Notes > 0.122.0 (2025-11-24) > Fixes"
+          ]
+        },
+        {
+          "qid": "u03",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases",
+            "docs/en/docs/release-notes.md:Release Notes > 0.4.0 (2019-02-16)",
+            "docs/en/docs/release-notes.md:Release Notes > 0.6.2 (2019-02-23)",
+            "docs/en/docs/how-to/testing-database.md:Testing a Database",
+            "docs/en/docs/release-notes.md:Release Notes > 0.10.1 (2019-03-25)"
+          ]
+        },
+        {
+          "qid": "u04",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.25,
+          "hit@5": 1.0,
+          "mrr@10": 0.2,
+          "first_rank": 5,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.65.3 (2021-07-03) > Fixes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.109.1 (2024-02-03) > Security fixes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.123.2 (2025-12-02) > Fixes",
+            "docs/en/docs/release-notes.md:Release Notes > 0.101.1 (2023-08-14) > Fixes",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body"
+          ]
+        },
+        {
+          "qid": "u05",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers",
+            "docs/en/docs/deployment/concepts.md:Deployments Concepts > Restarts > Small Errors Automatically Handled",
+            "fastapi/exceptions.py:HTTPException",
+            "fastapi/exceptions.py:HTTPException.__init__",
+            "docs/en/docs/release-notes.md:Release Notes > 0.83.0 (2022-09-11) > Fixes"
+          ]
+        }
+      ]
+    },
+    "hybrid: bm25 + bge-small": {
+      "config": {
+        "name": "hybrid: bm25 + bge-small",
+        "mode": "hybrid",
+        "model": "bge-small",
+        "role_weights": true,
+        "collapse": true
+      },
+      "summary": {
+        "author": {
+          "recall@5": 0.45,
+          "hit@5": 0.75,
+          "mrr@10": 0.537,
+          "n": 20
+        },
+        "author/exact": {
+          "recall@5": 0.771,
+          "hit@5": 1.0,
+          "mrr@10": 0.838,
+          "n": 8
+        },
+        "author/conceptual": {
+          "recall@5": 0.236,
+          "hit@5": 0.583,
+          "mrr@10": 0.337,
+          "n": 12
+        },
+        "user": {
+          "recall@5": 0.35,
+          "hit@5": 0.8,
+          "mrr@10": 0.517,
+          "n": 5
+        }
+      },
+      "per_question": [
+        {
+          "qid": "q01",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.125,
+          "first_rank": 8,
+          "top5": [
+            "fastapi/routing.py:APIWebSocketRoute.__init__",
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Limit dependency concurrency > Dependencies that need more than one resource",
+            "fastapi/routing.py:fastapi.routing",
+            "fastapi/applications.py:FastAPI.__init__",
+            "README.md:Dependencies > `standard` Dependencies"
+          ]
+        },
+        {
+          "qid": "q02",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/header-params.md:Header Parameters > Declare `Header` parameters",
+            "docs/en/docs/tutorial/cookie-params.md:Cookie Parameters > Declare `Cookie` parameters",
+            "docs/en/docs/release-notes.md:Release Notes > 0.78.0 (2022-05-14) > Features",
+            "docs/en/docs/reference/parameters.md:Request Parameters",
+            "docs/en/docs/advanced/using-request-directly.md:Using the Request Directly"
+          ]
+        },
+        {
+          "qid": "q03",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.151.0 (2026-10-20)",
+            "docs/en/docs/tutorial/body.md:Request Body > Results",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > OpenAPI Extra > Custom OpenAPI content type",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "README.md:Example > Check it"
+          ]
+        },
+        {
+          "qid": "q04",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Override request validation exceptions",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors",
+            "tests/test_exception_handlers.py:test_override_request_validation_exception",
+            "fastapi/routing.py:request_response"
+          ]
+        },
+        {
+          "qid": "q05",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Limit dependency concurrency > Dependencies that need more than one resource",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies > Using the same dependency multiple times",
+            "fastapi/param_functions.py:Depends",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies > Use the dependency"
+          ]
+        },
+        {
+          "qid": "q06",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Dependencies with `yield`, `HTTPException`, `except` and Background Tasks > Dependencies with `yield` and `StreamingResponse`, Technical Details",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield",
+            "docs/en/docs/release-notes.md:Release Notes > 0.74.0 (2022-02-17) > Breaking Changes",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield > A database dependency with `yield`",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield > Early exit and `scope` > `scope` for sub-dependencies"
+          ]
+        },
+        {
+          "qid": "q07",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top5": [
+            "docs/en/docs/tutorial/server-sent-events.md:Server-Sent Events (SSE) > Stream SSE with FastAPI > Non-async *path operation functions*",
+            "fastapi/concurrency.py:contextmanager_in_threadpool",
+            "docs/en/docs/tutorial/stream-json-lines.md:Stream JSON Lines > Stream JSON Lines with FastAPI > Non-async *path operation functions*",
+            "docs/en/docs/async.md:Concurrency and async / await > Very Technical Details > Path operation functions",
+            "docs/en/docs/advanced/stream-data.md:Stream Data > A Custom `PNGStreamingResponse` > Files and Async"
+          ]
+        },
+        {
+          "qid": "q08",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Return Type and Data Filtering",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Recap",
+            "docs/en/docs/tutorial/request-form-models.md:Form Models > Forbid Extra Form Fields",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > `response_model` Parameter",
+            "docs/en/docs/release-notes.md:Release Notes > 0.160.0 (2026-10-22)"
+          ]
+        },
+        {
+          "qid": "q09",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder > Using the `jsonable_encoder`",
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder",
+            "fastapi/encoders.py:jsonable_encoder",
+            "docs/en/docs/reference/encoders.md:Encoders - `jsonable_encoder`",
+            "fastapi/encoders.py:jsonable_encoder"
+          ]
+        },
+        {
+          "qid": "q10",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/routing.py:_RouterIncludeContext.for_include",
+            "fastapi/routing.py:APIRouter.include_router",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+            "fastapi/routing.py:_RouterIncludeContext.combine",
+            "fastapi/applications.py:FastAPI.include_router"
+          ]
+        },
+        {
+          "qid": "q11",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter` > Add some custom `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Include the same router multiple times with different `prefix`",
+            "docs/en/docs/tutorial/frontend.md:Frontend > Use it with `APIRouter`"
+          ]
+        },
+        {
+          "qid": "q12",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Cache the OpenAPI schema",
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Generate the OpenAPI schema",
+            "fastapi/applications.py:FastAPI.openapi",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI > API \"schema\"",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI"
+          ]
+        },
+        {
+          "qid": "q13",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/utils.py:generate_unique_id",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names > Custom Generate Unique ID Function",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > OpenAPI operationId > Using the *path operation function* name as the operationId",
+            "docs_src/path_operation_advanced_configuration/tutorial002.py:custom_generate_unique_id",
+            "fastapi/openapi/utils.py:generate_operation_id"
+          ]
+        },
+        {
+          "qid": "q14",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.2,
+          "first_rank": 5,
+          "top5": [
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer",
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps > **FastAPI**'s `OAuth2PasswordBearer`",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer.__init__",
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer.__call__"
+          ]
+        },
+        {
+          "qid": "q15",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestFormStrict",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestForm",
+            "docs/en/docs/reference/security/index.md:Security Tools > OAuth2 Password Form",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestFormStrict.__init__"
+          ]
+        },
+        {
+          "qid": "q16",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/security/http.py:HTTPBasic.__call__",
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth > Simple HTTP Basic Auth",
+            "fastapi/security/http.py:HTTPBasic",
+            "fastapi/security/http.py:HTTPBasicCredentials",
+            "fastapi/security/http.py:HTTPBasicCredentials"
+          ]
+        },
+        {
+          "qid": "q17",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks",
+            "docs/en/docs/tutorial/middleware.md:Middleware > Create a middleware > Before and after the `response`",
+            "docs/en/docs/release-notes.md:Release Notes > 0.118.0 (2025-09-29) > Fixes",
+            "docs/en/docs/advanced/custom-response.md:Custom Response - HTML, Stream, File, others > HTML Response > Return a `Response`",
+            "docs/en/docs/reference/response.md:`Response` class"
+          ]
+        },
+        {
+          "qid": "q18",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/request-files.md:Request Files > File Parameters with `UploadFile` > `UploadFile`",
+            "docs/en/docs/reference/uploadfile.md:`UploadFile` class",
+            "fastapi/dependencies/utils.py:_read_file_bytes",
+            "docs/en/docs/tutorial/request-files.md:Request Files > Define `File` Parameters",
+            "fastapi/datastructures.py:UploadFile"
+          ]
+        },
+        {
+          "qid": "q19",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.79.0 (2022-07-14) > Fixes - Breaking Changes",
+            "docs/en/docs/tutorial/response-status-code.md:Response Status Code > About HTTP status codes",
+            "fastapi/utils.py:is_body_allowed_for_status_code",
+            "tests/test_starlette_exception.py:test_no_body_status_code_with_detail_exception_handlers",
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps > How it looks"
+          ]
+        },
+        {
+          "qid": "q20",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "fastapi/middleware/cors.py:fastapi.middleware.cors",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+            "docs/en/docs/advanced/middleware.md:Advanced Middleware",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > More info",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > CORS preflight requests"
+          ]
+        },
+        {
+          "qid": "u01",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "fastapi/telemetry/_runtime.py:_export_endpoint",
+            "fastapi/routing.py:fastapi.routing",
+            "docs/en/docs/async.md:Concurrency and async / await > In a hurry?",
+            "docs/en/docs/tutorial/path-operation-configuration.md:Path Operation Configuration > Description from docstring",
+            "fastapi/applications.py:FastAPI.add_api_route"
+          ]
+        },
+        {
+          "qid": "u02",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/advanced/security/oauth2-scopes.md:OAuth2 scopes > Check it",
+            "fastapi/routing.py:APIRouter.include_router",
+            "docs/en/docs/how-to/conditional-openapi.md:Conditional OpenAPI > About security, APIs, and docs",
+            "README.md:Example upgrade > Deploy your app (optional)",
+            "docs/en/docs/deployment/fastapicloud.md:FastAPI Cloud"
+          ]
+        },
+        {
+          "qid": "u03",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases",
+            "docs/en/docs/release-notes.md:Release Notes > 0.6.2 (2019-02-23)",
+            "docs/en/docs/project-generation.md:Full Stack FastAPI Template > Full Stack FastAPI Template - Technology Stack and Features",
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases > Create the App with a Single Model > Create an Engine",
+            "docs_src/dependencies/tutorial013.py:docs_src.dependencies.tutorial013"
+          ]
+        },
+        {
+          "qid": "u04",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Override request validation exceptions",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "docs_src/path_operation_advanced_configuration/tutorial007.py:create_item",
+            "docs/en/docs/tutorial/extra-models.md:Extra Models > Recap",
+            "tests/test_request_params/test_file/test_nullable_and_defaults.py:test_openapi_schema"
+          ]
+        },
+        {
+          "qid": "u05",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.25,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top5": [
+            "docs/en/docs/deployment/concepts.md:Deployments Concepts > Restarts > Small Errors Automatically Handled",
+            "fastapi/applications.py:FastAPI.exception_handler",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body > FastAPI's `HTTPException` vs Starlette's `HTTPException`",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Install custom exception handlers",
+            "fastapi/exceptions.py:HTTPException.__init__"
+          ]
+        }
+      ]
+    },
+    "hybrid: bm25 + jina-code": {
+      "config": {
+        "name": "hybrid: bm25 + jina-code",
+        "mode": "hybrid",
+        "model": "jina-code",
+        "role_weights": true,
+        "collapse": true
+      },
+      "summary": {
+        "author": {
+          "recall@5": 0.433,
+          "hit@5": 0.65,
+          "mrr@10": 0.433,
+          "n": 20
+        },
+        "author/exact": {
+          "recall@5": 0.75,
+          "hit@5": 1.0,
+          "mrr@10": 0.656,
+          "n": 8
+        },
+        "author/conceptual": {
+          "recall@5": 0.222,
+          "hit@5": 0.417,
+          "mrr@10": 0.284,
+          "n": 12
+        },
+        "user": {
+          "recall@5": 0.3,
+          "hit@5": 0.6,
+          "mrr@10": 0.529,
+          "n": 5
+        }
+      },
+      "per_question": [
+        {
+          "qid": "q01",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md:Dependencies in path operation decorators > Global Dependencies",
+            "fastapi/param_functions.py:Depends",
+            "fastapi/routing.py:fastapi.routing",
+            "fastapi/applications.py:FastAPI.add_api_route",
+            "fastapi/applications.py:FastAPI.__init__"
+          ]
+        },
+        {
+          "qid": "q02",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/cookie-params.md:Cookie Parameters",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters",
+            "docs/en/docs/reference/parameters.md:Request Parameters",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters > Declare `Header` parameters",
+            "docs/en/docs/release-notes.md:Release Notes > 0.78.0 (2022-05-14) > Features"
+          ]
+        },
+        {
+          "qid": "q03",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.151.0 (2026-10-20)",
+            "docs/en/docs/advanced/using-request-directly.md:Using the Request Directly > Details about the `Request` object",
+            "docs/en/docs/how-to/custom-request-and-route.md:Custom Request and APIRoute class > Accessing the request body in an exception handler",
+            "docs/en/docs/tutorial/body.md:Request Body > Without Pydantic",
+            "tests/test_request_params/test_field_metadata.py:read_body"
+          ]
+        },
+        {
+          "qid": "q04",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.125,
+          "first_rank": 8,
+          "top5": [
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "docs/en/docs/release-notes.md:Release Notes > 0.101.1 (2023-08-14) > Fixes",
+            "fastapi/routing.py:request_response",
+            "fastapi/telemetry/_api.py:_validation_failed",
+            "fastapi/exceptions.py:ResponseValidationError"
+          ]
+        },
+        {
+          "qid": "q05",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies > Using the same dependency multiple times",
+            "fastapi/param_functions.py:Depends",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies",
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Limit dependency concurrency > Dependencies that need more than one resource",
+            "docs/en/docs/release-notes.md:Release Notes > 0.28.0 (2019-06-05)"
+          ]
+        },
+        {
+          "qid": "q06",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield",
+            "fastapi/concurrency.py:_asynccontextmanager_with_shielded_exit",
+            "docs/en/docs/release-notes.md:Release Notes > 0.42.0 (2019-10-09)",
+            "docs/en/docs/release-notes.md:Release Notes > 0.74.0 (2022-02-17) > Breaking Changes",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield > Sub-dependencies with `yield`"
+          ]
+        },
+        {
+          "qid": "q07",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "docs/en/docs/advanced/async-tests.md:Async Tests > Other Asynchronous Function Calls",
+            "fastapi/telemetry/_api.py:_run_sync_endpoint",
+            "fastapi/routing.py:run_endpoint_function",
+            "docs/en/docs/async.md:Concurrency and async / await > Very Technical Details > Other utility functions",
+            "docs/en/docs/async.md:Concurrency and async / await > Very Technical Details > Path operation functions"
+          ]
+        },
+        {
+          "qid": "q08",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Recap",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Return Type and Data Filtering",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Response Model encoding parameters > Use the `response_model_exclude_unset` parameter > Data with values for fields with defaults",
+            "tests/test_response_model_as_return_annotation.py:response_model_no_annotation_return_dict_with_extra_data",
+            "tests/test_response_model_as_return_annotation.py:response_model_no_annotation_return_submodel_with_extra_data"
+          ]
+        },
+        {
+          "qid": "q09",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/reference/encoders.md:Encoders - `jsonable_encoder`",
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder > Using the `jsonable_encoder`",
+            "docs/en/docs/tutorial/encoder.md:JSON Compatible Encoder",
+            "docs/en/docs/release-notes.md:Release Notes > 0.61.1 (2020-08-29) > Fixes",
+            "fastapi/encoders.py:jsonable_encoder"
+          ]
+        },
+        {
+          "qid": "q10",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/routing.py:_RouterIncludeContext.for_include",
+            "fastapi/routing.py:APIRouter.include_router",
+            "fastapi/applications.py:FastAPI.include_router",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Include the same router multiple times with different `prefix`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`"
+          ]
+        },
+        {
+          "qid": "q11",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter` > Add some custom `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Include the same router multiple times with different `prefix`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter`",
+            "docs/en/docs/tutorial/frontend.md:Frontend > Use it with `APIRouter`"
+          ]
+        },
+        {
+          "qid": "q12",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.1111111111111111,
+          "first_rank": 9,
+          "top5": [
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Cache the OpenAPI schema",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI > OpenAPI and JSON Schema",
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Generate the OpenAPI schema",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI > API \"schema\"",
+            "docs/en/docs/tutorial/metadata.md:Metadata and Docs URLs > OpenAPI URL"
+          ]
+        },
+        {
+          "qid": "q13",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/utils.py:generate_unique_id",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > OpenAPI operationId > Using the *path operation function* name as the operationId",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names > Custom Generate Unique ID Function",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names",
+            "fastapi/openapi/utils.py:generate_operation_id"
+          ]
+        },
+        {
+          "qid": "q14",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top5": [
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "docs/en/docs/reference/security/index.md:Security Tools > OAuth2 Authentication",
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer.__call__",
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps > **FastAPI**'s `OAuth2PasswordBearer`"
+          ]
+        },
+        {
+          "qid": "q15",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "docs/en/docs/reference/security/index.md:Security Tools > OAuth2 Password Form",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestForm",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestFormStrict",
+            "docs/en/docs/release-notes.md:Release Notes > 0.115.8 (2025-01-30) > Fixes"
+          ]
+        },
+        {
+          "qid": "q16",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top5": [
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth > Simple HTTP Basic Auth",
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth",
+            "fastapi/security/http.py:HTTPBasicCredentials",
+            "fastapi/security/http.py:HTTPBasic.__call__",
+            "fastapi/security/http.py:HTTPBasicCredentials"
+          ]
+        },
+        {
+          "qid": "q17",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks",
+            "docs_src/background_tasks/tutorial001.py:send_notification",
+            "docs/en/docs/tutorial/middleware.md:Middleware",
+            "docs/en/docs/advanced/stream-data.md:Stream Data > A Custom `PNGStreamingResponse` > Simulate a File",
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks > Caveat"
+          ]
+        },
+        {
+          "qid": "q18",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/request-files.md:Request Files > File Parameters with `UploadFile` > `UploadFile`",
+            "fastapi/dependencies/utils.py:_read_file_bytes",
+            "fastapi/datastructures.py:UploadFile.read",
+            "docs/en/docs/tutorial/request-files.md:Request Files > `UploadFile` with Additional Metadata",
+            "docs/en/docs/tutorial/request-files.md:Request Files > File Parameters with `UploadFile`"
+          ]
+        },
+        {
+          "qid": "q19",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.79.0 (2022-07-14) > Fixes - Breaking Changes",
+            "docs/en/docs/tutorial/response-status-code.md:Response Status Code > About HTTP status codes",
+            "fastapi/utils.py:is_body_allowed_for_status_code",
+            "docs/en/docs/release-notes.md:Release Notes > 0.109.1 (2024-02-03) > Features",
+            "tests/test_starlette_exception.py:test_no_body_status_code_exception_handlers"
+          ]
+        },
+        {
+          "qid": "q20",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top5": [
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > Simple requests",
+            "fastapi/middleware/cors.py:fastapi.middleware.cors",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > CORS preflight requests",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+            "docs/en/docs/advanced/middleware.md:Advanced Middleware"
+          ]
+        },
+        {
+          "qid": "u01",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "README.md:Performance",
+            "docs/en/docs/async.md:Concurrency and async / await > In a hurry?",
+            "docs/en/docs/tutorial/path-operation-configuration.md:Path Operation Configuration > Description from docstring",
+            "docs/en/docs/release-notes.md:Release Notes > 0.112.3 (2024-09-05) > Docs",
+            "fastapi/telemetry/_runtime.py:_export_endpoint"
+          ]
+        },
+        {
+          "qid": "u02",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/advanced/security/oauth2-scopes.md:OAuth2 scopes > Check it",
+            "docs/en/docs/tutorial/security/index.md:Security",
+            "README.md:Example upgrade > Deploy your app (optional)",
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps",
+            "docs/en/docs/deployment/fastapicloud.md:FastAPI Cloud"
+          ]
+        },
+        {
+          "qid": "u03",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases",
+            "docs/en/docs/release-notes.md:Release Notes > 0.6.2 (2019-02-23)",
+            "docs/en/docs/how-to/testing-database.md:Testing a Database",
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases > Create the App with a Single Model > Create an Engine",
+            "docs/en/docs/project-generation.md:Full Stack FastAPI Template > Full Stack FastAPI Template - Technology Stack and Features"
+          ]
+        },
+        {
+          "qid": "u04",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "docs/en/docs/tutorial/extra-models.md:Extra Models > Recap",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Override request validation exceptions",
+            "docs/en/docs/release-notes.md:Release Notes > 0.65.3 (2021-07-03) > Fixes",
+            "docs/en/docs/advanced/openapi-callbacks.md:OpenAPI Callbacks > An app with callbacks"
+          ]
+        },
+        {
+          "qid": "u05",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.14285714285714285,
+          "first_rank": 7,
+          "top5": [
+            "docs/en/docs/deployment/concepts.md:Deployments Concepts > Restarts > Small Errors Automatically Handled",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body > FastAPI's `HTTPException` vs Starlette's `HTTPException`",
+            "fastapi/exceptions.py:HTTPException.__init__",
+            "fastapi/exceptions.py:HTTPException"
+          ]
+        }
+      ]
+    },
+    "hybrid: bm25 + jina-code, no role weights / no dup collapse": {
+      "config": {
+        "name": "hybrid: bm25 + jina-code, no role weights / no dup collapse",
+        "mode": "hybrid",
+        "model": "jina-code",
+        "role_weights": false,
+        "collapse": false
+      },
+      "summary": {
+        "author": {
+          "recall@5": 0.275,
+          "hit@5": 0.45,
+          "mrr@10": 0.34,
+          "n": 20
+        },
+        "author/exact": {
+          "recall@5": 0.542,
+          "hit@5": 0.75,
+          "mrr@10": 0.535,
+          "n": 8
+        },
+        "author/conceptual": {
+          "recall@5": 0.097,
+          "hit@5": 0.25,
+          "mrr@10": 0.21,
+          "n": 12
+        },
+        "user": {
+          "recall@5": 0.183,
+          "hit@5": 0.4,
+          "mrr@10": 0.354,
+          "n": 5
+        }
+      },
+      "per_question": [
+        {
+          "qid": "q01",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md:Dependencies in path operation decorators > Global Dependencies",
+            "fastapi/param_functions.py:Depends",
+            "tests/benchmarks/utils.py:create_openapi_app",
+            "tests/memory_benchmarks/test_dependency_graph.py:_create_app",
+            "tests/memory_benchmarks/test_route_dependency_graph.py:_create_app"
+          ]
+        },
+        {
+          "qid": "q02",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/cookie-params.md:Cookie Parameters",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters",
+            "docs/en/docs/reference/parameters.md:Request Parameters",
+            "tests/test_request_params/test_cookie/test_required_str.py:tests.test_request_params.test_cookie.test_required_str",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters > Declare `Header` parameters"
+          ]
+        },
+        {
+          "qid": "q03",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "tests/test_request_params/test_field_metadata.py:read_body",
+            "docs/en/docs/release-notes.md:Release Notes > 0.151.0 (2026-10-20)",
+            "tests/test_request_params/test_body/test_nullable_and_defaults.py:read_required",
+            "tests/test_request_params/test_body/test_nullable_and_defaults.py:read_bare_required",
+            "tests/test_get_request_body.py:test_get_with_body"
+          ]
+        },
+        {
+          "qid": "q04",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "tests/test_exception_handlers.py:test_override_request_validation_exception",
+            "tests/test_request_params/test_form/test_nullable_and_defaults.py:test_empty_required_integer_list_item_fails_validation",
+            "docs/en/docs/release-notes.md:Release Notes > 0.101.1 (2023-08-14) > Fixes",
+            "tests/test_request_params/test_form/test_nullable_and_defaults.py:test_empty_defaulted_integer_list_item_fails_validation"
+          ]
+        },
+        {
+          "qid": "q05",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies > Using the same dependency multiple times",
+            "fastapi/param_functions.py:Depends",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies",
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Limit dependency concurrency > Dependencies that need more than one resource",
+            "docs/en/docs/release-notes.md:Release Notes > 0.28.0 (2019-06-05)"
+          ]
+        },
+        {
+          "qid": "q06",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield",
+            "tests/test_async_dependency_cleanup.py:test_cleanup_follows_the_overridden_dependency",
+            "tests/test_dependency_yield_scope.py:raise_after_yield",
+            "tests/test_dependency_after_yield_raise.py:broken_dep",
+            "tests/test_async_dependency_cleanup.py:test_dependency_can_limit_its_own_cleanup"
+          ]
+        },
+        {
+          "qid": "q07",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top5": [
+            "tests/test_dependency_concurrency.py:test_app_can_be_reused_across_event_loops",
+            "docs/en/docs/advanced/async-tests.md:Async Tests > Other Asynchronous Function Calls",
+            "fastapi/telemetry/_api.py:_run_sync_endpoint",
+            "fastapi/routing.py:run_endpoint_function",
+            "tests/test_dependency_concurrency.py:test_resource_limit_allows_sync_endpoint_and_response_validation"
+          ]
+        },
+        {
+          "qid": "q08",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "first_rank": 6,
+          "top5": [
+            "tests/test_response_model_as_return_annotation.py:response_model_no_annotation_return_dict_with_extra_data",
+            "tests/test_response_model_as_return_annotation.py:response_model_no_annotation_return_submodel_with_extra_data",
+            "tests/test_response_model_as_return_annotation.py:response_model_none_annotation_return_submodel_with_extra_data",
+            "tests/test_response_model_as_return_annotation.py:response_model_none_annotation_return_dict_with_extra_data",
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Recap"
+          ]
+        },
+        {
+          "qid": "q09",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "first_rank": 6,
+          "top5": [
+            "docs/en/docs/reference/encoders.md:Encoders - `jsonable_encoder`",
+            "tests/test_jsonable_encoder.py:test_encode_class",
+            "tests/test_jsonable_encoder.py:test_encode_dict",
+            "tests/test_jsonable_encoder.py:test_encode_dictable",
+            "tests/test_jsonable_encoder.py:test_encode_dataclass"
+          ]
+        },
+        {
+          "qid": "q10",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "tests/test_router_include_context.py:test_nested_router_added_after_parent_inclusion_is_live",
+            "fastapi/routing.py:_RouterIncludeContext.for_include",
+            "tests/test_frontend.py:test_include_router_frontend_dependencies_apply_in_nested_order",
+            "tests/test_ws_dependencies.py:tests.test_ws_dependencies",
+            "fastapi/routing.py:APIRouter.include_router"
+          ]
+        },
+        {
+          "qid": "q11",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter` > Add some custom `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Include the same router multiple times with different `prefix`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter`",
+            "docs_src/bigger_applications/app/main.py:docs_src.bigger_applications.app.main"
+          ]
+        },
+        {
+          "qid": "q12",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.1,
+          "first_rank": 10,
+          "top5": [
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Cache the OpenAPI schema",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI > OpenAPI and JSON Schema",
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Generate the OpenAPI schema",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > OpenAPI > API \"schema\"",
+            "docs/en/docs/tutorial/metadata.md:Metadata and Docs URLs > OpenAPI URL"
+          ]
+        },
+        {
+          "qid": "q13",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/utils.py:generate_unique_id",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > OpenAPI operationId > Using the *path operation function* name as the operationId",
+            "docs_src/path_operation_advanced_configuration/tutorial002.py:custom_generate_unique_id",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names > Custom Generate Unique ID Function",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names"
+          ]
+        },
+        {
+          "qid": "q14",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "first_rank": 6,
+          "top5": [
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer",
+            "docs_src/security/tutorial003_non_an.py:docs_src.security.tutorial003_non_an",
+            "docs_src/security/tutorial003.py:docs_src.security.tutorial003",
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "docs/en/docs/reference/security/index.md:Security Tools > OAuth2 Authentication"
+          ]
+        },
+        {
+          "qid": "q15",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "docs/en/docs/reference/security/index.md:Security Tools > OAuth2 Password Form",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestForm",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestFormStrict",
+            "docs/en/docs/release-notes.md:Release Notes > 0.115.8 (2025-01-30) > Fixes"
+          ]
+        },
+        {
+          "qid": "q16",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top5": [
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth > Simple HTTP Basic Auth",
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth",
+            "fastapi/security/http.py:HTTPBasicCredentials",
+            "fastapi/security/http.py:HTTPBasic.__call__",
+            "fastapi/security/http.py:HTTPBasicCredentials"
+          ]
+        },
+        {
+          "qid": "q17",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks",
+            "docs_src/background_tasks/tutorial001.py:send_notification",
+            "docs/en/docs/tutorial/middleware.md:Middleware",
+            "docs_src/custom_response/tutorial009c.py:main",
+            "docs/en/docs/advanced/stream-data.md:Stream Data > A Custom `PNGStreamingResponse` > Simulate a File"
+          ]
+        },
+        {
+          "qid": "q18",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/request-files.md:Request Files > File Parameters with `UploadFile` > `UploadFile`",
+            "tests/test_request_params/test_file/test_required.py:read_required_uploadfile",
+            "tests/test_request_params/test_file/test_nullable_and_defaults.py:read_required_uploadfile",
+            "fastapi/dependencies/utils.py:_read_file_bytes",
+            "docs_src/request_files/tutorial001_03.py:create_upload_file"
+          ]
+        },
+        {
+          "qid": "q19",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.79.0 (2022-07-14) > Fixes - Breaking Changes",
+            "tests/test_starlette_exception.py:test_no_body_status_code_exception_handlers",
+            "tests/test_response_code_no_body.py:test_get_response",
+            "tests/test_starlette_exception.py:test_no_body_status_code_with_detail_exception_handlers",
+            "tests/test_starlette_exception.py:no_body_status_code_exception"
+          ]
+        },
+        {
+          "qid": "q20",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.2,
+          "first_rank": 5,
+          "top5": [
+            "docs_src/cors/tutorial001.py:docs_src.cors.tutorial001",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > Simple requests",
+            "fastapi/middleware/cors.py:fastapi.middleware.cors",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > CORS preflight requests",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`"
+          ]
+        },
+        {
+          "qid": "u01",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.14285714285714285,
+          "first_rank": 7,
+          "top5": [
+            "tests/test_nested_annotated_in_sequence.py:test_endpoint_too_long",
+            "docs/en/docs/index.md:FastAPI > Performance",
+            "tests/test_tutorial/test_query_params_str_validations/test_tutorial003.py:test_query_params_str_validations_q_too_long",
+            "README.md:Performance",
+            "tests/test_tutorial/test_query_params_str_validations/test_tutorial002.py:test_query_params_str_validations_q_too_long"
+          ]
+        },
+        {
+          "qid": "u02",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "tests/test_route_scope.py:get_user",
+            "docs/en/docs/advanced/security/oauth2-scopes.md:OAuth2 scopes > Check it",
+            "docs/en/docs/tutorial/security/index.md:Security",
+            "README.md:Example upgrade > Deploy your app (optional)",
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps"
+          ]
+        },
+        {
+          "qid": "u03",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases",
+            "docs/en/docs/release-notes.md:Release Notes > 0.6.2 (2019-02-23)",
+            "docs/en/docs/how-to/testing-database.md:Testing a Database",
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases > Create the App with a Single Model > Create an Engine",
+            "docs_src/dependencies/tutorial014.py:docs_src.dependencies.tutorial014"
+          ]
+        },
+        {
+          "qid": "u04",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.25,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "tests/test_tutorial/test_handling_errors/test_tutorial005.py:test_post_validation_error",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body",
+            "scripts/sponsors.py:SponsorEntity",
+            "tests/test_union_forms.py:test_invalid_form_data",
+            "scripts/sponsors.py:SponsorshipAsMaintainerNode"
+          ]
+        },
+        {
+          "qid": "u05",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.125,
+          "first_rank": 8,
+          "top5": [
+            "docs/en/docs/deployment/concepts.md:Deployments Concepts > Restarts > Small Errors Automatically Handled",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors",
+            "docs/en/docs/tutorial/handling-errors.md:Handling Errors > Override the default exception handlers > Use the `RequestValidationError` body > FastAPI's `HTTPException` vs Starlette's `HTTPException`",
+            "fastapi/exceptions.py:HTTPException.__init__",
+            "fastapi/exceptions.py:HTTPException"
+          ]
+        }
+      ]
+    },
+    "bm25, no role weights / no dup collapse": {
+      "config": {
+        "name": "bm25, no role weights / no dup collapse",
+        "mode": "bm25",
+        "model": "jina-code",
+        "role_weights": false,
+        "collapse": false
+      },
+      "summary": {
+        "author": {
+          "recall@5": 0.267,
+          "hit@5": 0.45,
+          "mrr@10": 0.35,
+          "n": 20
+        },
+        "author/exact": {
+          "recall@5": 0.458,
+          "hit@5": 0.625,
+          "mrr@10": 0.562,
+          "n": 8
+        },
+        "author/conceptual": {
+          "recall@5": 0.139,
+          "hit@5": 0.333,
+          "mrr@10": 0.208,
+          "n": 12
+        },
+        "user": {
+          "recall@5": 0.133,
+          "hit@5": 0.4,
+          "mrr@10": 0.283,
+          "n": 5
+        }
+      },
+      "per_question": [
+        {
+          "qid": "q01",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "fastapi/applications.py:FastAPI.add_api_websocket_route",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Import `FastAPI`",
+            "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md:Dependencies in path operation decorators > Global Dependencies",
+            "tests/memory_benchmarks/test_dependency_graph.py:_create_app",
+            "fastapi/routing.py:APIRouter.add_api_websocket_route"
+          ]
+        },
+        {
+          "qid": "q02",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/reference/parameters.md:Request Parameters",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters > Declare `Header` parameters",
+            "docs/en/docs/release-notes.md:Release Notes > 0.78.0 (2022-05-14) > Features",
+            "docs/en/docs/tutorial/header-params.md:Header Parameters",
+            "tests/test_multiple_parameter_models.py:test_parameter_models_keep_request_locations_separate"
+          ]
+        },
+        {
+          "qid": "q03",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "tests/test_request_params/test_default_validation.py:test_explicit_null_body_is_validated",
+            "tests/test_request_params/test_default_validation.py:test_explicit_null_is_validated",
+            "tests/test_request_params/test_default_validation.py:test_explicit_value_equal_to_default_is_validated",
+            "tests/test_computed_fields.py:test_computed_field_with_after_model_validator",
+            "docs/en/docs/advanced/using-request-directly.md:Using the Request Directly > Details about the `Request` object"
+          ]
+        },
+        {
+          "qid": "q04",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "tests/test_request_params/test_form/test_nullable_and_defaults.py:test_empty_required_integer_list_item_fails_validation",
+            "tests/test_request_params/test_form/test_nullable_and_defaults.py:test_empty_defaulted_integer_list_item_fails_validation",
+            "tests/test_frontend.py:test_check_dir_false_allows_missing_directory_and_fails_on_request",
+            "tests/test_request_params/test_field_options.py:customize_schema",
+            "tests/test_async_dependency_cleanup.py:test_cleanup_after_later_dependency_fails"
+          ]
+        },
+        {
+          "qid": "q05",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/advanced/advanced-dependencies.md:Advanced Dependencies > Limit dependency concurrency > Dependencies that need more than one resource",
+            "docs/en/docs/tutorial/dependencies/sub-dependencies.md:Sub-dependencies > Using the same dependency multiple times",
+            "fastapi/param_functions.py:Depends",
+            "docs/en/docs/advanced/sub-applications.md:Sub Applications - Mounts",
+            "fastapi/param_functions.py:Security"
+          ]
+        },
+        {
+          "qid": "q06",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "tests/test_async_dependency_cleanup.py:test_response_remains_cancellable_after_function_cleanup",
+            "tests/test_async_dependency_cleanup.py:test_dependency_can_limit_its_own_cleanup",
+            "tests/test_async_dependency_cleanup.py:test_cleanup_follows_the_overridden_dependency",
+            "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md:Dependencies with yield > Early exit and `scope` > `scope` for sub-dependencies",
+            "tests/test_dependency_contextvars.py:test_dependency_contextvars"
+          ]
+        },
+        {
+          "qid": "q07",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "tests/test_telemetry/test_runtime.py:test_lifespan_flush_runs_off_event_loop",
+            "docs/en/docs/advanced/stream-data.md:Stream Data > A Custom `PNGStreamingResponse` > Files and Async",
+            "docs/en/docs/tutorial/stream-json-lines.md:Stream JSON Lines > Stream JSON Lines with FastAPI > Non-async *path operation functions*",
+            "docs/en/docs/tutorial/server-sent-events.md:Server-Sent Events (SSE) > Stream SSE with FastAPI > Non-async *path operation functions*",
+            "fastapi/concurrency.py:contextmanager_in_threadpool"
+          ]
+        },
+        {
+          "qid": "q08",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/response-model.md:Response Model - Return Type > Return Type and Data Filtering",
+            "tests/test_response_model_data_filter.py:PetOut",
+            "tests/test_response_model_data_filter_no_inheritance.py:PetOut",
+            "tests/test_response_model_data_filter.py:PetOut",
+            "tests/test_response_model_data_filter_no_inheritance.py:PetOut"
+          ]
+        },
+        {
+          "qid": "q09",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/reference/encoders.md:Encoders - `jsonable_encoder`",
+            "tests/test_jsonable_encoder.py:test_encode_model_with_default",
+            "tests/test_jsonable_encoder.py:test_encode_dataclass",
+            "tests/test_jsonable_encoder.py:test_encode_dict",
+            "tests/test_jsonable_encoder.py:test_encode_class"
+          ]
+        },
+        {
+          "qid": "q10",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "first_rank": 6,
+          "top5": [
+            "tests/test_router_include_context.py:test_indirect_router_inclusion_cycles_are_rejected",
+            "tests/test_frontend.py:test_include_router_frontend_dependencies_apply_in_nested_order",
+            "tests/test_sse.py:tests.test_sse",
+            "tests/test_router_include_context.py:test_nested_router_added_after_parent_inclusion_is_live",
+            "tests/test_router_include_context.py:test_iter_route_contexts_supports_nested_repeated_live_websocket_routes"
+          ]
+        },
+        {
+          "qid": "q11",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter` > Add some custom `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > The main `FastAPI` > Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > An example file structure",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter` > Import the dependencies",
+            "docs/en/docs/tutorial/bigger-applications.md:Bigger Applications - Multiple Files > Another module with `APIRouter`"
+          ]
+        },
+        {
+          "qid": "q12",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI > Overriding the defaults > Cache the OpenAPI schema",
+            "docs/en/docs/how-to/extending-openapi.md:Extending OpenAPI",
+            "docs/en/docs/tutorial/body-fields.md:Body - Fields > Add extra information",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > Exclude from OpenAPI",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > OpenAPI Extra > Custom OpenAPI *path operation* schema"
+          ]
+        },
+        {
+          "qid": "q13",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/utils.py:generate_unique_id",
+            "docs/en/docs/advanced/path-operation-advanced-configuration.md:Path Operation Advanced Configuration > OpenAPI operationId > Using the *path operation function* name as the operationId",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names > Custom Generate Unique ID Function",
+            "docs_src/path_operation_advanced_configuration/tutorial002.py:custom_generate_unique_id",
+            "docs/en/docs/advanced/generate-clients.md:Generating SDKs > Custom Operation IDs and Better Method Names"
+          ]
+        },
+        {
+          "qid": "q14",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "fastapi/security/oauth2.py:OAuth2PasswordBearer",
+            "tests/test_security_oauth2_password_bearer_optional_description.py:tests.test_security_oauth2_password_bearer_optional_description",
+            "tests/test_security_oauth2_password_bearer_optional.py:tests.test_security_oauth2_password_bearer_optional",
+            "tests/test_security_oauth2_password_bearer_optional_description.py:test_openapi_schema",
+            "docs_src/security/tutorial001.py:docs_src.security.tutorial001"
+          ]
+        },
+        {
+          "qid": "q15",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.6666666666666666,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/security/simple-oauth2.md:Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestForm",
+            "docs/en/docs/reference/security/index.md:Security Tools > OAuth2 Password Form",
+            "fastapi/security/oauth2.py:OAuth2PasswordRequestFormStrict",
+            "fastapi/security/__init__.py:fastapi.security"
+          ]
+        },
+        {
+          "qid": "q16",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "fastapi/security/http.py:HTTPBasic.__call__",
+            "fastapi/security/http.py:HTTPBasic",
+            "docs/en/docs/advanced/security/http-basic-auth.md:HTTP Basic Auth > Simple HTTP Basic Auth",
+            "fastapi/security/http.py:HTTPBasicCredentials",
+            "fastapi/security/http.py:HTTPBasicCredentials"
+          ]
+        },
+        {
+          "qid": "q17",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks",
+            "docs/en/docs/tutorial/middleware.md:Middleware",
+            "docs/en/docs/advanced/stream-data.md:Stream Data > A Custom `PNGStreamingResponse` > Simulate a File",
+            "docs/en/docs/tutorial/background-tasks.md:Background Tasks > Caveat",
+            "docs/en/docs/release-notes.md:Release Notes > 0.118.0 (2025-09-29) > Fixes"
+          ]
+        },
+        {
+          "qid": "q18",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/request-files.md:Request Files > File Parameters with `UploadFile` > `UploadFile`",
+            "docs_src/request_files/tutorial001_03_non_an.py:create_upload_file",
+            "docs_src/request_files/tutorial001_03.py:create_upload_file",
+            "tests/test_request_params/test_file/test_nullable_and_defaults.py:read_required_uploadfile",
+            "tests/test_request_params/test_file/test_nullable_and_defaults.py:read_optional_uploadfile"
+          ]
+        },
+        {
+          "qid": "q19",
+          "group": "author",
+          "kind": "conceptual",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top5": [
+            "docs/en/docs/release-notes.md:Release Notes > 0.79.0 (2022-07-14) > Fixes - Breaking Changes",
+            "fastapi/utils.py:is_body_allowed_for_status_code",
+            "tests/test_starlette_exception.py:test_no_body_status_code_exception_handlers",
+            "tests/test_starlette_exception.py:test_no_body_status_code_with_detail_exception_handlers",
+            "docs/en/docs/tutorial/security/first-steps.md:Security - First Steps > How it looks"
+          ]
+        },
+        {
+          "qid": "q20",
+          "group": "author",
+          "kind": "exact",
+          "recall@5": 0.5,
+          "hit@5": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "first_rank": 3,
+          "top5": [
+            "fastapi/middleware/cors.py:fastapi.middleware.cors",
+            "docs_src/cors/tutorial001.py:docs_src.cors.tutorial001",
+            "docs/en/docs/tutorial/cors.md:CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+            "docs/en/docs/advanced/middleware.md:Advanced Middleware",
+            "docs/en/docs/reference/middleware.md:Middleware"
+          ]
+        },
+        {
+          "qid": "u01",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top5": [
+            "tests/test_nested_annotated_in_sequence.py:test_endpoint_too_long",
+            "tests/test_tutorial/test_query_params_str_validations/test_tutorial003.py:test_query_params_str_validations_q_too_long",
+            "tests/test_tutorial/test_query_params_str_validations/test_tutorial002.py:test_query_params_str_validations_q_too_long",
+            "docs/en/docs/async.md:Concurrency and async / await > In a hurry?",
+            "docs/en/docs/tutorial/path-operation-configuration.md:Path Operation Configuration > Description from docstring"
+          ]
+        },
+        {
+          "qid": "u02",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/advanced/security/oauth2-scopes.md:OAuth2 scopes > Check it",
+            "README.md:Example upgrade > Deploy your app (optional)",
+            "docs/en/docs/deployment/fastapicloud.md:FastAPI Cloud",
+            "docs/en/docs/index.md:FastAPI > Example upgrade > Deploy your app (optional)",
+            "docs/en/docs/tutorial/first-steps.md:First Steps > Deploy your app (optional)"
+          ]
+        },
+        {
+          "qid": "u03",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.3333333333333333,
+          "hit@5": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top5": [
+            "docs/en/docs/tutorial/sql-databases.md:SQL (Relational) Databases",
+            "docs/en/docs/release-notes.md:Release Notes > 0.6.2 (2019-02-23)",
+            "docs/en/docs/project-generation.md:Full Stack FastAPI Template > Full Stack FastAPI Template - Technology Stack and Features",
+            "docs/en/docs/deployment/docker.md:FastAPI in Containers - Docker > Container Images",
+            "docs/en/docs/alternatives.md:Alternatives, Inspiration and Comparisons > Previous tools > [Django](https://www.djangoproject.com/)"
+          ]
+        },
+        {
+          "qid": "u04",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "first_rank": 6,
+          "top5": [
+            "scripts/sponsors.py:SponsorEntity",
+            "scripts/sponsors.py:SponsorshipAsMaintainerNode",
+            "docs/en/docs/tutorial/extra-models.md:Extra Models > Recap",
+            "scripts/sponsors.py:get_individual_sponsors",
+            "tests/test_request_params/test_body/test_nullable_and_defaults.py:test_validation_error_body_for_missing_and_null"
+          ]
+        },
+        {
+          "qid": "u05",
+          "group": "user",
+          "kind": "conceptual",
+          "recall@5": 0.0,
+          "hit@5": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": null,
+          "top5": [
+            "docs/en/docs/deployment/concepts.md:Deployments Concepts > Restarts > Restart After Crash",
+            "docs/en/docs/deployment/concepts.md:Deployments Concepts > Restarts > Bigger Errors - Crashes",
+            "docs/en/docs/deployment/https.md:About HTTPS > Proxy Forwarded Headers",
+            "docs/en/docs/advanced/middleware.md:Advanced Middleware > Adding ASGI middlewares",
+            "docs/en/docs/editor-support.md:Editor Support > Setup and Installation > Application Discovery"
+          ]
+        }
+      ]
+    }
+  },
+  "questions": {
+    "q01": "How does FastAPI resolve the dependencies of an endpoint for each request?",
+    "q02": "Where is request validation done for path, query, header and cookie parameters?",
+    "q03": "Where is the JSON request body read and validated?",
+    "q04": "What does the client receive when a request fails validation, and how can I customize that response?",
+    "q05": "If two dependencies need the same sub-dependency, does FastAPI call it twice in one request?",
+    "q06": "How does the cleanup code after `yield` in a dependency get run?",
+    "q07": "Does FastAPI run a normal `def` endpoint in a thread pool or block the event loop?",
+    "q08": "How does response_model filter out extra fields from the data an endpoint returns?",
+    "q09": "What does jsonable_encoder do?",
+    "q10": "How does include_router combine a router's prefix, tags and dependencies with the parent's?",
+    "q11": "How do I split my app into multiple files with routers that share a prefix and tags?",
+    "q12": "Where is the OpenAPI schema generated?",
+    "q13": "How is the default operationId generated for each route (generate_unique_id)?",
+    "q14": "How does OAuth2PasswordBearer get the token from the request?",
+    "q15": "What form fields does OAuth2PasswordRequestForm expect?",
+    "q16": "How does HTTPBasic decode the username and password?",
+    "q17": "How can I run some work after returning a response, like sending an email?",
+    "q18": "How do I read the contents of an UploadFile?",
+    "q19": "Why does a response with status 204 or 304 come back without a body?",
+    "q20": "How do I enable CORS with CORSMiddleware?",
+    "u01": "Why is my FastAPI endpoint taking too long to respond?",
+    "u02": "How do I protect an API route so only logged-in users can access it?",
+    "u03": "How can I connect my FastAPI application to a PostgreSQL database?",
+    "u04": "Why am I getting a 422 Unprocessable Entity error when sending a POST request?",
+    "u05": "How do I handle errors properly in FastAPI so my application doesn't crash?"
+  }
+}

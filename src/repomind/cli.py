@@ -1,4 +1,10 @@
-"""Command line entry point: `repomind ingest <github-url | local-path>`."""
+"""Command line entry point.
+
+  repomind ingest <github-url | local-path>
+  repomind index  <repo> [--model jina-code|bge-small|all]
+  repomind search "<query>" [--repo fastapi] [--mode hybrid|bm25|vector] [--model bge-small] [-k 5]
+  repomind eval retrieval [--repo fastapi]
+"""
 
 from __future__ import annotations
 
@@ -10,12 +16,76 @@ from dataclasses import replace
 from pathlib import Path
 
 from repomind.config import IngestConfig
-from repomind.ingest.pipeline import ingest_repo
-from repomind.ingest.repo import clone_or_reuse, parse_repo_name
+
+
+def _cmd_ingest(args) -> None:
+    from repomind.ingest.pipeline import ingest_repo
+    from repomind.ingest.repo import clone_or_reuse, parse_repo_name
+
+    cfg = replace(IngestConfig(), max_chunk_tokens=args.max_tokens)
+    is_url = "://" in args.source or args.source.startswith("git@")
+    root = clone_or_reuse(args.source, args.repos_dir) if is_url else Path(args.source)
+    name = args.name or (parse_repo_name(args.source) if is_url else None)
+    t0 = time.perf_counter()
+    manifest = ingest_repo(root, args.out_dir, cfg, name=name)
+    summary = {k: manifest[k] for k in ("repo", "commit", "files_chunked", "chunks_total",
+                                        "chunks_by_type", "chunks_by_role", "near_duplicates")}
+    summary["seconds"] = round(time.perf_counter() - t0, 1)
+    summary["output_dir"] = manifest["output_dir"]
+    print(json.dumps(summary, indent=2))
+
+
+def _cmd_index(args) -> None:
+    from repomind.retrieval.embed import MODELS
+    from repomind.retrieval.indexer import build_vector_index
+
+    models = list(MODELS) if args.model == "all" else [args.model]
+    for m in models:
+        print(f"Embedding {args.repo} with {m} ...", flush=True)
+        meta = build_vector_index(args.processed_dir / args.repo / "chunks.jsonl", args.index_dir / args.repo, m)
+        print(json.dumps(meta, indent=2))
+
+
+def _cmd_search(args) -> None:
+    from repomind.retrieval.hybrid import Searcher
+
+    searcher = Searcher(args.processed_dir / args.repo / "chunks.jsonl", args.index_dir / args.repo)
+    roles = set(args.roles.split(",")) if args.roles else None
+    for h in searcher.search(args.query, k=args.k, mode=args.mode, model=args.model, roles=roles):
+        c = h.chunk
+        print(f"{h.rank:>2}. {c['path']}:{c['start_line']}-{c['end_line']}  {c['type']} {c['qualified_name']}"
+              f"  [{c['role']}]  score={h.score:.4f}  from={h.sources}")
+
+
+def _cmd_eval(args) -> None:
+    from repomind.evals.retrieval_eval import Config, markdown_table, run_eval
+    from repomind.retrieval.hybrid import Searcher
+
+    searcher = Searcher(args.processed_dir / args.repo / "chunks.jsonl", args.index_dir / args.repo)
+    configs = [
+        Config("bm25", "bm25"),
+        Config("vector: bge-small", "vector", "bge-small"),
+        Config("vector: jina-code", "vector", "jina-code"),
+        Config("hybrid: bm25 + bge-small", "hybrid", "bge-small"),
+        Config("hybrid: bm25 + jina-code", "hybrid", "jina-code"),
+        Config("hybrid: bm25 + jina-code, no role weights / no dup collapse", "hybrid", "jina-code",
+               role_weights=False, collapse=False),
+        Config("bm25, no role weights / no dup collapse", "bm25", role_weights=False, collapse=False),
+    ]
+    results = run_eval(searcher, args.eval_file, configs)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    for group in ("author", "author/exact", "author/conceptual", "user"):
+        n = next(iter(results["configs"].values()))["summary"][group]["n"]
+        print(f"\n### {group} ({n} questions)\n")
+        print(markdown_table(results, group))
+    print(f"\nPer-question results: {args.out}")
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="repomind")
+    parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
+    parser.add_argument("--index-dir", type=Path, default=Path("data/index"))
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("ingest", help="Chunk a repository into data/processed/<name>/chunks.jsonl")
@@ -24,20 +94,31 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--repos-dir", type=Path, default=Path("data/repos"))
     p.add_argument("--out-dir", type=Path, default=Path("data/processed"))
     p.add_argument("--max-tokens", type=int, default=IngestConfig.max_chunk_tokens)
+    p.set_defaults(func=_cmd_ingest)
+
+    p = sub.add_parser("index", help="Embed a processed repo into data/index/<repo>/<model>/")
+    p.add_argument("repo")
+    p.add_argument("--model", default="all", help="jina-code | bge-small | all")
+    p.set_defaults(func=_cmd_index)
+
+    p = sub.add_parser("search", help="Search a processed repo")
+    p.add_argument("query")
+    p.add_argument("--repo", default="fastapi")
+    p.add_argument("--mode", default="hybrid", choices=["hybrid", "bm25", "vector"])
+    p.add_argument("--model", default="bge-small", help="embedding model for vector/hybrid modes (default: bge-small)")
+    p.add_argument("--roles", help="comma-separated role filter, e.g. test")
+    p.add_argument("-k", type=int, default=5)
+    p.set_defaults(func=_cmd_search)
+
+    p = sub.add_parser("eval", help="Run an evaluation")
+    p.add_argument("which", choices=["retrieval"])
+    p.add_argument("--repo", default="fastapi")
+    p.add_argument("--eval-file", type=Path, default=Path("evals/retrieval.jsonl"))
+    p.add_argument("--out", type=Path, default=Path("evals/results/retrieval.json"))
+    p.set_defaults(func=_cmd_eval)
 
     args = parser.parse_args(argv)
-    if args.command == "ingest":
-        cfg = replace(IngestConfig(), max_chunk_tokens=args.max_tokens)
-        is_url = "://" in args.source or args.source.startswith("git@")
-        root = clone_or_reuse(args.source, args.repos_dir) if is_url else Path(args.source)
-        name = args.name or (parse_repo_name(args.source) if is_url else None)
-        t0 = time.perf_counter()
-        manifest = ingest_repo(root, args.out_dir, cfg, name=name)
-        summary = {k: manifest[k] for k in ("repo", "commit", "files_chunked", "chunks_total",
-                                            "chunks_by_type", "chunks_by_role", "near_duplicates")}
-        summary["seconds"] = round(time.perf_counter() - t0, 1)
-        summary["output_dir"] = manifest["output_dir"]
-        print(json.dumps(summary, indent=2))
+    args.func(args)
     return 0
 
 

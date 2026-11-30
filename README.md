@@ -5,10 +5,9 @@ RepoMind answers questions about a GitHub codebase and cites the exact file and 
 Planned phases:
 
 1. **Ingestion**: parse a repo into chunks that can be cited. *(done)*
-2. Embeddings and index
-3. Retrieval
-4. Agent that answers with citations
-5. MCP server
+2. **Retrieval**: hybrid search over those chunks (BM25 + embeddings), measured on an eval set. *(done)*
+3. Agent that answers with citations
+4. MCP server
 
 ## Phase 1: Ingestion
 
@@ -45,17 +44,77 @@ Ingestion took about 6 seconds and produced **10,481 chunks from 1,236 files**:
 - **108** oversized symbols were split into parts. The largest chunks are parts of `FastAPI.get`, `FastAPI.put` and `FastAPI.post`, each at the 1,500-token cap.
 - **706** chunks were flagged as near-duplicates, in 419 groups. Examples: `APIRouter.put`, `post` and `patch` are 0.98–1.0 similar to `FastAPI.get`, and many tests have `_py39` / `_py310` variants.
 
+## Phase 2: Retrieval
+
+`repomind search` runs a **hybrid** search by default:
+
+1. **BM25 keyword search** with a code-aware tokenizer. Each identifier is kept whole and also split into its words, so `get_request_handler` matches both its exact name and "request handler".
+2. **Vector search** with [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5), using exact cosine similarity over a NumPy matrix.
+3. **Reciprocal Rank Fusion (RRF).** The two result lists are combined using each chunk's *position* in them, not their raw scores, because BM25 scores and cosine similarities are on unrelated scales.
+4. **Near-duplicate collapse.** Copies of the same code are reduced to one result.
+5. **Role weights.** Results are multiplied by source 1.0, docs 1.0, example 0.8, test 0.5, script 0.5. Pass `--roles test` to ask for tests explicitly.
+
+Each chunk is indexed with a one-line header in front of its text: its path, its kind, its name and its signature.
+
+### Retrieval results
+
+The eval set is [`evals/retrieval.jsonl`](evals/retrieval.jsonl). It has 20 questions I wrote (8 that name a symbol exactly, 12 conceptual) and 5 written by a user. Each question lists the chunks that answer it, checked against the code.
+
+- **hit@5:** at least one answer is in the top 5.
+- **recall@5:** the share of a question's answers that are in the top 5.
+- **MRR:** 1 / the rank of the first answer, so 1st place scores 1.0 and 2nd scores 0.5.
+
+| Config | All 20 (hit@5 / recall@5 / MRR) | 8 exact-name | 12 conceptual | 5 user-written |
+|---|---|---|---|---|
+| BM25 | 0.65 / 0.40 / 0.50 | 0.88 / 0.65 / 0.75 | 0.50 / 0.23 / 0.33 | 0.60 / 0.27 / 0.53 |
+| Vector: bge-small | 0.75 / **0.47** / **0.68** | 0.88 / **0.74** / 0.74 | **0.67** / 0.28 / **0.63** | 0.60 / 0.31 / 0.60 |
+| Vector: jina-code | 0.60 / 0.32 / 0.41 | 0.88 / 0.56 / 0.68 | 0.42 / 0.16 / 0.23 | 0.60 / 0.16 / 0.44 |
+| **Hybrid: BM25 + bge-small** (default) | **0.80** / 0.46 / 0.60 | **1.00** / 0.72 / **0.84** | **0.67** / 0.28 / 0.45 | **0.80** / **0.40** / 0.67 |
+| Hybrid: BM25 + jina-code | 0.75 / 0.45 / 0.50 | **1.00** / 0.72 / 0.66 | 0.58 / 0.28 / 0.40 | **0.80** / 0.34 / **0.70** |
+| Hybrid (jina), no role weights or dedup | 0.55 / 0.30 / 0.41 | 0.75 / 0.52 / 0.54 | 0.42 / 0.15 / 0.32 | 0.60 / 0.18 / 0.53 |
+| BM25, no role weights or dedup | 0.50 / 0.27 / 0.40 | 0.62 / 0.46 / 0.56 | 0.42 / 0.15 / 0.29 | 0.40 / 0.17 / 0.32 |
+
+Key findings:
+
+1. **Role weights and duplicate collapse gave the biggest improvement.** Turning both off drops hybrid hit@5 from 0.75 to 0.55, and BM25 from 0.65 to 0.50. Without them, test files (56% of all chunks) and copies of the same code crowd the answers out of the top 5.
+2. **The code-specific model came last.** [`jina-embeddings-v2-base-code`](https://huggingface.co/jinaai/jina-embeddings-v2-base-code) scored lowest of the three methods, even though it reads 8,192 tokens and bge-small truncates 851 chunks at 512. We checked that this isn't a bug: fp16 vectors match fp32 exactly, the pooling mode is correct, and the results it returns are on-topic but ranked lower. A likely, untested, reason is that it was trained on docstring-style queries, while our questions are "how / why" questions that are often answered by prose docs.
+3. **Hybrid search finds more answers but ranks conceptual answers worse.** It is the only setup that finds every exact-name answer (hit@5 1.00) and has the best overall hit@5. But on conceptual questions, vector search alone puts the answer higher (MRR 0.63 vs 0.45), because BM25 adds off-topic matches. For example, bge-small ranks `solve_dependencies` 1st for "how are dependencies resolved"; hybrid ranks it 8th.
+4. **Four questions are missed by every method:**
+   - "Where is request validation done for path/query/header/cookie parameters?" and "Where is the JSON request body read and validated?" Search returns the user-facing parameter docs, not the internal code.
+   - "How do I protect an API route so only logged-in users can access it?" Search returns general security pages, not the `get_current_user` sections.
+   - "How does the cleanup code after `yield` get run?" Only bge-small alone finds it, at rank 9.
+
+### Limitations
+
+- **The eval set is small.** One question is worth 5 points out of 100 in the 20-question set, and 20 points in the 5-question user set, so only large gaps mean much. For this reason the fusion and role weights were fixed in advance and **not tuned**: tuning them on 25 questions would mostly fit those questions.
+- **13 answers were added after the first run.** I reviewed the unlabelled top-3 results once and added chunks that directly answer their question; for example, the "Background Tasks" intro answers "how do I run work after returning a response". Each is marked `added_in_review: true` in the eval file. The scores from before that review are saved in [`evals/results/retrieval_pre_review.json`](evals/results/retrieval_pre_review.json). The ranking of the setups is the same in both runs.
+- **I wrote the questions after reading the code,** so their wording may favour keyword search. The 5 user-written questions are a first check against that.
+
+### Why `transformers` is pinned below 5
+
+`jina-embeddings-v2-base-code` needs `trust_remote_code=True`, which downloads Python code from Hugging Face and **runs it inside your process**, with your user's full permissions. To keep that safe and reproducible:
+
+- **Both repos are pinned to exact commits.** The model's config loads its code from a *separate* repo (`jinaai/jina-bert-v2-qk-post-norm`), so pinning only the model's `revision` would leave the code that actually runs unpinned. The weights *and* the code are pinned to exact commit hashes ([`retrieval/embed.py`](src/repomind/retrieval/embed.py)).
+- **The code was reviewed at that commit.** It only imports torch, transformers, numpy and the standard library; no network, subprocess, `eval`/`exec` or pickle.
+- **It needs transformers 4.x.** That 2024 code doesn't load on transformers 5.x (removed helper functions and config defaults). Patching it piece by piece risked vectors that were silently wrong, so the project pins `transformers>=4.48,<5`.
+
+If jina is dropped, this pin can be revisited.
+
 ## Usage
 
-Requires Python 3.11+ and git.
+Requires Python 3.11+ and git. For embeddings, install PyTorch for your hardware first.
 
 ```bash
 python -m venv .venv
 .venv/Scripts/activate        # Windows; on macOS/Linux: source .venv/bin/activate
-pip install -e ".[dev]"
+pip install torch --index-url https://download.pytorch.org/whl/cu126   # or the CPU build
+pip install -e ".[dev,embed]"
 
-pytest                                                 # run the fixture tests
-repomind ingest https://github.com/fastapi/fastapi     # clones into data/repos/
+pytest                                                 # unit + fixture tests
+repomind ingest https://github.com/fastapi/fastapi     # clones into data/repos/, chunks into data/processed/
+repomind index fastapi                                 # embeds with both models into data/index/
+repomind search "how are dependencies cached?"         # hybrid BM25 + bge-small
+repomind eval retrieval                                # writes evals/results/retrieval.json
 ```
 
 Output is written to `data/processed/<repo>/`:
@@ -69,11 +128,19 @@ Output is written to `data/processed/<repo>/`:
 src/repomind/
 ├── cli.py                 # `repomind ingest`
 ├── config.py              # chunk budget, dedup thresholds
-└── ingest/
-    ├── repo.py            # clone, file walking and filtering, role tagging
-    ├── chunkers/          # python.py (tree-sitter), markdown.py
-    ├── splitting.py       # budget-based splitting at clean boundaries
-    ├── dedup.py           # MinHash + LSH near-duplicate detection
-    └── pipeline.py        # walk → chunk → ids → dedup → write
-tests/                     # fixture files with exact expected line ranges
+├── ingest/
+│   ├── repo.py            # clone, file walking and filtering, role tagging
+│   ├── chunkers/          # python.py (tree-sitter), markdown.py
+│   ├── splitting.py       # budget-based splitting at clean boundaries
+│   ├── dedup.py           # MinHash + LSH near-duplicate detection
+│   └── pipeline.py        # walk → chunk → ids → dedup → write
+├── retrieval/
+│   ├── text.py            # header for each chunk + code-aware tokenizer
+│   ├── bm25.py            # BM25 from scratch
+│   ├── embed.py           # pinned models, token-budget batching on the GPU
+│   ├── vector_index.py    # exact cosine search over a NumPy matrix
+│   └── hybrid.py          # RRF, duplicate collapse, role weights
+└── evals/retrieval_eval.py
+evals/                     # retrieval.jsonl (questions + answers), results/
+tests/                     # fixture files with exact expected line ranges, retrieval unit tests
 ```
