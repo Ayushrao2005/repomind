@@ -44,13 +44,15 @@ export function checkStates(r) {
   return [r.exists ? "ok" : "bad", r.exists && r.seen ? "ok" : "bad", support];
 }
 
-export function chipHTML(c, r) {
+export function chipHTML(c, r, pending = false) {
+  const [e, s, p] = checkStates(r);
   const label = `${c.path.split("/").pop()}:${c.start === c.end ? c.start : `${c.start}-${c.end}`}`;
   const pass = r && r.exists && r.seen && r.support === "supported";
   const title = r
-    ? `${c.path}:${c.start}-${c.end}. Exists: ${r.exists ? "yes" : "no"}. Read by the agent: ${r.exists && r.seen ? "yes" : "no"}. Supported: ${r.support || "not judged"}.`
+    ? `${c.path}:${c.start}-${c.end} · exists ${r.exists ? "✓" : "✗"} · read ${r.exists && r.seen ? "✓" : "✗"} · supported: ${r.support || "not judged"}`
     : `${c.path}:${c.start}-${c.end}`;
-  return `<span class="cite ${pass ? "pass" : "fail"}" title="${esc(title)}">${esc(label)}</span>`;
+  return `<span class="cite${pass ? " pass" : ""}${pending ? " pending" : ""}" title="${esc(title)}">${esc(label)}` +
+    `<span class="ck" aria-hidden="true"><i class="${e}"></i><i class="${s}"></i><i class="${p}"></i></span></span>`;
 }
 
 function inline(text, resolve, pending) {
@@ -59,7 +61,7 @@ function inline(text, resolve, pending) {
     if (/^`[^`]+`$/.test(part)) return `<code>${esc(part.slice(1, -1))}</code>`;
     let html = esc(part).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
     return html.replace(BRACKET, (_, inner) =>
-      parseBracket(inner.replace(/&amp;/g, "&")).map((c) => chipHTML(c, resolve ? resolve(c) : null)).join(""));
+      parseBracket(inner.replace(/&amp;/g, "&")).map((c) => chipHTML(c, resolve ? resolve(c) : null, pending)).join(""));
   }).join("");
 }
 

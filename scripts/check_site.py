@@ -22,7 +22,7 @@ from serve_site import ROOT, Handler, load_headers  # noqa: E402
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-SECTIONS = ["use", "demo", "replay", "results", "limits"]
+SECTIONS = ["top", "use", "demo", "replay", "results", "limits"]
 VIEWPORTS = {"desktop": dict(viewport={"width": 1280, "height": 900}),
              "mobile": dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)}
 
@@ -53,7 +53,10 @@ def main() -> int:
         page = ctx.new_page()
         page.goto(base, wait_until="networkidle")
         check(page.evaluate("document.documentElement.dataset.theme") == "light", "default theme is light even when the system prefers dark")
-        check(page.inner_text("#theme-toggle") == "Dark mode", "header toggle is labelled 'Dark mode'")
+        check(page.inner_text("#theme-label") == "Dark mode", "header toggle is labelled 'Dark mode'")
+        page.locator("#term-body .term-meta").wait_for(timeout=30000)
+        anims = page.evaluate("document.getAnimations().filter(a => !(a.effect && a.effect.target && a.effect.target.closest('.term'))).length")
+        check(anims == 0, f"no animations outside the hero terminal replay ({anims})")
         page.click("#theme-toggle")
         page.reload(wait_until="networkidle")
         check(page.evaluate("document.documentElement.dataset.theme") == "dark", "dark choice is remembered after reload")
@@ -64,7 +67,7 @@ def main() -> int:
 
         for vp_name, vp in VIEWPORTS.items():
             for theme in ("light", "dark"):
-                ctx = browser.new_context(**vp)
+                ctx = browser.new_context(**vp, reduced_motion="reduce")   # terminal finishes instantly
                 ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=base.rstrip("/"))
                 page = ctx.new_page()
                 errors, external, failed, bytes_total = [], set(), [], [0]
@@ -85,6 +88,7 @@ def main() -> int:
                 resp = page.goto(f"{base}?theme={theme}", wait_until="networkidle")
                 page.wait_for_selector("#search-rows tr")
                 page.wait_for_selector("#timeline li")
+                page.locator("#term-body .term-meta").wait_for(timeout=15000)
                 tag = f"{vp_name}/{theme}"
 
                 if vp_name == "desktop" and theme == "light":
@@ -103,18 +107,14 @@ def main() -> int:
                     page.select_option("#run-select", "q06")
                     page.wait_for_load_state("networkidle")   # (wait_for_function would need eval, which our CSP blocks)
                     page.click("#next")
-                    check(page.inner_text("#step-count").startswith("Step 2"), f"{tag}: replay picker and Next work")
+                    check(page.inner_text("#step-count").startswith("step 2"), f"{tag}: replay picker and Next work")
                     page.click("#timeline li:last-child button")
                     check(page.locator("#step-panel table.checks tbody tr").count() > 0, f"{tag}: final answer shows citation checks")
                     check(page.is_disabled("#next"), f"{tag}: Next is disabled on the last step")
                     page.select_option("#run-select", "q14")
-                    page.locator("#step-count", has_text="Step 1 of").wait_for()
+                    page.locator("#step-count", has_text="step 1 of").wait_for()
                     text = page.inner_text("body")
                     check("—" not in text, f"{tag}: no em dashes in page text")
-                    page.mouse.wheel(0, 3000)
-                    page.wait_for_timeout(200)
-                    anims = page.evaluate("document.getAnimations().length")
-                    check(anims == 0, f"{tag}: no CSS animations or transitions running ({anims})")
 
                 page.evaluate("window.scrollTo(0, 0)")
                 page.screenshot(path=str(args.shots / f"{vp_name}-{theme}-full.png"), full_page=True)

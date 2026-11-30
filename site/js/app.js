@@ -1,6 +1,6 @@
 // Every number on the page comes from data/site.json (made by scripts/export_site_data.py).
 import { esc } from "./md.js";
-import { initReplay } from "./replay.js";
+import { loadRun, playTerminal, initReplay } from "./replay.js";
 
 // The four search methods shown in the results table, in plain words.
 const SEARCH_ROWS = [
@@ -40,14 +40,14 @@ function bindAll(view) {
 
 function initSearchTable(calc) {
   document.getElementById("search-rows").innerHTML = calc.rows.map((r) =>
-    `<tr${r.default ? ' class="default"' : ""}><td>${esc(r.label)}</td><td>${r.n} of ${calc.n_author}</td></tr>`).join("");
+    `<tr${r.default ? ' class="default"' : ""}><td>${esc(r.label)}</td><td class="num">${r.n} of ${calc.n_author}</td></tr>`).join("");
 }
 
 function initTheme() {
-  const btn = document.getElementById("theme-toggle");
+  const btn = document.getElementById("theme-toggle"), label = document.getElementById("theme-label");
   const sync = () => {
     const dark = document.documentElement.dataset.theme === "dark";
-    btn.textContent = dark ? "Light mode" : "Dark mode";
+    label.textContent = dark ? "Light mode" : "Dark mode";
     btn.setAttribute("aria-pressed", String(dark));
   };
   btn.addEventListener("click", () => {
@@ -65,7 +65,7 @@ function initCopy() {
       const pre = document.getElementById(btn.dataset.copy);
       try {
         await navigator.clipboard.writeText(pre.textContent);
-        btn.textContent = "Copied";
+        btn.textContent = "Copied"; btn.classList.add("done");
       } catch (e) {                         // clipboard blocked: select the text so Ctrl+C works
         const range = document.createRange();
         range.selectNodeContents(pre);
@@ -73,7 +73,7 @@ function initCopy() {
         sel.removeAllRanges(); sel.addRange(range);
         btn.textContent = "Press Ctrl+C";
       }
-      setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+      setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1500);
     });
   });
 }
@@ -88,6 +88,12 @@ async function main() {
   const replay = initReplay(site);
   const first = site.agent.rows.find((r) => r.missed_by_search && r.grade !== "wrong");
   await replay.open(first ? first.qid : site.runs[0].qid);
+
+  const term = document.getElementById("term-body"), title = document.getElementById("term-title");
+  const heroRun = await loadRun(site.hero.run);
+  const start = () => playTerminal(heroRun, term, title, site.llm);
+  document.getElementById("term-replay").addEventListener("click", start);
+  start();
 }
 
 main().catch((err) => {

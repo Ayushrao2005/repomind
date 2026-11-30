@@ -9,130 +9,161 @@
   <meta property="og:title" content="RepoMind">
   <meta property="og:description" content="Ask questions about any GitHub repo and get answers that point to the exact lines of code.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script src="js/theme.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="sr-only" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="wrap top-row">
-    <a class="name" href="#">RepoMind</a>
-    <nav aria-label="Sections">
-      <a href="#use">Use it</a>
-      <a href="#replay">Replay</a>
-      <a href="#results">Results</a>
-      <a href="https://github.com/Ayushrao2005/repomind">GitHub</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark">R</span>RepoMind</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#use">Use it</a><a href="#demo">Demo</a><a href="#replay">Replay</a>
+      <a href="#results">Results</a><a href="https://github.com/Ayushrao2005/repomind">GitHub</a>
     </nav>
-    <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span id="theme-label">Dark mode</span>
+    </button>
   </div>
 </header>
 
-<main id="main" class="wrap">
-
-<section class="intro">
-  <h1>RepoMind</h1>
-  <p class="lede">Ask questions about any GitHub repo and get answers that point to the exact lines of code.</p>
-  <p class="links">
-    <a href="https://github.com/Ayushrao2005/repomind">Code on GitHub</a>
-    <a href="#demo">Watch the demo video</a>
-  </p>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>RepoMind</h1>
+      <p class="lede">Ask questions about any GitHub repo and get answers that point to the exact lines of code.</p>
+      <div class="cta">
+        <a class="btn primary" href="#use">Use it on a repo</a>
+        <a class="btn" href="https://github.com/Ayushrao2005/repomind">GitHub</a>
+        <a class="btn" href="#demo">Watch the demo</a>
+      </div>
+      <p class="flow"><b>How it works:</b> repo <span class="to">→</span> code chunks (tree-sitter) <span class="to">→</span> keyword + embedding search <span class="to">→</span> 4 read-only tools <span class="to">→</span> an agent that cites lines and checks each citation, or Claude Code via MCP</p>
+    </div>
+    <div class="term" aria-label="Replay of a recorded agent run">
+      <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="title" id="term-title">replay of a recorded run</span>
+        <button type="button" id="term-replay" aria-label="Replay this run">↻ replay</button>
+      </div>
+      <div class="term-body" id="term-body"></div>
+    </div>
+  </div>
 </section>
 
 <section id="use">
-  <h2>Use it on any repo</h2>
-  <p>RepoMind runs on your own computer and works with Python repos (it reads <code>.py</code> and <code>.md</code> files). Search runs locally. The <code>ask</code> command also needs free Gemini and Groq API keys, which you add yourself.</p>
+  <div class="wrap narrow">
+    <h2>Use it on any repo</h2>
+    <p class="use-intro">RepoMind runs on your own computer and works with Python repos (it reads <code>.py</code> and <code>.md</code> files). Search runs locally. The <code>ask</code> command also needs free Gemini and Groq API keys, which you add yourself.</p>
 
-  <h3>Set up once</h3>
-  <div class="cmd"><pre id="cmd-setup">git clone https://github.com/Ayushrao2005/repomind
+    <p class="label">Set up once</p>
+    <div class="cmd"><pre id="cmd-setup">git clone https://github.com/Ayushrao2005/repomind
 cd repomind
 pip install -e ".[embed,agent,mcp]"
 cp .env.example .env</pre><button type="button" class="copy" data-copy="cmd-setup">Copy</button></div>
-  <p class="hint">Then put your <code>GEMINI_API_KEY</code> and <code>GROQ_API_KEY</code> in <code>.env</code>. Needs Python 3.11 or newer. To use a GPU, install PyTorch first (see the README).</p>
+    <p class="hint">Then put your <code>GEMINI_API_KEY</code> and <code>GROQ_API_KEY</code> in <code>.env</code>. Needs Python 3.11 or newer. To use a GPU, install PyTorch first (see the README).</p>
 
-  <ol class="steps">
-    <li>
-      <p><b>Download the repo</b> and split its code into functions, classes and doc sections.</p>
-      <div class="cmd"><pre id="cmd-1">repomind ingest https://github.com/pallets/flask</pre><button type="button" class="copy" data-copy="cmd-1">Copy</button></div>
-    </li>
-    <li>
-      <p><b>Build the search index.</b> The repo's name is the last part of its URL. The embedding model runs on your machine.</p>
-      <div class="cmd"><pre id="cmd-2">repomind index flask --model bge-small</pre><button type="button" class="copy" data-copy="cmd-2">Copy</button></div>
-    </li>
-    <li>
-      <p><b>Ask a question.</b> The answer cites <code>file:line</code> ranges, and each citation is checked.</p>
-      <div class="cmd"><pre id="cmd-3">repomind ask "How does Flask match a URL to a view function?" --repo flask</pre><button type="button" class="copy" data-copy="cmd-3">Copy</button></div>
-    </li>
-  </ol>
-  <p class="hint">I tried these exact commands on Flask. Splitting took a few seconds, indexing about a minute on a laptop GPU, and the answer came back with 4 citations, all of which passed the checks.</p>
+    <p class="label">Then, for any repo</p>
+    <ol class="steps">
+      <li>
+        <p><b>Download the repo</b> and split its code into functions, classes and doc sections.</p>
+        <div class="cmd"><pre id="cmd-1">repomind ingest https://github.com/pallets/flask</pre><button type="button" class="copy" data-copy="cmd-1">Copy</button></div>
+      </li>
+      <li>
+        <p><b>Build the search index.</b> The repo's name is the last part of its URL. The embedding model runs on your machine.</p>
+        <div class="cmd"><pre id="cmd-2">repomind index flask --model bge-small</pre><button type="button" class="copy" data-copy="cmd-2">Copy</button></div>
+      </li>
+      <li>
+        <p><b>Ask a question.</b> The answer cites <code>file:line</code> ranges, and each citation is checked.</p>
+        <div class="cmd"><pre id="cmd-3">repomind ask "How does Flask match a URL to a view function?" --repo flask</pre><button type="button" class="copy" data-copy="cmd-3">Copy</button></div>
+      </li>
+    </ol>
+    <p class="hint">Tested end to end on Flask, a repo RepoMind had never seen: splitting took a few seconds, indexing about a minute on a laptop GPU, and the answer came back verified with 4 of 4 citations passing.</p>
 
-  <h3>Inside Claude Code</h3>
-  <p>Claude Code can call RepoMind's tools itself (search, read lines, find a definition, find callers) through MCP. This needs no API keys: the tools only search and read the indexed repo.</p>
-  <div class="cmd"><pre id="cmd-mcp">claude mcp add --transport stdio --scope user repomind -- /path/to/repomind/.venv/bin/repomind mcp --repo flask --data-dir /path/to/repomind/data</pre><button type="button" class="copy" data-copy="cmd-mcp">Copy</button></div>
-  <p class="hint">Use full paths. On Windows the program is <code>.venv\Scripts\repomind.exe</code>. Then open a new Claude Code session and ask about the repo.</p>
+    <p class="label">Inside Claude Code</p>
+    <p class="muted">Claude Code can call RepoMind's tools itself (search, read lines, find a definition, find callers) through MCP. This needs no API keys: the tools only search and read the indexed repo.</p>
+    <div class="cmd"><pre id="cmd-mcp">claude mcp add --transport stdio --scope user repomind -- /path/to/repomind/.venv/bin/repomind mcp --repo flask --data-dir /path/to/repomind/data</pre><button type="button" class="copy" data-copy="cmd-mcp">Copy</button></div>
+    <p class="hint">Use full paths. On Windows the program is <code>.venv\Scripts\repomind.exe</code>. Then open a new Claude Code session and ask about the repo.</p>
 
-  <p class="note"><b>Not built yet:</b> a web version where you paste a GitHub link and ask in the browser. It's planned. For now, everything above runs locally.</p>
+    <p class="later"><b>Not built yet</b><span>A web version where you paste a GitHub link and ask in the browser. It's planned. For now, everything above runs locally.</span></p>
+  </div>
 </section>
 
 <section id="demo">
-  <h2>Demo</h2>
-  <p>Claude Code answering a question about FastAPI using the RepoMind tools. Real screen recording, with the waiting parts sped up 3x.</p>
-  <video controls preload="none" playsinline poster="assets/demo-poster.jpg" src="assets/demo.mp4" aria-label="Screen recording: Claude Code calling the RepoMind MCP tools"></video>
+  <div class="wrap">
+    <h2>Demo</h2>
+    <p class="lede">Claude Code answering a question about FastAPI using the RepoMind tools.</p>
+    <figure class="demo">
+      <video controls preload="none" playsinline poster="assets/demo-poster.jpg" src="assets/demo.mp4" aria-label="Screen recording: Claude Code calling the RepoMind MCP tools"></video>
+    </figure>
+    <p class="caption">Real screen recording. Waiting time sped up 3x.</p>
+  </div>
 </section>
 
 <section id="replay">
-  <h2>Replay a recorded run</h2>
-  <p>These are real runs of RepoMind's own agent on questions about FastAPI. Each step is one tool call. Its output was re-created by running the same call again on the same code, then checked against the size saved in the original run.</p>
-  <div class="replay-bar">
-    <label for="run-select">Question</label>
-    <select id="run-select"></select>
+  <div class="wrap">
+    <h2>Replay a recorded run</h2>
+    <p class="lede">Real runs of RepoMind's own agent on questions about FastAPI. Each step is one tool call. Its output was re-created by running the same call again on the same code, then checked against the size saved in the original run.</p>
+    <div class="replay-bar">
+      <label class="sr-only" for="run-select">Recorded run</label>
+      <select id="run-select"></select>
+      <button class="nav-btn" id="prev" type="button">← Previous</button>
+      <span class="step-count" id="step-count" aria-live="polite"></span>
+      <button class="nav-btn" id="next" type="button">Next →</button>
+    </div>
+    <div class="replay">
+      <ol class="timeline" id="timeline" aria-label="Steps"></ol>
+      <div id="step-panel" aria-live="polite"></div>
+    </div>
   </div>
-  <div class="replay-nav">
-    <button type="button" id="prev">Previous</button>
-    <span id="step-count" aria-live="polite"></span>
-    <button type="button" id="next">Next</button>
-  </div>
-  <ol class="step-list" id="timeline" aria-label="Steps"></ol>
-  <div id="step-panel" aria-live="polite"></div>
 </section>
 
 <section id="results">
-  <h2>Results</h2>
-  <p>Tested on <a href="https://github.com/fastapi/fastapi">FastAPI</a> (commit <code data-bind="commit" data-fmt="short"></code>, <span data-bind="ingestion.files" data-fmt="int"></span> files) with questions written in advance, each with known answer locations in the code.</p>
-  <dl class="numbers">
-    <div><dt><span data-bind="calc.hybrid_found"></span> of <span data-bind="calc.n_author"></span></dt><dd>questions where search put a correct answer in the top 5 results</dd></div>
-    <div><dt><span data-bind="hero.recovered"></span> of <span data-bind="hero.missed_total"></span></dt><dd>questions that every search method missed, answered by the agent anyway</dd></div>
-    <div><dt><span data-bind="hero.traps_declined"></span> of <span data-bind="hero.traps_total"></span></dt><dd>questions about things not in FastAPI, correctly answered with "not in this repo"</dd></div>
-    <div><dt><span data-bind="agent.totals.citations_passing"></span> of <span data-bind="agent.totals.citations_total"></span></dt><dd>citations that passed all three checks: the lines exist, the agent read them, and a second model agrees they support the claim</dd></div>
-  </dl>
-
-  <table class="results-table">
-    <caption>How each search method did on the <span data-bind="calc.n_author"></span> questions</caption>
-    <thead><tr><th scope="col">Search method</th><th scope="col">Correct answer in top 5</th></tr></thead>
-    <tbody id="search-rows"></tbody>
-  </table>
-  <p class="hint">The agent was tested on <span data-bind="agent.totals.questions"></span> questions and graded by hand: <span data-bind="agent.totals.correct"></span> correct, <span data-bind="agent.totals.partial"></span> partly correct, <span data-bind="agent.totals.wrong"></span> wrong (model: <code data-bind="llm"></code>). The full numbers are in the README.</p>
+  <div class="wrap">
+    <h2>Results</h2>
+    <p class="lede">Tested on <a href="https://github.com/fastapi/fastapi">FastAPI</a> (commit <code data-bind="commit" data-fmt="short"></code>, <span data-bind="ingestion.files" data-fmt="int"></span> files) with questions written in advance, each with known answer locations in the code.</p>
+    <div class="numbers">
+      <div class="number"><b><span data-bind="calc.hybrid_found"></span> <span class="of">of <span data-bind="calc.n_author"></span></span></b><span>questions where search put a correct answer in the top 5 results</span></div>
+      <div class="number"><b><span data-bind="hero.recovered"></span> <span class="of">of <span data-bind="hero.missed_total"></span></span></b><span>questions every search method missed, answered by the agent anyway</span></div>
+      <div class="number"><b><span data-bind="hero.traps_declined"></span> <span class="of">of <span data-bind="hero.traps_total"></span></span></b><span>questions about things not in FastAPI, correctly answered with "not in this repo"</span></div>
+      <div class="number"><b><span data-bind="agent.totals.citations_passing"></span> <span class="of">of <span data-bind="agent.totals.citations_total"></span></span></b><span>citations passing all three checks: the lines exist, the agent read them, and a second model agrees they support the claim</span></div>
+    </div>
+    <h3 class="table-title">How each search method did on the <span data-bind="calc.n_author"></span> questions</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Search method</th><th class="num">Correct answer in top 5</th></tr></thead>
+        <tbody id="search-rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">The agent was tested on <span data-bind="agent.totals.questions"></span> questions and graded by hand: <span data-bind="agent.totals.correct"></span> correct, <span data-bind="agent.totals.partial"></span> partly correct, <span data-bind="agent.totals.wrong"></span> wrong (model: <code data-bind="llm"></code>). The full numbers are in the README.</p>
+  </div>
 </section>
 
 <section id="limits">
-  <h2>Limitations</h2>
-  <ul>
-    <li>The test sets are small: <span data-bind="calc.n_retrieval"></span> search questions and <span data-bind="agent.totals.questions"></span> agent questions, all on one repo. A single question moves a score by 5 to 20 points.</li>
-    <li>The agent results come from the free development model. The run on <code data-bind="quota.model"></code> is still pending, because its free tier allows <span data-bind="quota.requests_per_day"></span> requests a day.</li>
-    <li>Only Python and Markdown files are read, and "find callers" matches text instead of building a real call graph.</li>
-    <li>There is no hosted version yet. You run it yourself, with your own free API keys.</li>
-  </ul>
-  <p class="links">
-    <a href="https://github.com/Ayushrao2005/repomind#design-decisions">Design decisions (README)</a>
-    <a href="https://github.com/Ayushrao2005/repomind/tree/main/evals">Test questions and results</a>
-    <a href="https://github.com/Ayushrao2005/repomind/blob/main/scripts/export_site_data.py">How this page's numbers are made</a>
-  </p>
+  <div class="wrap narrow">
+    <h2>Limitations</h2>
+    <ul class="limits">
+      <li>The test sets are small: <span data-bind="calc.n_retrieval"></span> search questions and <span data-bind="agent.totals.questions"></span> agent questions, all on one repo. A single question moves a score by 5 to 20 points.</li>
+      <li>The agent results come from the free development model. The run on <code data-bind="quota.model"></code> is still pending, because its free tier allows <span data-bind="quota.requests_per_day"></span> requests a day.</li>
+      <li>Only Python and Markdown files are read, and "find callers" matches text instead of building a real call graph.</li>
+      <li>There is no hosted version yet. You run it yourself, with your own free API keys.</li>
+    </ul>
+    <div class="links">
+      <a class="btn" href="https://github.com/Ayushrao2005/repomind#design-decisions">Design decisions (README)</a>
+      <a class="btn" href="https://github.com/Ayushrao2005/repomind/tree/main/evals">Test questions and results</a>
+      <a class="btn" href="https://github.com/Ayushrao2005/repomind/blob/main/scripts/export_site_data.py">How this page's numbers are made</a>
+    </div>
+  </div>
 </section>
 </main>
 
-<footer class="wrap">
-  <p>RepoMind by <a href="https://github.com/Ayushrao2005">Ayushrao2005</a>. Not affiliated with FastAPI or Flask.</p>
+<footer>
+  <div class="wrap">RepoMind by <a href="https://github.com/Ayushrao2005">Ayushrao2005</a>. Not affiliated with FastAPI or Flask.</div>
 </footer>
 </body>
 </html>

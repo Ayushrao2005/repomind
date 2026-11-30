@@ -268,7 +268,7 @@ src/repomind/
 ├── evals/              # retrieval + agent eval runners
 └── mcp_server.py       # registry -> MCP over stdio
 evals/                  # retrieval.jsonl, agent.jsonl, results/
-site/                   # project website (static: HTML/CSS/JS, no build step)
+site/                   # project website (static: HTML/CSS/JS, self-hosted fonts, no build step)
 render.yaml             # Render Blueprint for the website (static site + security headers)
 scripts/export_site_data.py  # eval results -> site/data/*.json (no hand-typed numbers; --check for staleness)
 scripts/serve_site.py   # local preview with the same headers as production
