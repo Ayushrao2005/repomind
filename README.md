@@ -112,7 +112,11 @@ There are 20 questions I wrote (8 name a symbol exactly, 12 are conceptual) and 
 
 ## Demo
 
-This is a real session: Claude Code with RepoMind registered as an MCP server, asked *"Where does FastAPI cache dependencies within a request?"* The tool calls are trimmed.
+![Claude Code calling the repomind MCP tools: find_definition, search, read_lines, then an answer with file:line citations](docs/demo.gif)
+
+<sub>waiting time sped up 3x</sub>
+
+Claude Code with RepoMind registered as an MCP server, asked *"Where does FastAPI cache dependencies within a request?"* The text below is the same question from a separate session, with the tool calls trimmed.
 
 ```text
 > find_definition(name="solve_dependencies")
