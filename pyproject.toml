@@ -20,6 +20,9 @@ dev = ["pytest>=8"]
 # transformers<5: jina-embeddings-v2's remote code (pinned, see retrieval/embed.py)
 # does not load on transformers 5.x.
 embed = ["sentence-transformers>=3.4,<6", "transformers>=4.48,<5"]
+# Phase 3 agent: Gemini (primary), Groq (judge/fallback). tzdata: Windows has no
+# built-in time-zone database, needed for Gemini's midnight-Pacific quota day.
+agent = ["google-genai>=1.0", "groq>=0.30", "python-dotenv>=1.0", "tzdata"]
 
 [project.scripts]
 repomind = "repomind.cli:main"

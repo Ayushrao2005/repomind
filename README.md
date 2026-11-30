@@ -6,8 +6,31 @@ Planned phases:
 
 1. **Ingestion**: parse a repo into chunks that can be cited. *(done)*
 2. **Retrieval**: hybrid search over those chunks (BM25 + embeddings), measured on an eval set. *(done)*
-3. Agent that answers with citations
+3. **Agent** that answers with verified citations. *(in progress: built, evaluation running over several days on free-tier quotas)*
 4. MCP server
+
+## Phase 3: Agent (work in progress)
+
+`repomind ask "..."` runs a tool-calling agent. The loop is our own code (about 60 lines, no framework) and lives in [`agent/loop.py`](src/repomind/agent/loop.py).
+
+- **Tools:** `search`, `read_lines`, `find_definition` and `find_callers`, all in one registry ([`tools/`](src/repomind/tools/)) that Phase 4's MCP server will reuse.
+- **Citations:** every citation in an answer is checked three ways.
+  - It **exists**: the file and line range are real.
+  - It was **seen**: the agent actually read those lines during the run.
+  - It **supports** the claim, according to an independent judge model.
+- **If the repository doesn't contain the answer,** the agent is told to say so.
+
+**Models (free tiers only):**
+
+| Role | Model | Notes |
+|---|---|---|
+| Development runs (`repomind ask`) | Gemini `gemini-3.5-flash-lite` | |
+| Scored eval (`repomind eval agent`) | Gemini `gemini-4-hydrogen` | Free limit: **20 requests/day**, detected from a 429. Runs are capped at 18 requests and 4 tool rounds, so the eval spans several days. The LLM cache makes each re-run free. |
+| Independent judge | Groq `openai/gpt-oss-120b` | |
+
+Gemini returned 503 "overloaded" errors often during testing, and those failed attempts appear to count against the daily quota. Gemini requests are therefore retried only twice, after 30 s and 60 s.
+
+Keys go in `.env`, which is gitignored; see `.env.example`.
 
 ## Phase 1: Ingestion
 
