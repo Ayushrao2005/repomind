@@ -25,6 +25,8 @@ embed = ["sentence-transformers>=3.4,<6", "transformers>=4.48,<5"]
 agent = ["google-genai>=1.0", "groq>=0.30", "python-dotenv>=1.0", "tzdata"]
 # Phase 4 MCP server: official SDK, v2 API (low-level Server, Client)
 mcp = ["mcp>=2.3,<3"]
+# Website QA (scripts/check_site.py): drives the installed Microsoft Edge, no browser download
+site = ["playwright>=1.40", "pyyaml>=6"]
 
 [project.scripts]
 repomind = "repomind.cli:main"

@@ -73,6 +73,9 @@ def test_tool_round_then_answer_records_seen_lines(ctx, tmp_path):
     r = run_agent("q?", client(p, tmp_path), make_tools(ctx), ctx)
     assert r.stop_reason == "answered" and r.tool_rounds == 1 and r.requests == 2
     assert r.seen == {"pkg/mod.py": [(10, 12)]}
+    step = next(t for t in r.trace if t["type"] == "tool")
+    assert step["result"]["text"].startswith("10| line 10")        # tool output is stored now
+    assert step["seen_added"] == {"pkg/mod.py": [[10, 12]]}          # and which lines it showed
     tool_msg = p.calls[1]["messages"][-1]
     assert tool_msg["role"] == "tool" and "10| line 10" in tool_msg["results"][0]["content"]["text"]
 

@@ -49,6 +49,7 @@ class CheckedAnswer:
                 "cache_hits": self.result.cache_hits, "tokens": self.result.tokens, "seconds": self.result.seconds,
                 "llm": self.result.llm, "judge_requests": self.judge_requests,
                 "citations": [asdict(c) for c in self.citations], "uncited_sentences": self.uncited,
+                "seen": self.result.seen,   # line ranges the agent was shown, per file (for exact replays)
                 "trace": self.result.trace}
 
 

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoMind · answers about a codebase, with receipts</title>
+  <meta name="description" content="RepoMind: hybrid code search and a tool-calling agent that answers questions about a codebase with file and line citations, and checks every citation.">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="RepoMind · answers about a codebase, with receipts">
+  <meta property="og:description" content="Hybrid search + a tool-calling agent that cites path:lines and checks every citation. Evaluated on FastAPI, built on free tiers.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark">R</span>RepoMind</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#problem">Problem</a><a href="#architecture">Architecture</a><a href="#results">Results</a>
+      <a href="#replay">Replay</a><a href="#mcp">MCP</a><a href="#limits">Limitations</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="icon-btn" href="https://github.com/Ayushrao2005/repomind" aria-label="RepoMind on GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+      <span class="small">GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Code RAG · agent · MCP</p>
+      <h1>Ask a codebase. Get answers with <em>receipts</em>.</h1>
+      <p class="lede">RepoMind finds the right code with hybrid search, reads it with a small tool-calling agent, and answers with <code>path:lines</code> citations. Then it checks every citation: does it exist, did the agent actually read it, and does it support the claim?</p>
+      <div class="cta">
+        <a class="btn primary" href="#replay">Watch the agent think →</a>
+        <a class="btn" href="https://github.com/Ayushrao2005/repomind">View the code</a>
+      </div>
+      <div class="stats" id="hero-stats" aria-live="polite">
+        <div class="stat"><b data-bind="hero.hit5" data-fmt="fixed2">–</b><span>hit@5 for hybrid search (BM25 alone: <span data-bind="hero.hit5_bm25" data-fmt="fixed2"></span>)</span></div>
+        <div class="stat"><b><span data-bind="hero.recovered"></span> of <span data-bind="hero.missed_total"></span></b><span>questions every search method missed, answered by the agent</span></div>
+        <div class="stat"><b><span data-bind="hero.traps_declined"></span>/<span data-bind="hero.traps_total"></span></b><span>trap questions (not in the repo) correctly declined</span></div>
+      </div>
+    </div>
+    <div class="term" aria-label="Replay of a recorded agent run">
+      <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="title" id="term-title">replay of a recorded run</span>
+        <button type="button" id="term-replay" aria-label="Replay this run">↻ replay</button>
+      </div>
+      <div class="term-body" id="term-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section id="problem">
+  <div class="wrap">
+    <p class="eyebrow reveal">01 · The problem</p>
+    <h2 class="reveal">Why answering questions about code is hard</h2>
+    <p class="lede reveal">Tested on <a href="https://github.com/fastapi/fastapi">FastAPI</a> at commit <code data-bind="commit" data-fmt="short"></code>: <span data-bind="ingestion.files" data-fmt="int"></span> files, <span data-bind="ingestion.chunks" data-fmt="int"></span> chunks.</p>
+    <div class="cards">
+      <article class="card reveal"><span class="k">CHUNKING</span><h3>Fixed-size pieces break code</h3><p>Cutting files every N characters splits functions in half and loses which class a line belongs to. RepoMind splits along the syntax tree instead, and every non-blank line is cited by exactly one chunk.</p></article>
+      <article class="card reveal"><span class="k">TWO KINDS OF QUESTIONS</span><h3>Names vs. meaning</h3><p>“What does <code>jsonable_encoder</code> do?” needs exact keyword matching. “How are dependencies cached?” needs meaning. One search method can’t do both, so RepoMind combines them.</p></article>
+      <article class="card reveal"><span class="k">NOISE</span><h3>Tests drown the answers</h3><p>Tests and near-identical copies crowd real answers out of the top results. RepoMind down-weights tests and collapses duplicates.</p><span class="big"><span data-bind="ingestion.test_share" data-fmt="pct"></span> <span class="small muted">of all chunks are tests</span></span></article>
+      <article class="card reveal"><span class="k">TRUST</span><h3>A citation must be real</h3><p>A model can cite lines it never read, or lines that don’t say what it claims. RepoMind checks every citation and shows the result instead of hiding it.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section id="architecture">
+  <div class="wrap">
+    <p class="eyebrow reveal">02 · Architecture</p>
+    <h2 class="reveal">One pipeline, two ways in</h2>
+    <p class="lede reveal">Click a stage. The same four read-only tools power RepoMind’s own agent and any MCP client, such as Claude Code.</p>
+    <div class="arch reveal">
+      <div class="pipeline" id="pipeline">
+        <div class="lane">
+          <button class="node" data-node="repo" type="button"><b>Repo</b><small>git clone</small></button><span class="arrow"></span>
+          <button class="node" data-node="ingest" type="button"><b>Ingest</b><small>tree-sitter</small></button><span class="arrow"></span>
+          <button class="node" data-node="index" type="button"><b>Index</b><small>BM25 + vectors</small></button><span class="arrow"></span>
+          <button class="node" data-node="search" type="button"><b>Search</b><small>hybrid · RRF</small></button><span class="arrow"></span>
+          <button class="node" data-node="tools" type="button"><b>Tools</b><small>4, read-only</small></button>
+        </div>
+        <p class="fork-label">↳ used by</p>
+        <div class="lane fork">
+          <button class="node" data-node="agent" type="button"><b>Agent</b><small>own loop</small></button><span class="arrow"></span>
+          <button class="node" data-node="checks" type="button"><b>Checks</b><small>3 per citation</small></button>
+        </div>
+        <div class="lane fork">
+          <button class="node" data-node="mcp" type="button"><b>MCP</b><small>stdio server</small></button><span class="arrow"></span>
+          <button class="node" data-node="clients" type="button"><b>Clients</b><small>Claude Code</small></button>
+        </div>
+      </div>
+      <article class="detail" id="node-detail" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results">
+  <div class="wrap">
+    <p class="eyebrow reveal">03 · Results</p>
+    <h2 class="reveal">Measured, not claimed</h2>
+    <p class="lede reveal">Retrieval was scored on <span data-bind="retrieval.group_sizes.author"></span> questions I wrote plus <span data-bind="retrieval.group_sizes.user"></span> written by a user, each with answer chunks checked against the code. Weights were fixed in advance, not tuned on these questions.</p>
+    <div class="controls reveal">
+      <div class="seg" id="group-toggle" role="group" aria-label="Question type"></div>
+      <div class="seg" id="metric-toggle" role="group" aria-label="Metric">
+        <button type="button" data-metric="hit@5" aria-pressed="true">hit@5</button>
+        <button type="button" data-metric="recall@5" aria-pressed="false">recall@5</button>
+        <button type="button" data-metric="mrr@10" aria-pressed="false">MRR</button>
+      </div>
+    </div>
+    <div class="chart reveal" id="chart" role="img" aria-label="Retrieval scores by configuration"></div>
+    <p class="chart-note" id="metric-note"></p>
+    <div class="findings reveal">
+      <p class="finding"><b>Down-weighting tests and collapsing duplicates</b> was the biggest single improvement (the striped bars show both turned off).</p>
+      <p class="finding"><b>The code-specific model came last.</b> jina-code ranked below the small general bge model, even though it reads whole chunks.</p>
+      <p class="finding"><b>Hybrid finds the most answers</b>, but on conceptual questions vector search alone ranks the first answer higher (switch to MRR).</p>
+      <p class="finding"><b><span data-bind="retrieval.missed_by_all.length"></span> questions were missed by every search method</b>. Those became the agent’s test cases below.</p>
+    </div>
+
+    <div class="callout reveal">
+      <div class="num"><span data-bind="agent.totals.citations_passing"></span>/<span data-bind="agent.totals.citations_total"></span></div>
+      <p><b>citations pass all three checks</b>. They <b>exist</b> (real file and lines), were <b>read</b> by the agent during the run, and are judged to <b>support</b> their claim by an independent model. Every citation pointed at real code. The rest failed because the agent cited lines it never read, or the lines only partly backed the claim. Those are shown, never hidden.</p>
+    </div>
+    <h3 class="reveal">The agent on <span data-bind="agent.totals.questions"></span> questions <span class="muted small">(model: <span class="mono" data-bind="llm"></span>, hand-graded)</span></h3>
+    <div class="table-wrap spaced reveal">
+      <table id="agent-table">
+        <thead><tr><th>Q</th><th>Question</th><th>Plain search hit@5</th><th>Grade</th><th>Judge (2 runs)</th><th>Citations ✓</th><th>Rounds</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><span class="tag">missed</span> missed by every search method</span>
+      <span><span class="tag">trap</span> not in the repo, should be declined</span>
+      <span>Totals: <b data-bind="agent.totals.correct"></b> correct · <b data-bind="agent.totals.partial"></b> partial · <b data-bind="agent.totals.wrong"></b> wrong. Judge agreed with hand grades <span data-bind="agent.totals.judge_agreement.0"></span>/<span data-bind="agent.totals.questions"></span> and <span data-bind="agent.totals.judge_agreement.1"></span>/<span data-bind="agent.totals.questions"></span>.</span>
+      <span>Click a row to replay that run.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPLAY ============ -->
+<section id="replay">
+  <div class="wrap">
+    <p class="eyebrow reveal">04 · Watch the agent think</p>
+    <h2 class="reveal">Step through real recorded runs</h2>
+    <p class="lede reveal">Each step is a real tool call from a recorded eval run. Its output is reproduced by re-running the same call on the same index and commit, then checked against the run’s recorded output size and citation flags. Runs that don’t match are labelled.</p>
+    <div class="replay-bar">
+      <label class="sr-only" for="run-select">Recorded run</label>
+      <select id="run-select"></select>
+      <button class="icon-btn" id="prev" type="button" aria-label="Previous step">◀</button>
+      <span class="step-count" id="step-count" aria-live="polite"></span>
+      <button class="icon-btn" id="next" type="button" aria-label="Next step">▶</button>
+      <button class="icon-btn" id="play" type="button" aria-pressed="false">▶ play</button>
+      <span class="verify" id="verify"></span>
+    </div>
+    <div class="replay">
+      <ol class="timeline" id="timeline" aria-label="Steps"></ol>
+      <div id="step-panel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MCP ============ -->
+<section id="mcp">
+  <div class="wrap">
+    <p class="eyebrow reveal">05 · MCP</p>
+    <h2 class="reveal">The same tools, inside Claude Code</h2>
+    <p class="lede reveal"><code>repomind mcp</code> serves the four read-only tools over the Model Context Protocol. Here Claude Code calls <code>find_definition</code>, <code>search</code> and <code>read_lines</code>, then answers with file:line citations.</p>
+    <figure class="demo reveal">
+      <video id="demo-video" muted loop playsinline preload="none" poster="assets/demo-poster.jpg" aria-label="Screen recording: Claude Code calling the RepoMind MCP tools">
+        <source data-src="assets/demo.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <p class="caption">Real screen recording. Waiting time sped up 3x.</p>
+  </div>
+</section>
+
+<!-- ============ DECISIONS ============ -->
+<section id="decisions">
+  <div class="wrap">
+    <p class="eyebrow reveal">06 · Design decisions</p>
+    <h2 class="reveal">Choices, and why</h2>
+    <div class="decisions">
+      <article class="card reveal"><span class="k">INGEST</span><h3>tree-sitter, not fixed-size chunks</h3><p>Chunks are functions, methods, class skeletons and module code, so every citation is something a person recognises. tree-sitter keeps comments and still parses files with syntax errors.</p></article>
+      <article class="card reveal"><span class="k">EVAL</span><h3>No tuning on 25 questions</h3><p>Fusion and role weights were fixed before seeing any results. Labels added after the first run are flagged, and the pre-review scores are kept.</p></article>
+      <article class="card reveal"><span class="k">AGENT</span><h3>Our own loop, no framework</h3><p>About 60 lines. It stops when the model answers, or at a tool-round limit, a token budget, or a repeated call, and then forces a final answer.</p></article>
+      <article class="card reveal"><span class="k">TRUST</span><h3>Citations are verified, not trusted</h3><p>Each citation is checked three ways, using a <em>different</em> model (Groq gpt-oss-120b) as the judge. Final grades were also checked by hand.</p></article>
+      <article class="card reveal"><span class="k">MCP</span><h3>One registry, no “ask” tool</h3><p>The MCP server reuses the agent’s tools unchanged. It has no tool that runs the agent: that would spend quota on every call, take tens of seconds, and put API keys in a server other AI clients can call.</p></article>
+      <article class="card reveal"><span class="k">BUDGET</span><h3>Built on free tiers</h3><p>Gemini’s unpublished daily limits were learned from 429 errors (<span data-bind="quota.requests_per_day"></span>/day for <span class="mono" data-bind="quota.model"></span>). LLM responses are cached, so re-running an eval is free.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIMITATIONS ============ -->
+<section id="limits">
+  <div class="wrap">
+    <p class="eyebrow reveal">07 · Honest limitations</p>
+    <h2 class="reveal">What this does not show</h2>
+    <ul class="limits">
+      <li class="reveal"><span><b>Small eval sets.</b> <span data-bind="retrieval.group_sizes.author"></span>+<span data-bind="retrieval.group_sizes.user"></span> retrieval questions and <span data-bind="agent.totals.questions"></span> agent questions: one question moves a score by 5–20 points. Most questions were written after reading the code, which may favour keyword search.</span></li>
+      <li class="reveal"><span><b>Agent results use the development model</b> (<span class="mono" data-bind="llm"></span>). The scored run on <span class="mono" data-bind="quota.model"></span> is pending: its free tier allows <span data-bind="quota.requests_per_day"></span> requests a day.</span></li>
+      <li class="reveal"><span><b>Model-judged parts are approximate.</b> The judge was inconsistent between runs, so grades are hand-checked. The per-citation “supported” verdicts were not all checked by hand.</span></li>
+      <li class="reveal"><span><b>Replays are reproduced, not stored.</b> Recorded runs kept each call’s arguments and output size, not the output itself. Future runs store the output.</span></li>
+      <li class="reveal"><span><b>One repo, Python and Markdown only.</b> <code>find_callers</code> is text matching, not a call graph. Tool output is repository text, which clients must treat as data, not instructions.</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>RepoMind</b> · built on free tiers · evaluated on <a href="https://github.com/fastapi/fastapi">fastapi/fastapi</a> (not affiliated)</span>
+    <nav aria-label="Links">
+      <a href="https://github.com/Ayushrao2005/repomind">GitHub</a>
+      <a href="https://github.com/Ayushrao2005/repomind#readme">README</a>
+      <a href="https://github.com/Ayushrao2005/repomind/tree/main/evals">Eval data</a>
+      <a href="https://github.com/Ayushrao2005/repomind/blob/main/scripts/export_site_data.py">How this page’s numbers are made</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

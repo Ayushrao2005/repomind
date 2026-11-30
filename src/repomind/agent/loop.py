@@ -49,6 +49,18 @@ class AgentResult:
     seen: dict = field(default_factory=dict)
 
 
+def _clip(obj, max_str: int = 4000, max_items: int = 15):
+    """Shrink a tool result for storage in the trace: long strings and lists are cut, marked with '…'."""
+    if isinstance(obj, str):
+        return obj if len(obj) <= max_str else obj[:max_str] + "…"
+    if isinstance(obj, list):
+        out = [_clip(x, max_str, max_items) for x in obj[:max_items]]
+        return out + ["…"] if len(obj) > max_items else out
+    if isinstance(obj, dict):
+        return {k: _clip(v, max_str, max_items) for k, v in obj.items()}
+    return obj
+
+
 def run_agent(question: str, llm: LLMClient, registry: ToolRegistry, ctx: RepoContext,
               limits: AgentLimits | None = None) -> AgentResult:
     limits = limits or AgentLimits()
@@ -74,11 +86,17 @@ def run_agent(question: str, llm: LLMClient, registry: ToolRegistry, ctx: RepoCo
             rounds += 1
             results = []
             for call in reply.tool_calls:
+                seen_before = {p: len(r) for p, r in ctx.seen.items()}
                 result = registry.call(call.name, call.args)
                 results.append({"id": call.id, "name": call.name, "content": result})
                 trace.append({"type": "tool", "round": rounds, "name": call.name, "args": call.args,
                               "result_chars": len(json.dumps(result)), "error": result.get("error"),
-                              "thought_text": reply.text or None, "cached": reply.cached})
+                              "thought_text": reply.text or None, "cached": reply.cached,
+                              # What the tool returned (clipped) and which line ranges it showed,
+                              # so a run can be replayed exactly later without re-running tools.
+                              "result": _clip(result),
+                              "seen_added": {p: [list(x) for x in r[seen_before.get(p, 0):]]
+                                             for p, r in ctx.seen.items() if len(r) > seen_before.get(p, 0)}})
             messages.append({"role": "tool", "results": results})
 
             calls_now = json.dumps([[c.name, c.args] for c in reply.tool_calls], sort_keys=True)

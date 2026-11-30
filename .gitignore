@@ -1,5 +1,5 @@
 # Cloned repos and generated chunks (reproducible via `repomind ingest`)
-data/
+/data/
 
 # Raw screen recordings (only the optimized docs/demo.gif is committed)
 docs/*.mp4

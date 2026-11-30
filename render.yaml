@@ -1,0 +1,55 @@
+# Render Blueprint: RepoMind project website (free static site on Render's CDN).
+# Dashboard: New > Blueprint > connect this repo > Deploy Blueprint.
+# The site is plain files in site/; its data is generated locally by
+# scripts/export_site_data.py and committed, so Render runs no build.
+services:
+  - type: web
+    runtime: static
+    name: repomind
+    buildCommand: echo "static site, no build step"   # required field; nothing to build
+    staticPublishPath: ./site
+    autoDeployTrigger: commit
+    buildFilter:            # only redeploy when the site or this file changes
+      paths:
+        - site/**
+        - render.yaml
+    headers:
+      # --- security (all paths) ---
+      # Everything is self-hosted: no CDN, no fonts API, no analytics, no third-party origins.
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      # --- caching ---
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /data/*
+        name: Cache-Control
+        value: no-cache
+      - path: /css/*
+        name: Cache-Control
+        value: no-cache
+      - path: /js/*
+        name: Cache-Control
+        value: no-cache
