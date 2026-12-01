@@ -213,7 +213,7 @@ Claude Code with RepoMind registered as an MCP server, asked *"Where does FastAP
 
 ### Phase 3: Agent
 
-`repomind ask "..."` runs the agent loop with four tools: `search`, `read_lines`, `find_definition` and `find_callers`. It checks every citation and labels the answer `verified`, `partially_verified`, `not_in_repo` or `unverified`. `repomind eval agent` scores it on [`evals/agent.jsonl`](evals/agent.jsonl), which holds key facts for each question, plus two questions the repo can't answer, each with "trap" answers that must not be given.
+`repomind ask "..."` runs the agent loop with four tools: `search`, `read_lines`, `find_definition` and `find_callers`. It checks every citation and labels the answer `verified`, `partially_verified`, `not_in_repo` or `unverified`. `repomind eval agent` scores it on [`evals/agent.jsonl`](evals/agent.jsonl), which holds key facts for each question, plus two questions the repo can't answer, each with "trap" answers that must not be given. A question the agent never answered, because the model kept failing or the quota ran out, is marked `not_run` and left out of the scores. The summary reports "answered X of N" separately.
 
 | Role | Model (free tier) | Limits |
 |---|---|---|

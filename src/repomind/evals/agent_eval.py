@@ -27,6 +27,8 @@ from repomind.llm.client import LLMClient
 from repomind.tools.code_tools import RepoContext
 from repomind.tools.registry import ToolRegistry
 
+NOT_RUN = "not_run"  # status for questions the agent never answered (model errors, quota)
+
 
 def _relevant_ranges(retrieval_eval: Path) -> dict[str, list[tuple[str, int, int]]]:
     out = {}
@@ -55,18 +57,31 @@ def run_agent_eval(ctx: RepoContext, registry: ToolRegistry, llm: LLMClient, jud
     baseline = _baseline_hit5(retrieval_results)
     results = {"llm": llm.label, "judge": judge.label if judge else None, "questions": {}}
 
-    for q in questions:
+    def not_run(qid: str, reason: str, detail: str) -> None:
+        # The agent never produced an answer (model failure or quota), so the question
+        # says nothing about the agent: keep it out of the scores instead of grading it "wrong".
+        results["questions"][qid] = {"status": NOT_RUN, "reason": reason, "detail": detail}
+        log(f"   not_run ({reason}): {detail}")
+
+    for i, q in enumerate(questions):
         log(f"\n== {q['qid']}: {q['question']}")
         try:
             checked = answer_question(q["question"], llm, registry, ctx, judge, limits)
         except QuotaExhausted as e:
-            log(f"   stopped: {e}")
-            results["stopped"] = str(e)
-            break
+            stopped = str(e)
         except LLMError as e:  # e.g. model overloaded after all retries: record it, try the next question
-            log(f"   failed: {e}")
-            results["questions"][q["qid"]] = {"status": "error", "error": str(e)}
+            not_run(q["qid"], "error", str(e))
             continue
+        else:
+            stopped = checked.result.answer if checked.result.stop_reason == "quota" else None
+        if stopped:  # daily quota or run budget: every later question would fail the same way
+            results["stopped"] = stopped
+            not_run(q["qid"], "quota", stopped)
+            for rest in questions[i + 1:]:
+                results["questions"][rest["qid"]] = {"status": NOT_RUN, "reason": "quota", "detail": stopped}
+            if questions[i + 1:]:
+                log(f"\n   skipped {len(questions) - i - 1} remaining question(s): quota")
+            break
         row = checked.to_dict()
         rel = relevant.get(q["qid"])
         if rel:
@@ -86,7 +101,35 @@ def run_agent_eval(ctx: RepoContext, registry: ToolRegistry, llm: LLMClient, jud
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
 
+    results["summary"] = summarize(results["questions"], total=len(questions))
     results["llm_stats"] = vars(llm.stats)
     results["judge_stats"] = vars(judge.stats) if judge else None
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     return results
+
+
+def summarize(rows: dict[str, dict], total: int) -> dict:
+    """Scores over the questions the agent actually answered; not_run ones are only counted."""
+    answered = [r for r in rows.values() if r.get("status") != NOT_RUN]
+    verdicts = [r.get("grade", {}).get("verdict", "ungraded") for r in answered]
+    with_code = [r["right_code"] for r in answered if r.get("right_code") is not None]
+    return {
+        "total": total,
+        "answered": len(answered),
+        "not_run": {reason: sum(r.get("reason") == reason for r in rows.values() if r.get("status") == NOT_RUN)
+                    for reason in ("error", "quota")},
+        "grades": {v: verdicts.count(v) for v in ("correct", "partial", "wrong", "ungraded")},
+        "right_code": {"hits": sum(with_code), "of": len(with_code)},
+    }
+
+
+def format_summary(s: dict) -> str:
+    g, rc = s["grades"], s["right_code"]
+    lines = [f"Answered {s['answered']} of {s['total']} "
+             f"(not run: {s['not_run']['error']} model errors, {s['not_run']['quota']} quota)"]
+    if s["answered"]:
+        lines.append(f"Scores over the {s['answered']} answered: correct {g['correct']}, partial {g['partial']}, "
+                     f"wrong {g['wrong']}" + (f", ungraded {g['ungraded']}" if g["ungraded"] else "")
+                     + f"; right_code {rc['hits']}/{rc['of']}")
+    return "\n".join(lines)

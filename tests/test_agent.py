@@ -222,3 +222,38 @@ def test_extract_and_check_citations(ctx):
     flags = {c.loc: (c.exists, c.seen) for cl in claims for c in cl.citations}
     assert flags == {"pkg/mod.py:10-12": (True, True), "pkg/mod.py:40-41": (True, False),
                      "pkg/mod.py:2-2": (True, False), "pkg/nope.py:1-2": (False, False)}
+
+
+# -- agent eval ---------------------------------------------------------------- #
+
+def test_eval_marks_unanswered_questions_not_run_and_scores_only_answered(ctx, tmp_path):
+    import json
+
+    from repomind.evals.agent_eval import format_summary, run_agent_eval
+    from repomind.llm.client import RetryPolicy
+
+    qs = tmp_path / "agent.jsonl"
+    qs.write_text("".join(json.dumps({"qid": q, "question": f"question {q}?"}) + "\n"
+                          for q in ("a1", "a2", "a3", "a4")), encoding="utf-8")
+    retrieval = tmp_path / "retrieval.jsonl"
+    retrieval.write_text("", encoding="utf-8")
+    provider = FakeProvider([
+        reply("It is in pkg/mod.py."),                         # a1: answered
+        Overloaded("503"),                                    # a2: model error after all retries
+        RateLimited("429", daily=True, quota={"quota_id": "RequestsPerDay"}),  # a3: daily quota
+    ])                                                        # a4: must never reach the provider
+    llm = client(provider, tmp_path, retry=RetryPolicy(max_attempts=1))
+    res = run_agent_eval(ctx, make_tools(ctx), llm, None, qs, tmp_path / "out.json",
+                         retrieval_eval=retrieval, retrieval_results=tmp_path / "none.json", log=lambda *_: None)
+
+    rows = res["questions"]
+    assert rows["a1"]["status"] != "not_run"
+    assert (rows["a2"]["status"], rows["a2"]["reason"]) == ("not_run", "error")
+    assert (rows["a3"]["status"], rows["a3"]["reason"]) == ("not_run", "quota")
+    assert (rows["a4"]["status"], rows["a4"]["reason"]) == ("not_run", "quota")
+    assert len(provider.calls) == 3                           # a4 was skipped, not sent
+    s = res["summary"]
+    assert (s["total"], s["answered"], s["not_run"]) == (4, 1, {"error": 1, "quota": 2})
+    assert s["grades"]["wrong"] == 0                          # not_run never counts as wrong
+    assert format_summary(s).startswith("Answered 1 of 4")
+    assert json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))["summary"] == s

@@ -108,7 +108,7 @@ def _cmd_ask(args) -> None:
 
 def _cmd_eval_agent(args) -> None:
     from repomind.agent.loop import AgentLimits
-    from repomind.evals.agent_eval import run_agent_eval
+    from repomind.evals.agent_eval import format_summary, run_agent_eval
     from repomind.tools.code_tools import load_repo, make_tools
 
     ctx = load_repo(args.repo, args.processed_dir, args.index_dir)
@@ -119,6 +119,7 @@ def _cmd_eval_agent(args) -> None:
     out = args.out or Path(f"evals/results/agent_{llm.label.replace(':', '_').replace('/', '_')}.json")
     res = run_agent_eval(ctx, make_tools(ctx), llm, judge, args.agent_eval_file, out, only,
                          AgentLimits(max_steps=args.max_steps))
+    print(f"\n{format_summary(res['summary'])}")
     print(f"\nRun stats: {res['llm_stats']}\nJudge stats: {res['judge_stats']}\nResults: {out}")
 
 
